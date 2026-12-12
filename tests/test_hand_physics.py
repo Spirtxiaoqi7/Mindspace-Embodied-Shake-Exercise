@@ -56,11 +56,17 @@ class AssetContract(unittest.TestCase):
         self.assertEqual(overlay["links"], LINKS)
         for item, spec in SPECS.items():
             w = World(item)
-            self.assertEqual(overlay["objects"][item], list(item_shapes(spec)))
-            for shape in overlay["objects"][item]:
+            # The rim is generated with libm sin/cos. Windows and glibc can
+            # disagree by one ULP. Keep all non-coordinate fields exact.
+            for shape, expected in zip(overlay["objects"][item], item_shapes(spec), strict=True):
+                position = expected.pop("at")
+                self.assertEqual({k: v for k, v in shape.items() if k != "at"}, expected)
+                np.testing.assert_array_max_ulp(shape["at"], position, maxulp=4)
                 g = w.m.geom(shape["name"])
-                np.testing.assert_allclose(g.size[: len(shape["size"])], shape["size"], atol=1e-10)
-                np.testing.assert_allclose(g.pos, shape["at"], atol=1e-10)
+                np.testing.assert_allclose(
+                    g.size[: len(shape["size"])], shape["size"], rtol=0, atol=1e-10
+                )
+                np.testing.assert_allclose(g.pos, shape["at"], rtol=0, atol=1e-10)
             for link, keys in COMPONENTS.items():
                 for j, key in enumerate(keys):
                     geom = w.m.geom(link if not j else f"{link}__{j}")

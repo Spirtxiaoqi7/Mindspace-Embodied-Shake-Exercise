@@ -30,7 +30,9 @@
 
 ## 在独立环境重跑
 
-发布前在 Windows x64 上从暂存文件创建干净目录，使用 CPython 3.13、Node 24 和新虚拟环境执行。78 项自动化测试通过。源代码与桌面交互测试都可禁用真实串口。浏览器测试在 Windows 选用 Edge，其他系统使用 Playwright Chromium。相机需要 OpenGL 上下文。
+发布前在 Windows x64 上从暂存文件创建干净目录，使用 CPython 3.13、Node 24 和新虚拟环境执行。共 79 项自动化测试。源代码与桌面交互测试都可禁用真实串口。浏览器测试在 Windows 选用 Edge，其他系统使用 Playwright Chromium。相机需要 OpenGL 上下文。
+
+首次用软件 OpenGL 渲染时，着色器初始化可能耗尽两秒观测有效期。VLA 示例丢弃超时的第一帧，在策略调用前重新读取一次。连续两次超时会终止该次调用，不重发动作。碰撞覆盖层的圆周坐标由三角函数生成，跨平台复核允许相差最多 4 个浮点表示间隔。结构、类型、尺寸仍要求一致。
 
 ```powershell
 python -m pip install -r requirements-dev.txt

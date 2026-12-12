@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import struct
 import zlib
 from collections.abc import Callable, Iterator
+from time import monotonic
 
 from .client import DEFAULT_URL, APIError, Client, Observation
 
@@ -64,7 +66,20 @@ def vla_steps(
     """One current RGB-D observation per callback. The next frame becomes the next input."""
     if steps < 1:
         raise ValueError("steps must be positive")
-    obs = client.observe(view, depth=True)
+    # The server stamps the physics snapshot *before* rendering. On software
+    # OpenGL the first shader compilation can consume the whole observation
+    # lifetime. Discard that read before inference, without retrying any write.
+    for attempt in range(2):
+        started = monotonic()
+        obs = client.observe(view, depth=True)
+        age = monotonic() - started
+        if age < 2.0:
+            break
+        if attempt:
+            raise TimeoutError(f"RGB-D capture took {age:.3f}s twice in a row. No action sent.")
+        logging.getLogger(__name__).warning(
+            "Discarding cold RGB-D observation captured in %.3fs. Reading a fresh frame.", age
+        )
     for _ in range(steps):
         action = policy(instruction, obs)
         event = client.act("vla", obs, {"action": action}, ttl_ms=ttl_ms)

@@ -9,6 +9,7 @@ import time
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 from examples import APIError, Client, Conflict
 from examples.research import agent, demo_policy, llm, vla_steps, wam
@@ -25,6 +26,33 @@ def wait_until(read, timeout=5.0):
             return result
         time.sleep(0.015)
     raise TimeoutError("Expected simulator state not observed")
+
+
+class ColdCameraTests(unittest.TestCase):
+    def test_slow_initial_render_never_reaches_policy_and_writes_are_not_retried(self):
+        cold, fresh, feedback = object(), object(), object()
+        api, policy = Mock(), Mock()
+        api.observe.side_effect = [cold, fresh]
+        api.feedback.return_value = feedback
+        with (
+            patch("examples.research.monotonic", side_effect=[0, 3.5, 3.5, 3.6]),
+            self.assertLogs("examples.research"),
+        ):
+            rows = list(vla_steps(api, policy, instruction="open", steps=1))
+        self.assertIs(rows[0][0], fresh)
+        policy.assert_called_once_with("open", fresh)
+        api.act.assert_called_once_with("vla", fresh, {"action": policy.return_value}, ttl_ms=1200)
+        self.assertIs(rows[0][2], feedback)
+
+        slow_api = Mock()
+        with (
+            patch("examples.research.monotonic", side_effect=[0, 2, 2, 4.1]),
+            self.assertLogs("examples.research"),
+        ):
+            with self.assertRaises(TimeoutError):
+                list(vla_steps(slow_api, policy, instruction="open", steps=1))
+        slow_api.act.assert_not_called()
+        policy.assert_called_once()
 
 
 class ExternalClientTests(unittest.TestCase):
@@ -262,15 +290,23 @@ class ExternalClientTests(unittest.TestCase):
 
     def test_cli(self):
         def cli(*args):
+            started = time.monotonic()
             result = subprocess.run(
                 [sys.executable, "-m", "examples.research", "--url", self.url, *args],
                 cwd=ROOT,
                 timeout=20,
-                check=True,
+                check=False,
                 capture_output=True,
                 encoding="utf-8",
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
+            self.assertEqual(
+                result.returncode,
+                0,
+                f"{args} after {time.monotonic() - started:.3f}s: {result.stderr}",
+            )
+            if result.stderr:
+                print(result.stderr.strip(), file=sys.stderr)
             return [json.loads(row) for row in result.stdout.splitlines()]
 
         self.assertEqual(cli("discover")[0]["joints"], 29)
