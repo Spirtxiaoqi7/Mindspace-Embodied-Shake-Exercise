@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.bin binary
+*.stl binary
+*.png binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.glb binary
+*.jpg binary
+*.woff2 binary
+*.zip binary
+*.mesh binary
+*.npz binary
+*.mp4 binary
+*.STL binary
+mese/hand/web/vendor/* linguist-vendored=true -whitespace
+docs/assets/illustration.md whitespace=-blank-at-eol
+mese/hand/model/** linguist-vendored=true
+mese/body/assets/** linguist-vendored=true

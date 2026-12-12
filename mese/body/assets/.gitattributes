@@ -1,0 +1,6 @@
+# Preserve byte-for-byte evidence checksums on Windows.
+*.npz binary
+*.mesh binary
+*.xml text eol=lf
+*.json text eol=lf
+LICENSE* text eol=lf

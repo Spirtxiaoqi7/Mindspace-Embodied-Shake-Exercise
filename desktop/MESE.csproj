@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>MESE.ico</ApplicationIcon>
+    <Product>MESE Research</Product>
+    <Company>Mindspace</Company>
+    <Description>MESE · Embodied intelligence research workbench</Description>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SatelliteResourceLanguages>en;zh-Hans</SatelliteResourceLanguages>
+    <PayloadZip Condition="'$(PayloadZip)' == ''">../.work/desktop/payload.zip</PayloadZip>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26"
+                      ExcludeAssets="build;buildTransitive" GeneratePathProperty="true" />
+    <Reference Include="$(PkgMicrosoft_Web_WebView2)/lib_manual/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll" />
+    <Reference Include="$(PkgMicrosoft_Web_WebView2)/lib_manual/netcoreapp3.0/Microsoft.Web.WebView2.WinForms.dll" />
+    <EmbeddedResource Include="$(PayloadZip)" LogicalName="MESE.Payload" />
+    <EmbeddedResource Include="../docs/assets/mese-cover.png" LogicalName="MESE.Cover"
+                      Condition="Exists('../docs/assets/mese-cover.png')" />
+    <EmbeddedResource Include="MESE.ico" LogicalName="MESE.AppIcon" />
+  </ItemGroup>
+</Project>

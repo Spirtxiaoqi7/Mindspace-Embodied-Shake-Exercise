@@ -1,0 +1,137 @@
+{
+  "physics": {
+    "mujoco": "3.17.0",
+    "physics_hz": 800,
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "fixed_base": "pelvis",
+    "moving_coordinates": 40,
+    "controlled_coordinates": 35,
+    "total_modeled_mass_kg": 33.28509867,
+    "neutral_contacts": [
+      {
+        "a": "floor",
+        "b": "left_ankle_roll_link",
+        "depth_mm": 0.006,
+        "force_n": 152.0465,
+        "points": 4
+      },
+      {
+        "a": "floor",
+        "b": "right_ankle_roll_link",
+        "depth_mm": 0.006,
+        "force_n": 165.0829,
+        "points": 4
+      }
+    ],
+    "max_neutral_error_rad": 0.0069702
+  },
+  "visual_fit": {
+    "g1_surfaces": 34,
+    "g1_triangles": 349418,
+    "o6_links": 12,
+    "rendered_links": 42,
+    "unrendered_links": [],
+    "directions_per_surface": 70,
+    "max_support_error_mm": 7.07e-06,
+    "worst_surface": "left_knee_link",
+    "sole_minimum_z_mm": [
+      -0.005952,
+      -0.005955
+    ],
+    "head_top_z_m": 1.32279
+  },
+  "wrist_fit": {
+    "mount_mm": [
+      41.51,
+      -3.0,
+      0.0
+    ],
+    "translation_error_m": 4.337299471394311e-17,
+    "rotation_matrix_error": 2.8773029356922467e-08,
+    "convex_clearance_mm": 0.0097987,
+    "isolated_wrist_kg": 0.08457647,
+    "o6_urdf_kg": 0.1139562
+  },
+  "post_trial": {
+    "fixture": {
+      "enabled": true,
+      "x": 0.475,
+      "y": -0.23,
+      "height": 0.84,
+      "radius": 0.045
+    },
+    "command_rad": -0.27,
+    "hold_seconds": 0.6,
+    "before": [],
+    "touch": [
+      {
+        "link": "rh_index_distal",
+        "normal_force_n": 4.9195,
+        "depth_mm": 0.048,
+        "visual_gap_mm": -0.04789,
+        "disagreement_mm": 0.00011
+      },
+      {
+        "link": "rh_middle_distal",
+        "normal_force_n": 16.1816,
+        "depth_mm": 0.1223,
+        "visual_gap_mm": -0.12248,
+        "disagreement_mm": 0.00018
+      }
+    ],
+    "released": []
+  },
+  "shoulder_self_contact": {
+    "target_rad": 0.3,
+    "measured_rad": 0.058115,
+    "contacts": [
+      {
+        "a": "torso_link",
+        "b": "right_shoulder_yaw_link",
+        "depth_mm": 0.0033,
+        "force_n": 151.7953,
+        "points": 2
+      }
+    ]
+  },
+  "joint_limit_trials": {
+    "input_count": 58,
+    "seconds_each": 0.6,
+    "sample_hz": 200,
+    "all_finite": true,
+    "mujoco_warnings": 0,
+    "max_g1_speed_rad_s": 12.4977,
+    "peak_contact_depth": {
+      "floor": {
+        "depth_mm": 1.0993,
+        "pair": [
+          "floor",
+          "right_ankle_roll_link"
+        ],
+        "joint": "right_hip_yaw_joint",
+        "bound": "max",
+        "elapsed_ms": 495
+      },
+      "self": {
+        "depth_mm": 1.60618,
+        "pair": [
+          "right_knee_link",
+          "rh_thumb_distal"
+        ],
+        "joint": "right_hip_pitch_joint",
+        "bound": "min",
+        "elapsed_ms": 420
+      }
+    }
+  },
+  "sha256": {
+    "g1.xml": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+    "g1.mesh": "c8d10fd32d9c3ecf8975dd881b343ed4ad0557e222a18897bf9339ea26f7ccf5",
+    "hulls.npz": "dc5b71e51b98acb081da3f2798a2fd4be82390bae4c12514502fb9e794660c4d",
+    "visual.json": "0acc228738f7bde0ba4b9c131a2c98a3c6c1ec487b5b38ee58e6d617a6f3ba79"
+  }
+}

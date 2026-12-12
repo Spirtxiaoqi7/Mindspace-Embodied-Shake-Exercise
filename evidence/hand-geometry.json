@@ -1,0 +1,395 @@
+{
+  "versions": {
+    "mujoco": "3.17.0",
+    "trimesh": "5.2.4",
+    "scipy": "1.18.1",
+    "numpy": "2.5.4",
+    "python-fcl": "0.7.0.11"
+  },
+  "kinematics": {
+    "seed": 618,
+    "poses": 128,
+    "linkTransforms": 1536,
+    "max": {
+      "solverMm": 4.234999717485956e-14,
+      "solverRad": 4.910936874655012e-16,
+      "wireMm": 0.0008001293236075779,
+      "wireRad": 1.9795751258603953e-06
+    }
+  },
+  "geometry": {
+    "seed": 618,
+    "directions": 262,
+    "overlayToCompiledMaxSupportErrorMm": 5.625453283752968e-06,
+    "parts": {
+      "rh_hand_base_link": {
+        "cadTriangles": 126828,
+        "visibleTriangles": 45999,
+        "collisionPieces": 6,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 0.013614,
+          "p95": 0.111385,
+          "max": 0.261485
+        },
+        "visibleSupportErrorMm": 0.14055338231544479,
+        "collisionSupportErrorMm": 6.322683073628488e-05
+      },
+      "rh_thumb_metacarpals_base2": {
+        "cadTriangles": 13612,
+        "visibleTriangles": 11500,
+        "collisionPieces": 1,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 4e-06,
+          "p95": 0.03,
+          "max": 0.094145
+        },
+        "visibleSupportErrorMm": 0.04057140593648548,
+        "collisionSupportErrorMm": 7.602837199735535e-05
+      },
+      "rh_thumb_metacarpals": {
+        "cadTriangles": 28076,
+        "visibleTriangles": 11499,
+        "collisionPieces": 4,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 0.008325,
+          "p95": 0.073572,
+          "max": 0.220763
+        },
+        "visibleSupportErrorMm": 0.11557266568107058,
+        "collisionSupportErrorMm": 6.606498554641294e-05
+      },
+      "rh_thumb_distal": {
+        "cadTriangles": 16414,
+        "visibleTriangles": 11500,
+        "collisionPieces": 3,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 0.0,
+          "p95": 0.008532,
+          "max": 0.201386
+        },
+        "visibleSupportErrorMm": 0.06280259070269578,
+        "collisionSupportErrorMm": 6.803816235412263e-05
+      },
+      "proximal": {
+        "cadTriangles": 12758,
+        "visibleTriangles": 11500,
+        "collisionPieces": 1,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 0.0,
+          "p95": 0.012295,
+          "max": 0.183073
+        },
+        "visibleSupportErrorMm": 0.03179674968123436,
+        "collisionSupportErrorMm": 5.981240437831492e-05
+      },
+      "distal": {
+        "cadTriangles": 11607,
+        "visibleTriangles": 11499,
+        "collisionPieces": 1,
+        "cadToVisibleSymmetricSurfaceMm": {
+          "samples": 2048,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.115107
+        },
+        "visibleSupportErrorMm": 0.0013233971898063412,
+        "collisionSupportErrorMm": 7.374907113298634e-05
+      }
+    },
+    "urdfMassKg": 0.113956201154497
+  },
+  "thumbSocket": {
+    "poses": 441,
+    "cadTouch": 3,
+    "visibleTouch": 3,
+    "singleHullTouch": 163,
+    "singleHullFalsePositive": 160,
+    "singleHullFalseNegative": 0,
+    "splitHullTouch": 3,
+    "splitHullFalsePositive": 0,
+    "splitHullFalseNegative": 0,
+    "maxStaticOverlapMm": 0.55655
+  },
+  "nonAdjacentPairSampleRateHz": 200,
+  "surfaceAndAdjacentSampleRateHz": 10.0,
+  "dynamic": {
+    "can": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 0,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 398,
+        "median": 0.092007,
+        "p95": 0.51355,
+        "max": 0.67409
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 398,
+        "median": 0.092007,
+        "p95": 0.51355,
+        "max": 0.67409
+      },
+      "minVisibleFloorGapMm": 12.90138,
+      "maxVisibleVertexInItemMm": 0.40148
+    },
+    "box": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 0,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 728,
+        "median": 0.006663,
+        "p95": 0.085869,
+        "max": 0.413154
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 728,
+        "median": 0.006967,
+        "p95": 0.078891,
+        "max": 0.413154
+      },
+      "minVisibleFloorGapMm": 12.90138,
+      "maxVisibleVertexInItemMm": 0.23582
+    },
+    "ball": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 0,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83,
+          "rh_index_proximal / rh_index_distal": 30
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 269,
+        "median": 0.078069,
+        "p95": 0.602353,
+        "max": 1.132817
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 269,
+        "median": 0.083436,
+        "p95": 0.624436,
+        "max": 1.165119
+      },
+      "minVisibleFloorGapMm": 5.90138,
+      "maxVisibleVertexInItemMm": 0.28785
+    },
+    "empty": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 779,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83,
+          "rh_index_proximal / rh_index_distal": 30,
+          "rh_ring_proximal / rh_ring_distal": 30,
+          "rh_pinky_proximal / rh_pinky_distal": 30
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 0
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 0
+      },
+      "minVisibleFloorGapMm": 12.90138,
+      "maxVisibleVertexInItemMm": 0.0
+    },
+    "empty-default-compliance": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 778,
+      "visibleNonAdjacentOverlapFrames": 774,
+      "loadedSelfContactFrames": 829,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83,
+          "rh_index_proximal / rh_index_distal": 30,
+          "rh_ring_proximal / rh_ring_distal": 30,
+          "rh_pinky_proximal / rh_pinky_distal": 30,
+          "rh_middle_proximal / rh_middle_distal": 2
+        },
+        "cad": {
+          "rh_thumb_distal / rh_middle_distal": 778
+        },
+        "visible": {
+          "rh_thumb_distal / rh_middle_distal": 774
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 0
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 0
+      },
+      "minVisibleFloorGapMm": 12.90138,
+      "maxVisibleVertexInItemMm": 0.0
+    },
+    "empty-self-disabled": {
+      "frames": 1659,
+      "cadNonAdjacentOverlapFrames": 886,
+      "visibleNonAdjacentOverlapFrames": 886,
+      "loadedSelfContactFrames": 0,
+      "surfaceFrames": 83,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 83,
+          "rh_hand_base_link / rh_index_proximal": 83,
+          "rh_hand_base_link / rh_middle_proximal": 83,
+          "rh_hand_base_link / rh_ring_proximal": 83,
+          "rh_hand_base_link / rh_pinky_proximal": 83,
+          "rh_thumb_metacarpals / rh_thumb_distal": 83,
+          "rh_thumb_metacarpals_base2 / rh_thumb_metacarpals": 35,
+          "rh_index_proximal / rh_index_distal": 30,
+          "rh_middle_proximal / rh_middle_distal": 30,
+          "rh_ring_proximal / rh_ring_distal": 30,
+          "rh_pinky_proximal / rh_pinky_distal": 30
+        },
+        "cad": {
+          "rh_thumb_distal / rh_middle_distal": 886,
+          "rh_thumb_distal / rh_index_distal": 824,
+          "rh_thumb_distal / rh_index_proximal": 743,
+          "rh_thumb_distal / rh_middle_proximal": 740,
+          "rh_thumb_metacarpals / rh_index_distal": 40
+        },
+        "visible": {
+          "rh_thumb_distal / rh_middle_distal": 886,
+          "rh_thumb_distal / rh_index_distal": 824,
+          "rh_thumb_distal / rh_index_proximal": 743,
+          "rh_thumb_distal / rh_middle_proximal": 740,
+          "rh_thumb_metacarpals / rh_index_distal": 40
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 0
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 0
+      },
+      "minVisibleFloorGapMm": 12.90138,
+      "maxVisibleVertexInItemMm": 0.0
+    },
+    "empty-step": {
+      "frames": 500,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 456,
+      "surfaceFrames": 25,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 25,
+          "rh_hand_base_link / rh_index_proximal": 25,
+          "rh_hand_base_link / rh_middle_proximal": 25,
+          "rh_hand_base_link / rh_ring_proximal": 25,
+          "rh_hand_base_link / rh_pinky_proximal": 25,
+          "rh_thumb_metacarpals / rh_thumb_distal": 25,
+          "rh_index_proximal / rh_index_distal": 22,
+          "rh_ring_proximal / rh_ring_distal": 22,
+          "rh_pinky_proximal / rh_pinky_distal": 22
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 0
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 0
+      },
+      "minVisibleFloorGapMm": 12.91333,
+      "maxVisibleVertexInItemMm": 0.0
+    },
+    "empty-rated-step": {
+      "frames": 500,
+      "cadNonAdjacentOverlapFrames": 0,
+      "visibleNonAdjacentOverlapFrames": 0,
+      "loadedSelfContactFrames": 370,
+      "surfaceFrames": 25,
+      "nonAdjacentPairsPerFrame": 55,
+      "adjacentExcludedPairsPerFrame": 11,
+      "intersectionFramesByPair": {
+        "adjacentExcludedCad": {
+          "rh_hand_base_link / rh_thumb_metacarpals_base2": 25,
+          "rh_hand_base_link / rh_index_proximal": 25,
+          "rh_hand_base_link / rh_middle_proximal": 25,
+          "rh_hand_base_link / rh_ring_proximal": 25,
+          "rh_hand_base_link / rh_pinky_proximal": 25,
+          "rh_thumb_metacarpals / rh_thumb_distal": 25,
+          "rh_middle_proximal / rh_middle_distal": 12,
+          "rh_ring_proximal / rh_ring_distal": 12,
+          "rh_pinky_proximal / rh_pinky_distal": 12
+        }
+      },
+      "loadedContactMidpointToCadMm": {
+        "samples": 0
+      },
+      "loadedContactMidpointToVisibleMm": {
+        "samples": 0
+      },
+      "minVisibleFloorGapMm": 12.90303,
+      "maxVisibleVertexInItemMm": 0.0
+    }
+  }
+}

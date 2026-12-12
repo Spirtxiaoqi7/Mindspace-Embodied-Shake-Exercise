@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MESE Research · 具身实验台</title>
+    <link rel="icon" href="/ui/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ui/styles/base.css" />
+    <link rel="stylesheet" href="/ui/styles/lab.css" />
+    <link rel="stylesheet" href="/ui/styles/panels.css" />
+    <script type="module" src="/ui/app.js"></script>
+  </head>
+  <body>
+    <header id="bar">
+      <button id="wordmark" data-do="about" aria-label="关于 MESE 科研版">
+        <strong>MESE<span></span></strong><span>RESEARCH</span>
+      </button>
+      <nav aria-label="工作区">
+        <button data-tab="lab" aria-current="page"><i data-icon="lab"></i>实验台</button>
+        <button data-tab="devices">
+          <i data-icon="signal"></i>感知设备<i id="deviceDot" hidden></i>
+        </button>
+        <button data-tab="controls"><i data-icon="api"></i>模型控制</button>
+        <button data-tab="data"><i data-icon="data"></i>数据采集</button>
+      </nav>
+      <div class="grow"></div>
+      <button data-do="diagnostics" id="link" class="linkStatus">
+        <i class="led"></i><span id="linkText">连接中</span>
+      </button>
+      <button data-do="capture" class="primary" id="capture">
+        <i data-icon="record"></i><span>开始采集</span>
+      </button>
+      <button
+        data-do="help"
+        class="icon"
+        title="使用帮助与快捷键"
+        aria-label="使用帮助"
+        data-icon="help"
+        data-size="20"
+      ></button>
+    </header>
+    <div id="promptRow">
+      <div id="devicePrompt" hidden role="region" aria-live="polite" aria-label="检测到霍尔信号"></div>
+    </div>
+    <main>
+      <section id="lab" class="page" aria-label="仿真实验台">
+        <div id="viewport">
+          <article class="stage" id="stage">
+            <div id="render"></div>
+            <div id="loading">
+              <div class="spinner"></div>
+              <span>正在装载全身与手部几何模型</span>
+            </div>
+            <div id="stageTop">
+              <div class="segment views" aria-label="场景">
+                <button data-view="body" aria-pressed="true">全身</button>
+                <button data-view="hand" aria-pressed="false">O6 右手</button>
+                <button data-view="wearer" aria-pressed="false">佩戴手</button>
+              </div>
+              <div class="toolbox" id="viewTools">
+                <button
+                  data-do="cameraPreset"
+                  title="切换镜头"
+                  aria-label="切换镜头"
+                  data-icon="rotate"
+                ></button>
+                <button
+                  data-do="frame"
+                  title="恢复视角 · F"
+                  aria-label="恢复视角"
+                  data-icon="focus"
+                ></button>
+                <button
+                  data-do="grid"
+                  title="显示地面网格"
+                  aria-label="显示地面网格"
+                  aria-pressed="true"
+                  data-icon="grid"
+                ></button>
+                <button
+                  data-do="snapshot"
+                  title="导出场景截图"
+                  aria-label="导出场景截图"
+                  data-icon="camera"
+                ></button>
+                <button
+                  data-do="expand"
+                  title="专注模式 · Esc 返回"
+                  aria-label="专注模式"
+                  data-icon="expand"
+                ></button>
+              </div>
+            </div>
+            <div id="stageIdentity">
+              <div class="eyebrow" id="stageKicker"></div>
+              <h1 id="sceneTitle"></h1>
+              <p id="sceneCaption"></p>
+            </div>
+            <div class="readouts" id="sceneFacts"></div>
+            <div id="stageFoot">
+              <div id="orientation">
+                <canvas width="132" height="122" aria-label="场景坐标轴"></canvas>
+              </div>
+              <div class="hint">
+                <i data-icon="mouse" data-size="14"></i
+                >拖动旋转<span>·</span>滚轮缩放<span>·</span>双击复位
+              </div>
+              <div id="stageToggles"></div>
+            </div>
+            <div id="playback" hidden></div>
+          </article>
+          <article id="timeline">
+            <div class="trackHeader">
+              <button
+                data-do="pause"
+                id="pause"
+                class="square dark"
+                aria-label="暂停"
+                title="暂停 / 继续 · 空格"
+                data-icon="pause"
+              ></button>
+              <button
+                data-do="advance"
+                class="square"
+                title="单步推进 5 毫秒"
+                aria-label="单步"
+                data-icon="step"
+              ></button>
+              <button
+                data-do="restart"
+                class="square"
+                title="重新开始手部实验"
+                aria-label="重新开始实验"
+                data-icon="reset"
+              ></button>
+              <div class="divider"></div>
+              <select id="trackSelect" aria-label="选择监测端口"></select>
+              <span class="mono" id="trackNumber"></span>
+              <div class="grow"></div>
+              <div class="legend"><span>控制 ADC</span><span>姿态</span><span>关节反馈</span></div>
+              <select id="timeWindow" aria-label="时间范围">
+                <option value="2">2 s</option>
+                <option value="4" selected>4 s</option>
+                <option value="8">8 s</option>
+                <option value="16">16 s</option>
+              </select>
+            </div>
+            <div class="plotFrame">
+              <canvas id="scope" aria-label="实时信号图"></canvas>
+              <div id="cross" hidden></div>
+            </div>
+          </article>
+        </div>
+        <aside class="card side" id="inspector"></aside>
+      </section>
+      <section id="devices" class="page" hidden></section>
+      <section id="controls" class="page" hidden></section>
+      <section id="data" class="page" hidden></section>
+    </main>
+    <footer>
+      <span id="engine">MuJoCo</span><span id="rate"></span>
+      <span id="frameId" class="mono"></span>
+      <div class="grow"></div>
+      <button class="plain" data-tab="controls" id="authority"></button>
+      <button class="plain" data-tab="devices" id="sensorStatus"></button>
+      <span id="version"></span>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="blocker" hidden role="alert"></div>
+    <noscript>需要在浏览器中启用 JavaScript。</noscript>
+  </body>
+</html>

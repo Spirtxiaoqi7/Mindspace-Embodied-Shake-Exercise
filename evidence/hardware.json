@@ -1,0 +1,321 @@
+{
+  "schema": "mese.hardware.audit.v1",
+  "simulationTickHz": 200,
+  "virtualDeviceHz": 100,
+  "syntheticCases": [
+    {
+      "pattern": "middle",
+      "firstPromptMs": 700,
+      "offer": [
+        7,
+        8,
+        9
+      ],
+      "activeBeforeConsent": [],
+      "active": [
+        7,
+        8,
+        9
+      ],
+      "pendingCalibration": [],
+      "problem": [],
+      "paired": [],
+      "sourceFrames": 161,
+      "deviceHz": 100.0,
+      "postPeak": {
+        "samples": 57,
+        "windowMs": [
+          3200,
+          3760
+        ],
+        "p09DistanceFromRestAdc": [
+          314.0,
+          118.0
+        ],
+        "normalizedMiddleFlexion": [
+          0.56,
+          0.9586
+        ],
+        "largestBackwardStep": 0
+      }
+    },
+    {
+      "pattern": "partial",
+      "firstPromptMs": 700,
+      "offer": [
+        8,
+        9,
+        11,
+        14
+      ],
+      "activeBeforeConsent": [],
+      "active": [
+        8,
+        9,
+        11,
+        14
+      ],
+      "pendingCalibration": [],
+      "problem": [],
+      "paired": [],
+      "sourceFrames": 161,
+      "deviceHz": 100.0
+    },
+    {
+      "pattern": "all",
+      "firstPromptMs": 700,
+      "offer": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "activeBeforeConsent": [],
+      "active": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "pendingCalibration": [],
+      "problem": [],
+      "paired": [],
+      "sourceFrames": 161,
+      "deviceHz": 100.0
+    },
+    {
+      "pattern": "drop",
+      "firstPromptMs": 700,
+      "offer": [
+        7,
+        9
+      ],
+      "activeBeforeConsent": [],
+      "active": [
+        7
+      ],
+      "pendingCalibration": [],
+      "problem": [
+        9
+      ],
+      "paired": [],
+      "sourceFrames": 161,
+      "deviceHz": 100.0
+    },
+    {
+      "pattern": "none",
+      "firstPromptMs": null,
+      "offer": [],
+      "activeBeforeConsent": [],
+      "active": [],
+      "pendingCalibration": [],
+      "problem": [],
+      "paired": [],
+      "sourceFrames": 0,
+      "deviceHz": 0
+    },
+    {
+      "pattern": "noisy",
+      "firstPromptMs": 700,
+      "offer": [
+        7
+      ],
+      "activeBeforeConsent": [],
+      "active": [
+        7
+      ],
+      "pendingCalibration": [],
+      "problem": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        16
+      ],
+      "paired": [
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          12,
+          16
+        ]
+      ],
+      "sourceFrames": 161,
+      "deviceHz": 100.0
+    },
+    {
+      "pattern": "raw",
+      "firstPromptMs": 700,
+      "offer": [
+        7,
+        8,
+        9
+      ],
+      "activeBeforeConsent": [],
+      "active": [],
+      "pendingCalibration": [
+        7,
+        8,
+        9
+      ],
+      "problem": [],
+      "paired": [],
+      "sourceFrames": 161,
+      "deviceHz": 100.0
+    }
+  ],
+  "calibrationFixture": {
+    "scope": "synthetic fit against known forward curves, no physical accuracy estimate",
+    "startPhaseSweepCount": 40,
+    "framesPerSweep": 320,
+    "ports": [
+      8,
+      9
+    ],
+    "untrimmedMeanAbsoluteAdcError": 29.754,
+    "fittedMeanAbsoluteAdcError": 0.741,
+    "knownPeakIndex": 20,
+    "fittedPeakIndexRange": [
+      19,
+      21
+    ]
+  },
+  "syntheticSerialOffers": {
+    "rateHz": 54,
+    "durationSeconds": 7.2,
+    "cases": [
+      {
+        "pattern": "steady",
+        "everElectricallyQualified": [
+          2,
+          3,
+          5
+        ],
+        "prompts": [
+          {
+            "atMs": 1235,
+            "ports": [
+              2,
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "pattern": "intermittent",
+        "everElectricallyQualified": [
+          2,
+          3,
+          5
+        ],
+        "prompts": []
+      },
+      {
+        "pattern": "oneSteady",
+        "everElectricallyQualified": [
+          2,
+          3,
+          5
+        ],
+        "prompts": [
+          {
+            "atMs": 1235,
+            "ports": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "offlineCapture": {
+    "scope": "aggregate diagnostics only, no sensor ground truth",
+    "frames": 1615,
+    "durationSeconds": 29.957,
+    "hostHz": 53.878,
+    "anyQualifiedFrames": 0,
+    "everQualifiedPorts": [],
+    "bounceFrameCounts": [
+      {
+        "port": 10,
+        "count": 1588
+      },
+      {
+        "port": 11,
+        "count": 1588
+      },
+      {
+        "port": 12,
+        "count": 1588
+      },
+      {
+        "port": 14,
+        "count": 1588
+      },
+      {
+        "port": 15,
+        "count": 1580
+      },
+      {
+        "port": 16,
+        "count": 1584
+      }
+    ],
+    "pairFrameCounts": [
+      {
+        "ports": [
+          10,
+          14
+        ],
+        "count": 1588
+      },
+      {
+        "ports": [
+          11,
+          15
+        ],
+        "count": 1580
+      },
+      {
+        "ports": [
+          12,
+          16
+        ],
+        "count": 1584
+      }
+    ]
+  }
+}

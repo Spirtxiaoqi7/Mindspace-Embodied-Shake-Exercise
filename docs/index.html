@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MESE Research · Mindspace - Embodied Shake Exercise</title>
+    <meta
+      name="description"
+      content="MESE 是本地运行的具身研究工作台。回放 16 路霍尔、O6 抓握和 G1 全身仿真，查看模型指令到物理反馈之间的差异。"
+    />
+    <meta name="theme-color" content="#fcfbf7" />
+    <meta property="og:title" content="MESE Research · Mindspace - Embodied Shake Exercise" />
+    <meta
+      property="og:image"
+      content="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/assets/mese-cover.png"
+    />
+    <meta
+      property="og:description"
+      content="拖动 8.3 秒的抓取记录，看看霍尔读数开始回落后，机械手为什么还在继续收拢。"
+    />
+    <link rel="icon" href="site/symbol.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site/paper.css" />
+    <script src="site/viewer.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳转到正文</a>
+    <svg width="0" height="0" class="icons" aria-hidden="true">
+      <defs>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+        <symbol id="start" viewBox="0 0 24 24">
+          <path d="M7 4 20 12 7 20Z" stroke-width="1" fill="currentColor" />
+        </symbol>
+        <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="MESE Research 首页"
+          >MESE<i>.</i> <span>Research</span></a
+        >
+        <nav aria-label="页面导航">
+          <a href="#trace">信号回放</a><a href="#lab">工作台</a><a href="#results">实验结果</a
+          ><a href="#run">开始使用</a>
+        </nav>
+        <a class="external" href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise"
+          >GitHub <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="content">
+      <section class="wrap introduction" id="home" aria-labelledby="heading">
+        <img
+          class="cover"
+          width="1983"
+          height="793"
+          src="assets/mese-cover.png"
+          fetchpriority="high"
+          alt="MESE 概念插画，Mindspace 的看板娘戴着传感手套轻握橙色杯子，机械手在一旁。"
+        />
+        <div class="summary">
+          <div>
+            <p class="label"><b>v0.1.0</b> Mindspace – Embodied Shake Exercise</p>
+            <h1 id="heading">让模型看见动作的结果<span>。</span></h1>
+            <p class="deck">
+              把语言指令、手套信号和接触反馈放在同一条时间轴上。在本地运行 G1 全身仿真与 O6
+              抓取实验，逐帧查看动作如何发生。
+            </p>
+          </div>
+          <div class="access">
+            <a
+              class="button primary"
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE.exe"
+              ><svg aria-hidden="true"><use href="#download" /></svg>下载 Windows 科研版</a
+            >
+            <a
+              class="film"
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-walkthrough.mp4"
+              ><svg aria-hidden="true"><use href="#start" /></svg>查看完整操作视频 <small>02:01</small></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap part" id="trace" aria-labelledby="trace-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>01</b> Signal replay</p>
+            <h2 id="trace-head">读数开始回落，手指还在弯曲</h2>
+          </div>
+          <p>
+            中指的 P09 在半握时经过磁场峰值。再握紧，P09 会降低，近端的 P08
+            仍在升高。将两路信号和前几帧的变化一起读，可以辨别这次回落的方向。
+          </p>
+        </div>
+        <div id="player">
+          <div class="tape-head">
+            <span class="tag">仿真记录</span><strong>01 / 圆罐</strong>
+            <span>1,660 帧 · 200 Hz</span>
+            <a
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-synthetic.zip"
+              >下载原始样本 <svg aria-hidden="true"><use href="#download" /></svg
+            ></a>
+          </div>
+          <div class="reel">
+            <div class="window">
+              <video
+                id="footage"
+                data-src="assets/bench.mp4"
+                poster="assets/bench.png"
+                muted
+                playsinline
+                preload="auto"
+                width="448"
+                height="336"
+                aria-label="仿真相机拍摄 O6 握住圆罐、抬起再放回的过程"
+              ></video>
+              <span class="badge">O6 · 20 fps</span><output id="air">离桌 64.8 mm</output>
+            </div>
+            <div class="analysis">
+              <div class="numbers">
+                <div class="prox"><span>P08 近端</span><strong id="prox">1642</strong></div>
+                <div class="dist"><span>P09 指托</span><strong id="dist">1061</strong></div>
+                <div class="guide"><span>屈伸目标</span><strong id="aim">99.9%</strong></div>
+                <div class="read"><span>仿真反馈</span><strong id="joint">63.4%</strong></div>
+              </div>
+              <div id="chart" aria-hidden="true">
+                <svg id="plot" viewBox="0 0 640 198" preserveAspectRatio="none">
+                  <g class="grid"><path d="M0 10h640M0 54h640M0 98h640M0 142h640M0 186h640" /></g>
+                  <g id="curves"></g>
+                  <line id="cursor" x1="0" y1="0" x2="0" y2="198" />
+                  <g id="points"></g>
+                </svg>
+              </div>
+              <div class="scale"><span>ADC 900 – 1700</span><span>闭合度 0 – 100%</span></div>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" class="round" type="button" aria-label="播放" disabled>
+              <svg aria-hidden="true"><use href="#start" /></svg>
+            </button>
+            <output id="clock" for="seek">3.700 s</output>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="1659"
+              step="1"
+              value="740"
+              aria-label="仿真记录时间"
+              disabled
+            />
+            <span class="end">8.300 s</span>
+          </div>
+          <div class="jump" role="group" aria-label="跳转到关键帧">
+            <button type="button" data-frame="307">经过峰值 <span>1.535 s</span></button>
+            <button type="button" data-frame="480">继续收拢 <span>2.400 s</span></button>
+            <button type="button" data-frame="760">稳定抬起 <span>3.800 s</span></button>
+            <button type="button" data-frame="1500">放回松手 <span>7.500 s</span></button>
+          </div>
+          <p id="description" role="status">
+            曲线与仿真画面来自同一条合成记录。拖动滑块或按方向键逐帧检查。
+          </p>
+        </div>
+        <p class="caption">
+          霍尔数值为模拟 ADC 计数。两条闭合度曲线分别表示 O6
+          中指的控制目标与物理反馈。物体挡住手指后，目标和反馈会分开。图像每 50 ms 一帧，信号每 5 ms
+          一帧。
+        </p>
+      </section>
+      <section class="wrap part" id="lab" aria-labelledby="lab-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>02</b> Desktop lab</p>
+            <h2 id="lab-head">同一组动作，换个尺度观察</h2>
+          </div>
+          <p>
+            先在全身视图看手腕和身体的关系，再把手部指令交给独立的物理台架。接入手套后，可以只切换有信号、已标定的端口。
+          </p>
+        </div>
+        <div class="tour">
+          <div id="screens" role="tablist" aria-label="科研版桌面截图">
+            <button type="button" role="tab" data-view="whole" aria-selected="true">全身</button>
+            <button type="button" role="tab" data-view="grasp">抓握</button>
+            <button type="button" role="tab" data-view="hulls">碰撞</button>
+            <button type="button" role="tab" data-view="wearer">佩戴手</button>
+            <button type="button" role="tab" data-view="prompt">发现设备</button>
+            <button type="button" role="tab" data-view="hybrid">混合输入</button>
+            <button type="button" role="tab" data-view="control">模型接口</button>
+            <button type="button" role="tab" data-view="playback">回放</button>
+          </div>
+          <figure id="sheet" role="tabpanel">
+            <button type="button" id="full" aria-label="放大当前截图">
+              <img
+                id="shot"
+                loading="lazy"
+                src="assets/whole.png"
+                alt="G1 全身视图"
+                width="1440"
+                height="930"
+              />
+              <span
+                ><svg aria-hidden="true"><use href="#expand" /></svg
+              ></span>
+            </button>
+            <figcaption>
+              <span id="counter">01 / 08</span>
+              <p id="explain">
+                固定骨盆的 G1 有 29 个身体关节，右腕搭载六轴 O6。可调节目标并查看实际关节状态。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <dialog id="zoom" aria-label="科研版桌面截图大图">
+          <button class="round" aria-label="关闭大图" type="button">
+            <svg aria-hidden="true"><use href="#close" /></svg></button
+          ><img alt="" id="preview" />
+        </dialog>
+      </section>
+      <section class="wrap part" id="results" aria-labelledby="results-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>03</b> Evaluation</p>
+            <h2 id="results-head">哪些条件下，抓握会失败？</h2>
+          </div>
+          <p>
+            把掌心初始位置横向偏移 16 mm
+            后，球掉了，圆罐仍碰着食指，方盒侧躺。只看稳定释放，方盒这一次算成功。加上放回姿态要求，三次都失败了。
+          </p>
+        </div>
+        <div class="findings">
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/evidence/hand-regression.json"
+            ><strong>120<span>/120</span></strong>
+            <h3>合成输入抓放</h3>
+            <p>60 轮标准条件与 60 轮小扰动，覆盖五种采样率与四档速度。</p>
+            <span
+              >回归记录 <svg aria-hidden="true"><use href="#out" /></svg></span
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/evidence/hand-contact.json"
+            ><strong>0<span>/3</span></strong>
+            <h3>初始偏移 16 mm</h3>
+            <p>直接输入六轴指令。按稳定放回及姿态判据计，三个物体均失败。</p>
+            <span
+              >失败样本 <svg aria-hidden="true"><use href="#out" /></svg></span
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/evidence/hand-render.json"
+            ><strong>≤0.028<span> mm</span></strong>
+            <h3>物体外形尺寸偏差</h3>
+            <p>对照带装饰的显示模型与三件物体的标称尺寸。另抽检 249 帧的接触点。</p>
+            <span
+              >渲染复核 <svg aria-hidden="true"><use href="#out" /></svg></span
+          ></a>
+        </div>
+        <p class="caption">
+          这些结果来自特定的 MuJoCo 场景，无法直接推算实体手成功率、负载或佩戴精度。<a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/hand-physics.md"
+            >查看实验条件、指标和反例 ↗</a
+          >
+        </p>
+      </section>
+      <section class="wrap part" id="run" aria-labelledby="run-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>04</b> Reproduce</p>
+            <h2 id="run-head">在本机开始一次实验</h2>
+          </div>
+          <p>
+            科研版提供模型接口、仿真和数据采集，可离线使用。推理由外部模型完成。面向日常设备联动的应用版仍在规划中。
+          </p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/tag/v0.1.0"
+            ><strong>01</strong><span>下载桌面程序与校验文件</span><small>Windows x64 · WebView2</small
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/hardware.md"
+            ><strong>02</strong><span>接入霍尔手套</span><small>P01 – P16 · USB 串口</small
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/controllers.md"
+            ><strong>03</strong><span>从一次观测提交一个动作</span><small>VLA · WAM · LLM · Agent</small
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/dataset.md"
+            ><strong>04</strong><span>提取同步的四视角数据</span><small>RGB-D · JSONL · CSV</small
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/validation.md"
+            ><strong>05</strong><span>复现实验与交互检查</span><small>测试命令与视频索引</small
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#home">MESE<i>.</i></a
+        ><a href="https://github.com/Spirtxiaoqi7/Mindspace">Mindspace</a
+        ><a
+          href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/assets/illustration.md"
+          >封面创作</a
+        ><a
+          href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/README.en.md"
+          lang="en"
+          >English</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

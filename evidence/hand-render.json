@@ -1,0 +1,90 @@
+{
+  "node": "v24.24.0",
+  "three": "164",
+  "frames": 249,
+  "loadedHullMeshes": 37,
+  "markerCount": 1766,
+  "maxNormalError": 8.583218230807879e-16,
+  "cases": {
+    "can": {
+      "sizeWithDecorationMm": [
+        44.020001,
+        44.020001,
+        108.0
+      ],
+      "frames": 83,
+      "objectDistancesMm": {
+        "samples": 398,
+        "median": 0.046021,
+        "p95": 0.151376,
+        "max": 0.180553
+      },
+      "handDistancesMm": {
+        "samples": 398,
+        "median": 0.091917,
+        "p95": 0.513218,
+        "max": 0.674435
+      },
+      "nominalSizeMm": [
+        44.0,
+        44.0,
+        108.0
+      ],
+      "maxExtentErrorMm": 0.020001
+    },
+    "box": {
+      "sizeWithDecorationMm": [
+        42.020001,
+        42.020001,
+        104.010001
+      ],
+      "frames": 83,
+      "objectDistancesMm": {
+        "samples": 547,
+        "median": 0.038088,
+        "p95": 0.182394,
+        "max": 0.219091
+      },
+      "handDistancesMm": {
+        "samples": 547,
+        "median": 0.027074,
+        "p95": 0.081001,
+        "max": 0.413405
+      },
+      "nominalSizeMm": [
+        42.0,
+        42.0,
+        104.0
+      ],
+      "maxExtentErrorMm": 0.020001
+    },
+    "ball": {
+      "sizeWithDecorationMm": [
+        62.027656,
+        61.999999,
+        61.999999
+      ],
+      "frames": 83,
+      "objectDistancesMm": {
+        "samples": 269,
+        "median": 0.086537,
+        "p95": 0.124484,
+        "max": 0.141766
+      },
+      "handDistancesMm": {
+        "samples": 269,
+        "median": 0.083589,
+        "p95": 0.624028,
+        "max": 1.164589
+      },
+      "nominalSizeMm": [
+        62.0,
+        62.0,
+        62.0
+      ],
+      "maxExtentErrorMm": 0.027656
+    }
+  },
+  "controlHz": 200,
+  "sampleHz": 10.0
+}

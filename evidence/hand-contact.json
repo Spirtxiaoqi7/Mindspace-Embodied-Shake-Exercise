@@ -1,0 +1,1195 @@
+{
+  "mujoco": "3.17.0",
+  "source": "Direct six-axis bench servo commands without the Hall decoder",
+  "controlHz": 200,
+  "solverHz": 1600,
+  "tipPairMarginMm": 0.2,
+  "touchN": 0.01,
+  "visualPointBudget": 12,
+  "ratedSlewRadSec": [
+    0.66,
+    1.36,
+    1.3,
+    1.3,
+    1.3,
+    1.3
+  ],
+  "benchProbe": {
+    "contactGeoms": [
+      "rh_pinky_distal"
+    ],
+    "peakHandBenchN": 8.648577,
+    "restHandBenchN": 8.170568,
+    "peakHandBenchDepthMm": 0.17768,
+    "opposed": false,
+    "objectLifted": false
+  },
+  "abruptClose": {
+    "frames": 500,
+    "peakSelfForceN": 7.39216,
+    "peakSelfDepthMm": 0.0,
+    "framesWithHullOverlap": 0,
+    "placed": false
+  },
+  "ratedAbruptClose": {
+    "frames": 500,
+    "peakSelfForceN": 12.35242,
+    "peakSelfDepthMm": 0.0,
+    "framesWithHullOverlap": 0,
+    "placed": false
+  },
+  "trials": [
+    {
+      "item": "can",
+      "case": "nominal",
+      "ticks": 1659,
+      "maxContacts": 14,
+      "peakNormalSumN": {
+        "grip": 65.252778,
+        "support": 26.451928,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.38866,
+        "support": 0.21937,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 7921,
+      "belowTouchThreshold": 11,
+      "maxHingeLimitOvershootRad": 0.0031799,
+      "maxMimicResidualRad": 0.009951,
+      "firstSeconds": {
+        "opposed": 1.47,
+        "lifted": 3.34,
+        "placed": 7.05
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 64.775,
+      "finalXYmm": [
+        17.004,
+        3.755
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 17.413,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "nominal",
+      "ticks": 1659,
+      "maxContacts": 18,
+      "peakNormalSumN": {
+        "grip": 58.957233,
+        "support": 17.879383,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.4278,
+        "support": 0.20358,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 14541,
+      "belowTouchThreshold": 12,
+      "maxHingeLimitOvershootRad": 0.0067194,
+      "maxMimicResidualRad": 0.0091034,
+      "firstSeconds": {
+        "opposed": 1.37,
+        "lifted": 3.34,
+        "placed": 6.935
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 64.837,
+      "finalXYmm": [
+        8.67,
+        0.257
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 8.674,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "nominal",
+      "ticks": 1659,
+      "maxContacts": 8,
+      "peakNormalSumN": {
+        "grip": 50.409018,
+        "support": 8.80701,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.32969,
+        "support": 0.1554,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 5413,
+      "belowTouchThreshold": 3,
+      "maxHingeLimitOvershootRad": 0.0005439,
+      "maxMimicResidualRad": 0.0066757,
+      "firstSeconds": {
+        "opposed": 1.38,
+        "lifted": 3.315,
+        "placed": 6.555
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 66.698,
+      "finalXYmm": [
+        17.778,
+        -5.177
+      ],
+      "finalTiltCos": 0.95811,
+      "finalTiltDeg": null,
+      "uprightPlaced": true,
+      "targetErrorMm": 18.517,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "open",
+      "ticks": 1659,
+      "maxContacts": 12,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 1.505609,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04473,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.7e-05,
+      "maxMimicResidualRad": 0.0002545,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        0.0,
+        -0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 0.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "open",
+      "ticks": 1659,
+      "maxContacts": 4,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 1.292671,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04568,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.7e-05,
+      "maxMimicResidualRad": 0.0002545,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        0.0,
+        0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 0.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "open",
+      "ticks": 1659,
+      "maxContacts": 1,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 0.939247,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04995,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.7e-05,
+      "maxMimicResidualRad": 0.0002545,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        0.0,
+        0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": null,
+      "uprightPlaced": false,
+      "targetErrorMm": 0.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "empty",
+      "ticks": 1659,
+      "maxContacts": 16,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 1.505609,
+        "self": 6.88747,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04473,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.5e-06,
+      "maxMimicResidualRad": 0.0036408,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        200.0,
+        -0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 200.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "empty",
+      "ticks": 1659,
+      "maxContacts": 8,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 1.292671,
+        "self": 6.88747,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04568,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.5e-06,
+      "maxMimicResidualRad": 0.0036408,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        200.0,
+        0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 200.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "empty",
+      "ticks": 1659,
+      "maxContacts": 5,
+      "peakNormalSumN": {
+        "grip": 0.0,
+        "support": 0.939247,
+        "self": 6.88747,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.0,
+        "support": 0.04995,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 0,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 8.5e-06,
+      "maxMimicResidualRad": 0.0036408,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 0.0,
+      "finalXYmm": [
+        200.0,
+        0.0
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": null,
+      "uprightPlaced": false,
+      "targetErrorMm": 200.0,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "thumb-only",
+      "ticks": 1659,
+      "maxContacts": 12,
+      "peakNormalSumN": {
+        "grip": 11.337285,
+        "support": 10.083665,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.31103,
+        "support": 0.14507,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 3369,
+      "belowTouchThreshold": 2,
+      "maxHingeLimitOvershootRad": 0.000524,
+      "maxMimicResidualRad": 0.0037712,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 60.726,
+      "finalXYmm": [
+        3.62,
+        9.803
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 10.45,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "thumb-only",
+      "ticks": 1659,
+      "maxContacts": 8,
+      "peakNormalSumN": {
+        "grip": 15.664343,
+        "support": 5.160062,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.16682,
+        "support": 0.06919,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 5170,
+      "belowTouchThreshold": 3,
+      "maxHingeLimitOvershootRad": 1.4e-06,
+      "maxMimicResidualRad": 0.0029807,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.403,
+      "finalXYmm": [
+        -2.129,
+        5.129
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 5.553,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "thumb-only",
+      "ticks": 1659,
+      "maxContacts": 3,
+      "peakNormalSumN": {
+        "grip": 19.951645,
+        "support": 9.964999,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.26049,
+        "support": 0.21079,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 1898,
+      "belowTouchThreshold": 1,
+      "maxHingeLimitOvershootRad": 1.6e-06,
+      "maxMimicResidualRad": 0.0039048,
+      "firstSeconds": {},
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.451,
+      "finalXYmm": [
+        -1.012,
+        -3.328
+      ],
+      "finalTiltCos": 0.99195,
+      "finalTiltDeg": null,
+      "uprightPlaced": false,
+      "targetErrorMm": 3.479,
+      "lifted": false,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "open-in-air",
+      "ticks": 1659,
+      "maxContacts": 14,
+      "peakNormalSumN": {
+        "grip": 65.564002,
+        "support": 26.451928,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.38866,
+        "support": 1.0897,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 4026,
+      "belowTouchThreshold": 11,
+      "maxHingeLimitOvershootRad": 0.0031799,
+      "maxMimicResidualRad": 0.009951,
+      "firstSeconds": {
+        "opposed": 1.47,
+        "lifted": 3.34,
+        "lost": 3.84
+      },
+      "freeFlightDifferences": 23,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": 1.2612133559741778e-13,
+      "highestMm": 69.942,
+      "finalXYmm": [
+        -0.129,
+        11.362
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 11.362,
+      "lifted": true,
+      "lost": true,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "open-in-air",
+      "ticks": 1659,
+      "maxContacts": 18,
+      "peakNormalSumN": {
+        "grip": 55.756557,
+        "support": 17.879383,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.4278,
+        "support": 1.59309,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 6626,
+      "belowTouchThreshold": 13,
+      "maxHingeLimitOvershootRad": 0.0067194,
+      "maxMimicResidualRad": 0.0091034,
+      "firstSeconds": {
+        "opposed": 1.37,
+        "lifted": 3.34,
+        "lost": 3.865
+      },
+      "freeFlightDifferences": 21,
+      "interFrameContactIntervals": 6,
+      "maxFreeFlightGravityErrorMps2": 1.2612133559741778e-13,
+      "highestMm": 72.687,
+      "finalXYmm": [
+        -53.537,
+        -27.54
+      ],
+      "finalTiltCos": 0.0,
+      "finalTiltDeg": 90.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 60.205,
+      "lifted": true,
+      "lost": true,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "open-in-air",
+      "ticks": 1659,
+      "maxContacts": 6,
+      "peakNormalSumN": {
+        "grip": 59.859266,
+        "support": 3.964735,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.4316,
+        "support": 1.48525,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 2545,
+      "belowTouchThreshold": 1,
+      "maxHingeLimitOvershootRad": 0.0005439,
+      "maxMimicResidualRad": 0.0089592,
+      "firstSeconds": {
+        "opposed": 1.38,
+        "lifted": 3.315,
+        "lost": 3.82
+      },
+      "freeFlightDifferences": 22,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": 1.2612133559741778e-13,
+      "highestMm": 69.357,
+      "finalXYmm": [
+        -372.091,
+        -314.727
+      ],
+      "finalTiltCos": 0.32833,
+      "finalTiltDeg": null,
+      "uprightPlaced": false,
+      "targetErrorMm": 487.345,
+      "lifted": true,
+      "lost": true,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "rated-slew",
+      "ticks": 1659,
+      "maxContacts": 13,
+      "peakNormalSumN": {
+        "grip": 67.538967,
+        "support": 25.974196,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.60541,
+        "support": 0.17204,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 7960,
+      "belowTouchThreshold": 14,
+      "maxHingeLimitOvershootRad": 0.0047121,
+      "maxMimicResidualRad": 0.0100071,
+      "firstSeconds": {
+        "opposed": 1.47,
+        "lifted": 3.345,
+        "placed": 7.405
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 64.765,
+      "finalXYmm": [
+        17.361,
+        4.416
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 17.914,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "rated-slew",
+      "ticks": 1659,
+      "maxContacts": 20,
+      "peakNormalSumN": {
+        "grip": 58.100473,
+        "support": 20.920905,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.40195,
+        "support": 0.18827,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 15560,
+      "belowTouchThreshold": 15,
+      "maxHingeLimitOvershootRad": 0.0107361,
+      "maxMimicResidualRad": 0.0092444,
+      "firstSeconds": {
+        "opposed": 1.385,
+        "lifted": 3.35,
+        "placed": 7.1
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.827,
+      "finalXYmm": [
+        12.461,
+        -1.409
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 12.541,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "rated-slew",
+      "ticks": 1659,
+      "maxContacts": 6,
+      "peakNormalSumN": {
+        "grip": 44.836687,
+        "support": 18.698325,
+        "self": 3.807487,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.43987,
+        "support": 0.29197,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 3556,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 0.0013014,
+      "maxMimicResidualRad": 0.0106186,
+      "firstSeconds": {
+        "opposed": 1.53,
+        "lifted": 3.395,
+        "placed": 6.78
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 58.344,
+      "finalXYmm": [
+        50.991,
+        -11.175
+      ],
+      "finalTiltCos": 0.92487,
+      "finalTiltDeg": null,
+      "uprightPlaced": true,
+      "targetErrorMm": 52.201,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "half-torque",
+      "ticks": 1659,
+      "maxContacts": 14,
+      "peakNormalSumN": {
+        "grip": 30.793065,
+        "support": 14.447205,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.37633,
+        "support": 0.14606,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 8242,
+      "belowTouchThreshold": 13,
+      "maxHingeLimitOvershootRad": 0.0017258,
+      "maxMimicResidualRad": 0.005357,
+      "firstSeconds": {
+        "opposed": 1.47,
+        "lifted": 3.37,
+        "placed": 7.15
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 62.383,
+      "finalXYmm": [
+        17.39,
+        -2.531
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 17.573,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "half-torque",
+      "ticks": 1659,
+      "maxContacts": 18,
+      "peakNormalSumN": {
+        "grip": 39.536377,
+        "support": 9.092036,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.31067,
+        "support": 0.12152,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 14468,
+      "belowTouchThreshold": 26,
+      "maxHingeLimitOvershootRad": 0.0051745,
+      "maxMimicResidualRad": 0.0046401,
+      "firstSeconds": {
+        "opposed": 1.37,
+        "lifted": 3.36,
+        "placed": 7.025
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.03,
+      "finalXYmm": [
+        8.377,
+        -2.115
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 8.64,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "half-torque",
+      "ticks": 1659,
+      "maxContacts": 7,
+      "peakNormalSumN": {
+        "grip": 25.183671,
+        "support": 9.796787,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.25134,
+        "support": 0.17704,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 4060,
+      "belowTouchThreshold": 1,
+      "maxHingeLimitOvershootRad": 0.0023654,
+      "maxMimicResidualRad": 0.0046409,
+      "firstSeconds": {
+        "opposed": 1.38,
+        "lifted": 3.345,
+        "placed": 6.55
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.592,
+      "finalXYmm": [
+        16.291,
+        -3.664
+      ],
+      "finalTiltCos": 0.97843,
+      "finalTiltDeg": null,
+      "uprightPlaced": true,
+      "targetErrorMm": 16.698,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "rated-slew-fast",
+      "ticks": 829,
+      "maxContacts": 12,
+      "peakNormalSumN": {
+        "grip": 79.288371,
+        "support": 14.315358,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.50582,
+        "support": 0.13006,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 4056,
+      "belowTouchThreshold": 6,
+      "maxHingeLimitOvershootRad": 0.0059086,
+      "maxMimicResidualRad": 0.0085009,
+      "firstSeconds": {
+        "opposed": 0.905,
+        "lifted": 1.86
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 70.204,
+      "finalXYmm": [
+        23.831,
+        -2.237
+      ],
+      "finalTiltCos": 0.99984,
+      "finalTiltDeg": 1.01,
+      "uprightPlaced": false,
+      "targetErrorMm": 23.936,
+      "lifted": true,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "box",
+      "case": "rated-slew-fast",
+      "ticks": 829,
+      "maxContacts": 19,
+      "peakNormalSumN": {
+        "grip": 57.952904,
+        "support": 27.60519,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.39404,
+        "support": 0.28845,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 7006,
+      "belowTouchThreshold": 15,
+      "maxHingeLimitOvershootRad": 0.0114703,
+      "maxMimicResidualRad": 0.0086932,
+      "firstSeconds": {
+        "opposed": 0.825,
+        "lifted": 1.9,
+        "placed": 3.835
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 62.821,
+      "finalXYmm": [
+        13.647,
+        -2.186
+      ],
+      "finalTiltCos": 1.0,
+      "finalTiltDeg": 0.0,
+      "uprightPlaced": true,
+      "targetErrorMm": 13.821,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "rated-slew-fast",
+      "ticks": 829,
+      "maxContacts": 10,
+      "peakNormalSumN": {
+        "grip": 49.523627,
+        "support": 16.972697,
+        "self": 9.120222,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.31471,
+        "support": 0.2705,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 1926,
+      "belowTouchThreshold": 0,
+      "maxHingeLimitOvershootRad": 0.0,
+      "maxMimicResidualRad": 0.008941,
+      "firstSeconds": {
+        "opposed": 1.405,
+        "lifted": 1.885,
+        "placed": 3.615
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 63.753,
+      "finalXYmm": [
+        42.347,
+        -5.587
+      ],
+      "finalTiltCos": 0.3481,
+      "finalTiltDeg": null,
+      "uprightPlaced": true,
+      "targetErrorMm": 42.714,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "can",
+      "case": "lateral-offset",
+      "ticks": 1659,
+      "maxContacts": 13,
+      "peakNormalSumN": {
+        "grip": 101.983603,
+        "support": 30.575237,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.56149,
+        "support": 0.20738,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 8592,
+      "belowTouchThreshold": 13,
+      "maxHingeLimitOvershootRad": 0.0066395,
+      "maxMimicResidualRad": 0.0086256,
+      "firstSeconds": {
+        "opposed": 1.475,
+        "lifted": 3.335
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 70.219,
+      "finalXYmm": [
+        -29.513,
+        14.282
+      ],
+      "finalTiltCos": 0.77477,
+      "finalTiltDeg": 39.22,
+      "uprightPlaced": false,
+      "targetErrorMm": 32.787,
+      "lifted": true,
+      "lost": false,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": [
+        1
+      ]
+    },
+    {
+      "item": "box",
+      "case": "lateral-offset",
+      "ticks": 1659,
+      "maxContacts": 20,
+      "peakNormalSumN": {
+        "grip": 90.748745,
+        "support": 34.276947,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.88437,
+        "support": 1.78323,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 15345,
+      "belowTouchThreshold": 8,
+      "maxHingeLimitOvershootRad": 0.0006746,
+      "maxMimicResidualRad": 0.0129578,
+      "firstSeconds": {
+        "opposed": 1.5,
+        "lifted": 3.335,
+        "placed": 6.8
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 66.491,
+      "finalXYmm": [
+        -28.457,
+        4.004
+      ],
+      "finalTiltCos": -0.0,
+      "finalTiltDeg": 90.0,
+      "uprightPlaced": false,
+      "targetErrorMm": 28.738,
+      "lifted": true,
+      "lost": false,
+      "placed": true,
+      "finalOnTable": true,
+      "finalContact": []
+    },
+    {
+      "item": "ball",
+      "case": "lateral-offset",
+      "ticks": 1659,
+      "maxContacts": 6,
+      "peakNormalSumN": {
+        "grip": 59.15594,
+        "support": 34.167965,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "peakPenetrationMm": {
+        "grip": 0.5076,
+        "support": 0.42406,
+        "self": 0.0,
+        "bench": 0.0
+      },
+      "gripPoints": 3456,
+      "belowTouchThreshold": 2,
+      "maxHingeLimitOvershootRad": 0.0026073,
+      "maxMimicResidualRad": 0.0144646,
+      "firstSeconds": {
+        "opposed": 1.425,
+        "lifted": 3.3,
+        "lost": 6.42
+      },
+      "freeFlightDifferences": 0,
+      "interFrameContactIntervals": 0,
+      "maxFreeFlightGravityErrorMps2": null,
+      "highestMm": 60.897,
+      "finalXYmm": [
+        -637.034,
+        -609.537
+      ],
+      "finalTiltCos": -0.32873,
+      "finalTiltDeg": null,
+      "uprightPlaced": false,
+      "targetErrorMm": 881.673,
+      "lifted": true,
+      "lost": true,
+      "placed": false,
+      "finalOnTable": true,
+      "finalContact": []
+    }
+  ]
+}

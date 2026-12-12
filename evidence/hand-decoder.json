@@ -1,0 +1,77 @@
+{
+  "python": "3.13.15",
+  "mujoco": "3.17.0",
+  "independent": {
+    "trials": 160,
+    "full": {
+      "mean_pp": 0.778,
+      "p95_pp": 2.114,
+      "max_pp": 5.027
+    },
+    "partial": {
+      "mean_pp": 0.893,
+      "p95_pp": 2.196,
+      "max_pp": 5.801
+    },
+    "one_channel_linear": {
+      "mean_pp": 39.289,
+      "p95_pp": 86.819,
+      "max_pp": 89.398
+    },
+    "held_frames": 6880,
+    "missed_peaks": 0,
+    "false_open": 0,
+    "simple_false_open": 5437,
+    "false_close_turn": 0
+  },
+  "rate": [
+    {
+      "hz": 6,
+      "frames": 21,
+      "mean_pp": 30.248,
+      "p95_pp": 94.317,
+      "max_pp": 99.949,
+      "closes": 2
+    },
+    {
+      "hz": 10,
+      "frames": 35,
+      "mean_pp": 18.809,
+      "p95_pp": 72.832,
+      "max_pp": 89.389,
+      "closes": 4
+    },
+    {
+      "hz": 25,
+      "frames": 88,
+      "mean_pp": 8.926,
+      "p95_pp": 32.532,
+      "max_pp": 42.789,
+      "closes": 7
+    },
+    {
+      "hz": 55,
+      "frames": 193,
+      "mean_pp": 4.204,
+      "p95_pp": 16.625,
+      "max_pp": 22.834,
+      "closes": 7
+    },
+    {
+      "hz": 100,
+      "frames": 350,
+      "mean_pp": 2.459,
+      "p95_pp": 9.467,
+      "max_pp": 12.439,
+      "closes": 7
+    },
+    {
+      "hz": 200,
+      "frames": 700,
+      "mean_pp": 1.875,
+      "p95_pp": 6.431,
+      "max_pp": 8.395,
+      "closes": 7
+    }
+  ]
+}

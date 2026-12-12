@@ -1,0 +1,47 @@
+{
+  "first": 1024,
+  "count": 1024,
+  "summary": {
+    "trials": 1024,
+    "trial_mean_pp": 0.788,
+    "p95_of_means_pp": 2.336,
+    "worst_trial": {
+      "seed": 1215,
+      "hz": 55,
+      "tip_lag_ms": 180,
+      "duration_s": 0.45,
+      "peak": 0.77,
+      "sign": 1,
+      "sigma": 3.809,
+      "top": 1.0,
+      "mean_pp": 5.491,
+      "p95_pp": 23.8289,
+      "max_pp": 33.1932,
+      "max_step_pp": 21.8182,
+      "false_open": 0,
+      "false_close": 0,
+      "overshoot": 0
+    },
+    "worst_frame": {
+      "seed": 1215,
+      "hz": 55,
+      "tip_lag_ms": 180,
+      "duration_s": 0.45,
+      "peak": 0.77,
+      "sign": 1,
+      "sigma": 3.809,
+      "top": 1.0,
+      "mean_pp": 5.491,
+      "p95_pp": 23.8289,
+      "max_pp": 33.1932,
+      "max_step_pp": 21.8182,
+      "false_open": 0,
+      "false_close": 0,
+      "overshoot": 0
+    },
+    "means_above_5pp": 10,
+    "false_open": 0,
+    "false_close": 0,
+    "overshoot": 0
+  }
+}

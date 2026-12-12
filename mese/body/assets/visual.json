@@ -1,0 +1,1059 @@
+{
+  "source": "526cc497b73413ecd990200b926be9357c6e6b26",
+  "parts": [
+    {
+      "name": "pelvis",
+      "link": "pelvis",
+      "material": "black",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 0,
+      "vertices": 12762,
+      "triangles": 21216,
+      "bounds": [
+        [
+          -0.0487503,
+          -0.06445248,
+          -0.14745001
+        ],
+        [
+          0.04875051,
+          0.06445248,
+          0.0025
+        ]
+      ]
+    },
+    {
+      "name": "pelvis_contour_link",
+      "link": "pelvis",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 407736,
+      "vertices": 20047,
+      "triangles": 36102,
+      "bounds": [
+        [
+          -0.05812805,
+          -0.06776074,
+          -0.15200548
+        ],
+        [
+          0.06143124,
+          0.06777639,
+          -0.0277639
+        ]
+      ]
+    },
+    {
+      "name": "left_hip_pitch_link",
+      "link": "left_hip_pitch_link",
+      "material": "black",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1081524,
+      "vertices": 2236,
+      "triangles": 3632,
+      "bounds": [
+        [
+          -0.04231603,
+          0.0,
+          -0.08004376
+        ],
+        [
+          0.04024069,
+          0.09881081,
+          0.03712092
+        ]
+      ]
+    },
+    {
+      "name": "left_hip_roll_link",
+      "link": "left_hip_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1151940,
+      "vertices": 3054,
+      "triangles": 3842,
+      "bounds": [
+        [
+          -0.02631885,
+          -0.04911655,
+          -0.12412408
+        ],
+        [
+          0.08016039,
+          0.0487742,
+          0.04648477
+        ]
+      ]
+    },
+    {
+      "name": "left_hip_yaw_link",
+      "link": "left_hip_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1234692,
+      "vertices": 3965,
+      "triangles": 5924,
+      "bounds": [
+        [
+          -0.12724932,
+          -0.04538328,
+          -0.22623079
+        ],
+        [
+          0.05238468,
+          0.04329936,
+          1e-08
+        ]
+      ]
+    },
+    {
+      "name": "left_knee_link",
+      "link": "left_knee_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1353360,
+      "vertices": 11415,
+      "triangles": 17096,
+      "bounds": [
+        [
+          -0.03989659,
+          -0.03588642,
+          -0.31507275
+        ],
+        [
+          0.06391962,
+          0.03581269,
+          0.04004928
+        ]
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_link",
+      "link": "left_ankle_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1695492,
+      "vertices": 1374,
+      "triangles": 1422,
+      "bounds": [
+        [
+          -0.0245,
+          -0.00644219,
+          -0.02455791
+        ],
+        [
+          0.01150002,
+          0.00655783,
+          0.01288997
+        ]
+      ]
+    },
+    {
+      "name": "left_ankle_roll_link",
+      "link": "left_ankle_roll_link",
+      "material": "black",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1729044,
+      "vertices": 6981,
+      "triangles": 13066,
+      "bounds": [
+        [
+          -0.06584137,
+          -0.03774179,
+          -0.03540915
+        ],
+        [
+          0.14236535,
+          0.0378409,
+          0.0235839
+        ]
+      ]
+    },
+    {
+      "name": "right_hip_pitch_link",
+      "link": "right_hip_pitch_link",
+      "material": "black",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 1969608,
+      "vertices": 2223,
+      "triangles": 3624,
+      "bounds": [
+        [
+          -0.04231603,
+          -0.09881081,
+          -0.08004376
+        ],
+        [
+          0.04024069,
+          -0.0,
+          0.03712009
+        ]
+      ]
+    },
+    {
+      "name": "right_hip_roll_link",
+      "link": "right_hip_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2039772,
+      "vertices": 2984,
+      "triangles": 3852,
+      "bounds": [
+        [
+          -0.02631885,
+          -0.0487742,
+          -0.12412408
+        ],
+        [
+          0.08016039,
+          0.04911655,
+          0.04648477
+        ]
+      ]
+    },
+    {
+      "name": "right_hip_yaw_link",
+      "link": "right_hip_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2121804,
+      "vertices": 3969,
+      "triangles": 5924,
+      "bounds": [
+        [
+          -0.12724932,
+          -0.04329936,
+          -0.22623079
+        ],
+        [
+          0.05238468,
+          0.04538328,
+          1e-08
+        ]
+      ]
+    },
+    {
+      "name": "right_knee_link",
+      "link": "right_knee_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2240520,
+      "vertices": 11374,
+      "triangles": 17044,
+      "bounds": [
+        [
+          -0.03989659,
+          -0.03581317,
+          -0.31507275
+        ],
+        [
+          0.06391962,
+          0.03588281,
+          0.04004928
+        ]
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_link",
+      "link": "right_ankle_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2581536,
+      "vertices": 1374,
+      "triangles": 1422,
+      "bounds": [
+        [
+          -0.0245,
+          -0.00655783,
+          -0.02455791
+        ],
+        [
+          0.01150002,
+          0.00644219,
+          0.01288997
+        ]
+      ]
+    },
+    {
+      "name": "right_ankle_roll_link",
+      "link": "right_ankle_roll_link",
+      "material": "black",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2615088,
+      "vertices": 6996,
+      "triangles": 13074,
+      "bounds": [
+        [
+          -0.06584137,
+          -0.0378409,
+          -0.03540915
+        ],
+        [
+          0.14236535,
+          0.03774179,
+          0.0235839
+        ]
+      ]
+    },
+    {
+      "name": "waist_yaw_link",
+      "link": "waist_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 2855928,
+      "vertices": 10272,
+      "triangles": 12398,
+      "bounds": [
+        [
+          -0.04249988,
+          -0.04246887,
+          -0.00020058
+        ],
+        [
+          0.04236858,
+          0.04246228,
+          0.05399982
+        ]
+      ]
+    },
+    {
+      "name": "waist_roll_link",
+      "link": "waist_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 3127968,
+      "vertices": 1038,
+      "triangles": 1716,
+      "bounds": [
+        [
+          -0.01700076,
+          -0.01000189,
+          -0.01199341
+        ],
+        [
+          0.01700076,
+          0.0100019,
+          0.01199339
+        ]
+      ]
+    },
+    {
+      "name": "torso_link",
+      "link": "torso_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 3161016,
+      "vertices": 36391,
+      "triangles": 51410,
+      "bounds": [
+        [
+          -0.06664276,
+          -0.10771312,
+          -0.0089087
+        ],
+        [
+          0.08362708,
+          0.10771439,
+          0.31161943
+        ]
+      ]
+    },
+    {
+      "name": "logo_link",
+      "link": "torso_link",
+      "material": "black",
+      "pos": [
+        0.0039635,
+        0.0,
+        -0.044
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 4214628,
+      "vertices": 4934,
+      "triangles": 4866,
+      "bounds": [
+        [
+          -0.07257412,
+          -0.07450835,
+          0.25697878
+        ],
+        [
+          0.07682295,
+          0.07480009,
+          0.28617293
+        ]
+      ]
+    },
+    {
+      "name": "head_link",
+      "link": "torso_link",
+      "material": "black",
+      "pos": [
+        0.0039635,
+        0.0,
+        -0.044
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 4332228,
+      "vertices": 11259,
+      "triangles": 18654,
+      "bounds": [
+        [
+          -0.06635622,
+          -0.07777461,
+          0.32479587
+        ],
+        [
+          0.07398403,
+          0.07781664,
+          0.53057259
+        ]
+      ]
+    },
+    {
+      "name": "left_shoulder_pitch_link",
+      "link": "left_shoulder_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 4691184,
+      "vertices": 1971,
+      "triangles": 3534,
+      "bounds": [
+        [
+          -0.03101241,
+          -1e-08,
+          -0.05032987
+        ],
+        [
+          0.03103597,
+          0.07449751,
+          0.04004951
+        ]
+      ]
+    },
+    {
+      "name": "left_shoulder_roll_link",
+      "link": "left_shoulder_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 4757244,
+      "vertices": 5197,
+      "triangles": 8004,
+      "bounds": [
+        [
+          -0.04015265,
+          -0.03291531,
+          -0.1032
+        ],
+        [
+          0.04103577,
+          0.03994247,
+          0.03342677
+        ]
+      ]
+    },
+    {
+      "name": "left_shoulder_yaw_link",
+      "link": "left_shoulder_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 4915656,
+      "vertices": 3004,
+      "triangles": 4982,
+      "bounds": [
+        [
+          -0.0328107,
+          -0.04141251,
+          -0.11369693
+        ],
+        [
+          0.04837481,
+          0.03310637,
+          0.03157415
+        ]
+      ]
+    },
+    {
+      "name": "left_elbow_link",
+      "link": "left_elbow_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 5011488,
+      "vertices": 1362,
+      "triangles": 1774,
+      "bounds": [
+        [
+          -0.02977511,
+          -0.03125531,
+          -0.04543028
+        ],
+        [
+          0.10000002,
+          0.03477716,
+          0.02977511
+        ]
+      ]
+    },
+    {
+      "name": "left_wrist_roll_link",
+      "link": "left_wrist_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 5049120,
+      "vertices": 4497,
+      "triangles": 7122,
+      "bounds": [
+        [
+          -0.0,
+          -0.03049427,
+          -0.02999999
+        ],
+        [
+          0.05599305,
+          0.03,
+          0.02999999
+        ]
+      ]
+    },
+    {
+      "name": "left_wrist_pitch_link",
+      "link": "left_wrist_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 5188548,
+      "vertices": 1666,
+      "triangles": 1718,
+      "bounds": [
+        [
+          -0.0285,
+          -0.02849066,
+          -0.02849066
+        ],
+        [
+          0.0745,
+          0.02849066,
+          0.02849066
+        ]
+      ]
+    },
+    {
+      "name": "left_wrist_yaw_link",
+      "link": "left_wrist_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 5229156,
+      "vertices": 3933,
+      "triangles": 6372,
+      "bounds": [
+        [
+          -0.01799265,
+          -0.02386451,
+          -0.03049419
+        ],
+        [
+          0.0415002,
+          0.03,
+          0.03
+        ]
+      ]
+    },
+    {
+      "name": "left_rubber_hand",
+      "link": "left_wrist_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0415,
+        0.003,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 5352816,
+      "vertices": 23678,
+      "triangles": 45748,
+      "bounds": [
+        [
+          -3e-08,
+          -0.04790606,
+          -0.0430289
+        ],
+        [
+          0.13182935,
+          0.01865148,
+          0.0634499
+        ]
+      ]
+    },
+    {
+      "name": "right_shoulder_pitch_link",
+      "link": "right_shoulder_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6185928,
+      "vertices": 1971,
+      "triangles": 3534,
+      "bounds": [
+        [
+          -0.03101241,
+          -0.07449751,
+          -0.05032987
+        ],
+        [
+          0.03103597,
+          1e-08,
+          0.04004951
+        ]
+      ]
+    },
+    {
+      "name": "right_shoulder_roll_link",
+      "link": "right_shoulder_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6251988,
+      "vertices": 5216,
+      "triangles": 8036,
+      "bounds": [
+        [
+          -0.04015252,
+          -0.03994247,
+          -0.1032
+        ],
+        [
+          0.04103577,
+          0.03291531,
+          0.03342677
+        ]
+      ]
+    },
+    {
+      "name": "right_shoulder_yaw_link",
+      "link": "right_shoulder_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6411012,
+      "vertices": 3013,
+      "triangles": 4998,
+      "bounds": [
+        [
+          -0.0328107,
+          -0.03310637,
+          -0.11369693
+        ],
+        [
+          0.04837481,
+          0.04141251,
+          0.03157415
+        ]
+      ]
+    },
+    {
+      "name": "right_elbow_link",
+      "link": "right_elbow_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6507144,
+      "vertices": 1471,
+      "triangles": 1774,
+      "bounds": [
+        [
+          -0.02977511,
+          -0.03477716,
+          -0.04543028
+        ],
+        [
+          0.10000002,
+          0.03125531,
+          0.02977511
+        ]
+      ]
+    },
+    {
+      "name": "right_wrist_roll_link",
+      "link": "right_wrist_roll_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6546084,
+      "vertices": 4498,
+      "triangles": 7120,
+      "bounds": [
+        [
+          -0.0,
+          -0.03,
+          -0.02999999
+        ],
+        [
+          0.05599305,
+          0.03049427,
+          0.02999999
+        ]
+      ]
+    },
+    {
+      "name": "right_wrist_pitch_link",
+      "link": "right_wrist_pitch_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6685500,
+      "vertices": 1573,
+      "triangles": 1590,
+      "bounds": [
+        [
+          -0.0285,
+          -0.02849066,
+          -0.02849066
+        ],
+        [
+          0.0745,
+          0.02849066,
+          0.02849066
+        ]
+      ]
+    },
+    {
+      "name": "right_wrist_yaw_link",
+      "link": "right_wrist_yaw_link",
+      "material": "metal",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": 6723456,
+      "vertices": 4567,
+      "triangles": 6828,
+      "bounds": [
+        [
+          -0.01799265,
+          -0.03,
+          -0.03049419
+        ],
+        [
+          0.0415002,
+          0.02386451,
+          0.03
+        ]
+      ]
+    }
+  ]
+}
