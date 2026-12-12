@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>右手装配图 · R7.3 ｜ MESE Research</title>
+    <meta
+      name="description"
+      content="旋转右手装配图，按手指拆分 R7.3 的 50 个打印件，核对 16 个霍尔与磁铁的位置、R1 载板和 24 针绿板支架。"
+    />
+    <link rel="icon" href="../site/symbol.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assembly.css" />
+    <script type="module" src="./assembly.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../">MESE<span>.</span></a
+      ><a href="../#hand" class="back">←　返回研究项目</a>
+      <div class="downloads">
+        <a href="MESE-R73.pdf">装配图册 <small>PDF ↓</small></a
+        ><a
+          class="primary"
+          href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/tree/main/hardware/right-hand"
+          >硬件源文件 ↗</a
+        >
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="label">PHASE 01　/　RIGHT HAND</p>
+          <h1>右手装配图<span>R7.3</span></h1>
+        </div>
+        <p>50 个打印件　·　16 路霍尔　·　R1 采集载板</p>
+      </div>
+      <section aria-label="装配工作区">
+        <article id="scene">
+          <div id="chart"></div>
+          <div id="fallback">
+            <img src="assembly.webp" alt="右手装配轴测图" />
+            <p id="load" role="status">正在加载各部件…</p>
+          </div>
+          <div id="tools" hidden>
+            <div id="angles">
+              <button data-view="iso" aria-pressed="true">轴测</button
+              ><button data-view="top">掌背</button><button data-view="side">侧视</button
+              ><button data-view="bottom">掌心</button>
+            </div>
+            <button id="reset">复位 ↺</button>
+          </div>
+          <div id="legend" hidden><span>霍尔</span><span>磁铁</span><span>IMU 占位</span></div>
+          <p id="selected" role="status"></p>
+        </article>
+        <aside>
+          <h2>按组件查看</h2>
+          <div id="groups"></div>
+          <div class="switches">
+            <label><input id="hardware" type="checkbox" checked /> 显示电子件</label>
+            <label><input id="explode" type="checkbox" /> 拆分查看</label>
+          </div>
+          <div class="parts">
+            <div class="line">
+              <h2><span id="section">整手</span>零件</h2>
+              <small id="count"></small>
+            </div>
+            <ol id="parts"></ol>
+          </div>
+          <div class="info" id="detail">
+            <p>
+              选择右侧编号或点模型上的部件。C 表示磁铁位，H
+              表示霍尔位。两者同时出现时，装在同一零件的不同位置。
+            </p>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <p>拖动旋转，滚轮或双指缩放。拆分距离仅为示意，图中未画紧固件与线束，电子件为安装参考。</p>
+        <div>
+          <a href="./R73.glb" download>下载装配模型 ↓</a><a href="./R1-schematic.pdf">R1 原理图 ↗</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

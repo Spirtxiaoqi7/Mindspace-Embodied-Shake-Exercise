@@ -1,61 +1,112 @@
 <p align="center">
-  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/"><img width="100%" alt="MESE Research，Mindspace 的看板娘戴着传感手套轻握橙色杯子" src="docs/assets/mese-cover.png"></a>
+  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/"><img width="100%" alt="MESE 概念插画，Mindspace 的看板娘正在感受手中的橙色杯子" src="docs/assets/mese-cover.png"></a>
 </p>
 
 <h1 align="center">Mindspace - Embodied Shake Exercise</h1>
-<p align="center"><b>MESE Research · 科研版 v0.1.0</b><br>把一次观测、一次动作和它造成的物理结果放在一起研究。</p>
+
+<p align="center"><strong>能思考，能接触，能行动。</strong></p>
+<p align="center">MESE 是 Mindspace 的具身智能研究项目。我们希望让语言模型拥有可以感知和控制的身体，<br>在行动中理解环境，再根据行动的结果作出下一次判断。</p>
+
 <p align="center">
-  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/"><b>交互展示</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE.exe"><b>Windows EXE</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-walkthrough.mp4">2 分钟操作视频</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-synthetic.zip">仿真样本</a> &nbsp;·&nbsp;
+  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/"><strong>探索研究项目</strong></a>　·　
+  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#body">全身接触实验</a>　·　
+  <a href="https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/hand/">右手图纸</a>　·　
+  <a href="docs/controllers.md">接入模型</a>　·　
+  <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE.exe">Windows 科研版</a>　·　
   <a href="docs/README.en.md">English</a>
 </p>
 
-**模型说“握住”，手指动了，物体真的离开桌面了吗？** MESE 把语言和视觉模型接入可观察的物理环境。外部模型收到图像、关节和接触信息，提交一个动作，再从下一帧检查动作的结果。研究者也能戴着霍尔手套演示，或只接一根手指，其余通道继续模拟。
+<p align="center">
+  <img alt="Research edition" src="https://img.shields.io/badge/MESE-Research-14796e?style=flat-square">
+  <img alt="Release" src="https://img.shields.io/github/v/release/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise?style=flat-square&color=bd511c">
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3b6484?style=flat-square">
+  <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/actions/workflows/research.yml"><img alt="Research CI" src="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/actions/workflows/research.yml/badge.svg"></a>
+</p>
 
-这项工作从 [Mindspace](https://github.com/Spirtxiaoqi7/Mindspace) 的本地桌面架构出发。首版研究三个问题：如何解释不单调的传感器信号，如何辨认接触与抓稳的差别，以及如何把一次失败保存为可复查的样本。**科研版**现已提供仿真、控制协议和采集工具。**应用版**计划加入面向日常环境的设备联动，目前没有独立发行包。
+## 当模型说「我碰到了」，它依据的是什么？
 
-## 先看一次抓取
+想象一只手停在杯子旁边。相机能看见杯子，手指也收拢了。此时，手里可能握着杯子，可能只碰到了杯沿，也可能什么都没抓住。要决定接下来是抬起手臂、调整握姿，还是重新观察，模型需要知道刚才那个动作究竟改变了什么。
 
-[![MESE 的 O6 右手工作台，握住圆罐时的关节反馈和信号曲线](docs/assets/grasp.png)](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#trace)
+[Mindspace](https://github.com/Spirtxiaoqi7/Mindspace) 探索语言模型如何在持续的交互中保留上下文。MESE 把这个问题带到物理环境里。**当身体是模型与世界交互的媒介，接触、受阻、滑落和松开都能成为下一次推理的依据。**
 
-[打开 8.3 秒同步回放 →](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#trace)　[下载同一轮的 1,660 帧 →](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-synthetic.zip)
+| 研究问题 | 我们想让模型学会什么 | 现在可以研究什么 |
+| --- | --- | --- |
+| **能思考** | 结合视觉、语言和身体状态理解任务，判断下一步 | 向外部模型提供带时间戳的观测，接收意图、动作或预测 |
+| **能接触** | 区分接近、碰触、支撑和抓稳 | 同步观察 RGB-D、关节目标、实际姿态、接触对和物体运动 |
+| **能行动** | 协调躯干、四肢与末端执行器，根据反馈修正动作 | 在固定骨盆的 G1 全身仿真里控制 29 个身体关节和右腕上的六轴 O6 |
 
-中指 **P07** 负责横摆，**P08** 感知近端，**P09** 随指托运动。P08 与 P09 联合估计三节屈伸，最终映射到 O6 的一个中指驱动。下表来自一次合成霍尔实验，后三列由不同环节产生。
+## 从全身看一次接触
 
-| 时刻 | P08 计数 | P09 计数 | 中指目标闭合 | 物理反馈 | 圆罐离桌 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 1.535 s · 经过峰值 | 1382 | 1303 | 49.51% | 47.62% | 0 mm |
-| 2.400 s · 继续收拢 | 1637 | 1065 | 98.73% | 56.52% | 0 mm |
-| 3.800 s · 对握抬升 | 1638 | 1056 | 99.88% | 63.45% | 64.8 mm |
+[![同一时刻的 G1 全身与右手特写，食指和中指接触立柱](docs/assets/body-touch.png)](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#body)
 
-第一行到第二行，指托读数下降了 238，近端仍在收拢。解码器结合标定曲线、相邻信号与时间连续性，保留过峰后的闭合趋势。物体挡住手指，反馈角度没有追到目标。**仅看 ADC、仅看目标角，都无法证明抓取成功。** [算法和时差反例](docs/hand-physics.md) · [逐帧数值](docs/assets/trace.json)
+**保持手指指令不动，只把右肩俯仰目标从 −0.20 rad 改为 −0.27 rad。** 仿真中，食指和中指末节碰到立柱。恢复原来的肩部目标，两处接触解除。只看手指指令，三次状态完全一样。把肩、腕、手和环境放在一起，才能解释发生了什么。
 
-## 一套控制输入，两处物理实验
+[对照接近、触碰、离开三个状态](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#body) · [观察值](docs/assets/body-contact.json) · [复现实验](docs/body.md)
 
-| G1 全身 · 固定骨盆 | 佩戴手 · 关节估计 |
-|:---:|:---:|
-| [![全身实验](docs/assets/whole.png)](docs/body.md) | [![佩戴手与中指通道](docs/assets/wearer.png)](docs/hardware.md) |
-| 29 个身体关节，右腕搭载六轴 O6。验证关节限位、姿态与立柱接触。 | 点选手指查看传感器角色。16 路输入联动 21 个手部关键点。 |
-| **O6 台架 · 碰撞复核** | **模型接口 · 观测与控制权** |
-| [![碰撞几何与接触](docs/assets/hulls.png)](docs/hand-physics.md) | [![模型控制台](docs/assets/control.png)](docs/controllers.md) |
-| 罐、方盒和球是自由刚体。可检查凸壳、接触、掉落和释放。 | 读取四个视角的 RGB-D，提交单步动作，检查冲突与预测误差。 |
+这组对照使用指定的肩部目标。接下来要研究的是，模型能否从观测中自行判断「已经碰到」，再决定怎样继续。**全身自主控制是长期方向。当前科研版提供仿真、模型接口和数据采集，推理接入外部模型。**
 
-全身与抓握台架共用右手六轴指令，各自求解动力学。台架的抬升由独立夹具提供，不能据此推断 G1 已学会移动、伸手或抓取。软件以 200 Hz 更新控制状态，G1 与 O6 台架分别以 800 Hz、1,600 Hz 进行物理子步计算。实际串口帧率单独测量。
+## 第一阶段 · 用一只右手研究感知与动作
 
-## 从本机开始
+手指弯曲的途中，磁场可能已经越过峰值。手指碰到物体以后，目标角度还会继续增大。一只手就能让我们同时研究两个问题，怎样从不完整的传感器信号恢复动作意图，以及怎样从物理反馈判断动作结果。
 
-**Windows x64**　下载 [MESE.exe](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE.exe) 和 [SHA-256 清单](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/SHA256SUMS.txt)，双击运行。程序包含 Python、.NET 和模型，系统需要 [WebView2 Evergreen](https://developer.microsoft.com/microsoft-edge/webview2/#download)。首次展开、记录目录和打包方法见[桌面说明](docs/desktop.md)。
+### 先认识这套装置
 
-1. 在「O6 右手」选择圆罐、标准工况。在「数据采集」点「采集整轮」。等一轮结束，逐帧检查抬升与放回。
-2. 在「感知设备」选中指试验设备。提示出现时，先看「设备原始」，再确认接入并看「控制输入」。切换到掉线试验，观察单路回退。真实端口首次接入需单独标定。
-3. 改成 16 mm 偏位，重复第一步。对比是否掉落、是否仍接触、释放姿态与目标误差。两轮都可以导出。
+[![佩戴式右手采集器三维装配图，支持分组拆解、视角切换和单件下载](docs/hand/assembly.webp)](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/hand/)
+
+**佩戴手套采集动作，O6 在仿真中执行。** 两者之间是一套可替换的手势估计与映射。可以先接一根手指，其他通道保留模拟输入。也可以完全离线运行。
+
+| 制作环节 | 图纸和源文件 |
+| --- | --- |
+| 看整手如何佩戴 | [交互拆装模型](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/hand/) · [26 页装配图册](docs/hand/MESE-R73.pdf) · [物料与装配顺序](hardware/right-hand/) |
+| 打印与配对 | [单盘 3MF](hardware/right-hand/MESE-R73.3mf) · [50 件 STL](hardware/right-hand/parts/) · [外廓尺寸](hardware/right-hand/parts.csv) · [霍尔、压盖与磁铁配对](hardware/right-hand/ports.csv) |
+| 焊接与采集 | [R1 电路图](docs/hand/R1-schematic.pdf) · [KiCad 与制板文件](hardware/right-hand/carrier/) · [4067 引脚图](docs/hand/M96.png) · [XIAO 固件](hardware/right-hand/firmware/hall16_c3/) |
+| 开始实验 | [完整硬件资料包](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-right-hand.zip) · [信号接入与标定](docs/hardware.md) · [交互回放](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#trace) |
+
+### 同一根手指，三个信号
+
+中指 **P07** 记录横摆，**P08** 与 **P09** 分别感知近端连杆和指托。两路共同估计三节屈伸，最终映射到 O6 的一个中指驱动。曲线过峰时，结合另一条仍然单调的实测曲线与运动历史，可以区分同一个读数对应的两个姿势。
+
+| 佩戴手与逐路标定 | O6 与物体接触 |
+| :---: | :---: |
+| [![中指试验信号在标定后驱动佩戴手](docs/assets/following.png)](docs/hardware.md) | [![O6 与圆罐的接触](docs/assets/grasp.png)](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#trace) |
+
+在这次合成信号实验里，P09 从 1303 降到 1065，中指目标闭合度却从 49.5% 上升到 98.7%。圆罐挡住了手指，关节反馈只有 56.5%。随后圆罐离开桌面。**读数、动作意图和动作结果是三种不同的信息。**
+
+[拖动 8.3 秒记录看信号变化](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#trace) · [下载 1,660 帧合成样本](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-synthetic.zip) · [接触与偏位失败分析](docs/hand-physics.md)
+
+## 让模型参与下一次判断
+
+在 MESE 中，模型拿到一次观测，提交一个动作，再读取动作发生后的新观测。研究者可以把预测与结果放在同一个时间点对照，也可以把一次失败保存下来，换一个策略重新研究。
+
+| 外部模型如何拿到信息 | 如何检查动作结果 |
+| :---: | :---: |
+| [![模型控制台里的视觉观测和动作接口](docs/assets/control.png)](docs/controllers.md) | [![按记录比较信号、手势和物体状态](docs/assets/playback.png)](docs/dataset.md) |
+
+- **VLA** 是细粒度动作的主要接口。读取图像、语言任务与身体状态，输出单步关节或手部目标。
+- **LLM** 可以提交结构化手势意图。让语言模型根据全身反馈持续修正高层决策，是后续研究重点。
+- **WAM** 在提交动作时给出未来状态预测。当前例子比较物体的预测离桌高度与仿真结果。
+- **Agent** 通过工具调用读取观测、提交动作。不同控制器申请同一身体部位时，工作台显式报告冲突。
+
+[控制规则与示例](docs/controllers.md) · [Python 客户端](examples/client.py) · [RGB-D 和采集格式](docs/dataset.md) · [软件架构](docs/architecture.md)
+
+## 接下来走向哪里
+
+**从单手到全身。** 将手部形成的观测、控制和反馈接口扩展到头部、双臂、躯干与移动。研究同一个目标在身体姿态、视野和接触条件变化时，如何由语言模型与视觉动作策略共同完成。
+
+**从仿真到真实环境。** 逐步接入使用者愿意提供的实体身体、环境传感器和设备控制器。让模型用观测核对行动，也能在判断失误时改变下一步。当前软件不含实体机器人执行器驱动，G1 全身与 O6 桌面抓取是两个独立的仿真场景。
+
+**科研版优先。** 科研版开放实验环境、硬件参考和接口。未来的应用版会沿用这些接口，把感知和行动带入日常使用，目前尚未独立发布。
+
+## 开始使用
+
+[下载 Windows 科研版](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE.exe) · [操作视频](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-walkthrough.mp4) · [版本与校验文件](https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/latest)
+
+双击 `MESE.exe` 即可打开工作台和本机服务。点左上角的 MESE 标识，可创建「MESE 科研版」桌面启动器。打开后画面保持静止，按需开始实验。没有手套时可在「感知设备」选中指试验信号。接入真实手套后，已通过的端口可以直接驱动仿真，缺失端口继续模拟。
 
 <details>
-<summary><b>从 Python 源码运行与导出 RGB-D</b></summary>
+<summary><b>从 Python 源码运行</b></summary>
 
-以下使用 Windows PowerShell 和 CPython 3.13。纯仿真启动参数关闭串口探测。省略 `--no-probe` 可在本机发现兼容设备。
+使用 CPython 3.13。下面以 Windows PowerShell 为例，`--no-probe` 启用纯仿真。连接串口时去掉该参数。
 
 ```powershell
 git clone https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise.git
@@ -65,7 +116,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m mese --port 8848 --no-probe
 ```
 
-打开 [127.0.0.1:8848](http://127.0.0.1:8848/)。在仓库目录打开第二个终端运行示例，使用 EXE 时可在 `examples.research` 后加 `--desktop` 自动定位当前实例。
+打开 [127.0.0.1:8848](http://127.0.0.1:8848/)。在项目目录另开一个终端运行示例，使用 EXE 时可在 `examples.research` 后加 `--desktop`。
 
 ```powershell
 .\.venv\Scripts\python.exe -m examples.research discover
@@ -73,54 +124,12 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m examples.research vla --steps 4
 ```
 
-把下载的仿真样本放在根目录。离线提取器校验记录后，按保存的物理状态重建图像。输出目录需为新目录。
-
-```powershell
-.\.venv\Scripts\python.exe -m examples.dataset MESE-synthetic.zip .work/rgbd --views hand side body wrist --stride 20 --limit 12
-```
+示例使用本地回调检查接口。接入训练好的模型时，替换[策略回调](examples/research.py)。
 
 </details>
 
-## 真实信号怎样接管
+## 参与研究
 
-[![中指试验设备触发逐路提示，其余端口保持模拟](docs/assets/prompt.png)](docs/hardware.md)
+欢迎提交新的身体模型、传感器适配器、观测方法和可复现实验。尤其欢迎能解释模型为何判断错误的失败样本。请说明初始条件、输入来源、预期现象以及实际观测。
 
-在默认接线下，P01–03 为小指、P04–06 为无名指、P07–09 为中指、P10–12 为食指、P13–16 为拇指。实物接线顺序可以重排，导出仍保留物理端口编号。上图使用可复现的试验设备。
-
-- 串口只读。程序先检查连续完整帧和每路电气表现，再询问是否启用有信号的端口。确认不会替代量程、方向和过峰标定。
-- 只有同意且标定有效的通道进入控制。断线或失效时该路退回模拟，其他通道保持原有来源。同一设备恢复后要重新通过信号检查。
-- 记录分别保存硬件原始包、进入解码器的输入、角色来源和最终目标。USB 采样与控制帧有各自的时钟。公开示例无真实串口数据。
-
-[设备接入与标定](docs/hardware.md) · [混合输入截图](docs/assets/hybrid.png) · [记录格式与提取器](docs/dataset.md)
-
-## 模型怎样控制
-
-**VLA 是逐步闭环的主要入口。** MESE 提供可运行的协议和客户端，推理在外部进程完成。示例用确定性回调验证接口。当前版本不附权重、训练结果或实体执行器驱动。
-
-| 调用方 | 提交内容 | 检查反馈 |
-| --- | --- | --- |
-| VLA | 根据图像、指令与本体状态返回当前动作 | 读取新一帧 RGB-D、关节与接触 |
-| WAM | 动作与未来某一时刻的离桌高度预测 | 记录预测与实测仿真高度的绝对误差 |
-| LLM | 结构化意图与强度 | 核对映射到手部的目标和实际姿态 |
-| Agent | 任务标记、可选动作或软件事件 | 查询事件、控制归属与记录 |
-
-一次动作必须引用当前运行与场景中的新观测。手部、身体、台架升降分别分配控制权，跨域操作须同时通过检查。冲突返回 `409`，不静默抢占。传感器扩展包括用户选择启用的 IMU、GPS、雷达和视觉观测。红外与 Wi-Fi 接口当前记录软件事件。[接口规则与可运行示例](docs/controllers.md) · [Python 客户端](examples/client.py)
-
-## 实验结果与失败边界
-
-| 检查 | 本版结果 | 复查 |
-| --- | --- | --- |
-| 霍尔经过极点再回落 | 160 个合成案例。真值超过 85% 的 6,880 个样本中，误判为低于 30% 共 0 次。单通道线性对照为 5,437 次 | [过峰实验](evidence/hand-decoder.json) |
-| P08 与 P09 不同步 | 1,024 组时差试验。10 组平均绝对误差超过 5 个百分点，最差单帧误差 33.19 个百分点 | [时差实验](evidence/hand-skew.json) |
-| 标准与小扰动抓放 | 合成 ADC 输入 109,515 帧。60 次标准、60 次小扰动均满足严格放回判据 | [120 轮明细](evidence/hand-regression.json) |
-| 掌心初始横向偏移 16 mm | 直接给六轴指令。球掉落、罐仍接触、盒侧躺，稳定释放 1/3，含姿态要求 0/3 | [27 项机械对照](evidence/hand-contact.json) |
-| 模型与渲染 | 抽检 249 帧、1,766 个受力标记。接触中点到显示手面距离最大 1.165 mm | [碰撞体](evidence/hand-geometry.json) · [显示几何](evidence/hand-render.json) |
-| G1 身体关节 | 58 次上下限测试，求解警告 0 次，最大瞬时自穿入约 1.61 mm | [全身复核](evidence/body_validation.json) |
-
-这些数值只描述所列仿真条件。O6 的 URDF 连杆总质量与标称整机质量存在差异，仿真接触力不能当作实物负载指标。控制目标、姿态估计与实测角度分别记录。[复现方法与已知限制](docs/validation.md)
-
-## 研究与维护
-
-[架构和扩展点](docs/architecture.md) · [维护入口](AGENTS.md) · [交互检查日志](evidence/desktop.json) · [模型来源和第三方许可](THIRD_PARTY_NOTICES.md) · [概念封面创作说明](docs/assets/illustration.md)
-
-科研版以本机服务作为状态来源，前端只显示已提交的快照。不同设备、解码器、模型适配器与数据采集模块可独立测试。提交实验时请附可复现的条件、失败样本和指标定义。封面为概念插画，界面截图和视频均来自运行中的科研版。
+[桌面环境](docs/desktop.md) · [复现与实验边界](docs/validation.md) · [贡献与维护](AGENTS.md) · [模型与第三方来源](THIRD_PARTY_NOTICES.md) · [概念插画](docs/assets/illustration.md) · [Mindspace](https://github.com/Spirtxiaoqi7/Mindspace)

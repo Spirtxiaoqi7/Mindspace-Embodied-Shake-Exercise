@@ -8,6 +8,10 @@
 | Independent wrist inertia | [Unitree ROS, 382cc78c](https://github.com/unitreerobotics/unitree_ros/blob/382cc78ce359d789ed26c7ecdc29b638d9fcd776/robots/g1_description/g1_29dof_rev_1_0.urdf) | [BSD-3-Clause](mese/body/assets/LICENSE.unitree_ros). Replaces the combined wrist and stock rubber hand inertia. |
 | LinkerHand O6 right | [linkerhand-urdf, 075cc7d4](https://github.com/linker-bot/linkerhand-urdf/tree/075cc7d42cc1e756bdcbece0fc069a0779fc5237/O6/right) | [Apache 2.0](mese/hand/model/LICENSE) and [preserved intermediate notice](mese/hand/model/LEGACY-NOTICE.txt). [Modifications, provenance and digests](mese/hand/model/README.md). |
 
+## Glove and carrier
+
+The R7.3 right-hand instrument follows the linkage concept in [nepyope / Project Homunculus](https://github.com/nepyope/Project-Homunculus/tree/d5a86a13dff502381de2f3703d1badd637ca201c/glove). The [hardware guide](hardware/right-hand/) identifies the mechanical changes and the separate R1 board. The [upstream KiCad notice](hardware/right-hand/carrier/UPSTREAM-LICENSE.txt) concerns the Homunculus PCB reference. Do not apply a PCB notice to all of the mechanical, software or artwork files. The documentation viewer includes its [Three.js license](docs/hand/vendor/LICENSE.txt).
+
 ## Software
 
 * [Three.js r164](https://github.com/mrdoob/three.js/tree/r164) and OrbitControls are distributed locally under the [MIT license](mese/hand/web/vendor/LICENSE.txt).

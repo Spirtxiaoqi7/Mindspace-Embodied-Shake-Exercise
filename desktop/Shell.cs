@@ -78,10 +78,10 @@ internal sealed class Shell : Form
             });
             string folder = await Task.Run(() => RuntimeFiles.Install(options, progress, token), token);
             token.ThrowIfCancellationRequested();
-            splash.UpdateStage(.67, "启动本机仿真");
+            splash.UpdateStage(.67, "启动本机仿真与传感器服务");
             var url = await backend.StartAsync(folder, token);
             token.ThrowIfCancellationRequested();
-            splash.UpdateStage(.84, "连接研究工作台");
+            splash.UpdateStage(.84, "连接桌面实验台");
             await StartViewAsync(url, token);
             token.ThrowIfCancellationRequested();
             splash.UpdateStage(1, "工作台已就绪");
@@ -139,6 +139,23 @@ internal sealed class Shell : Form
         core.Settings.IsSwipeNavigationEnabled = false;
         core.Settings.IsPinchZoomEnabled = true;
         core.Settings.AreHostObjectsAllowed = false;
+        // The native side accepts a single fixed operation from the local UI.
+        // No filesystem paths or command lines are supplied by the page.
+        core.WebMessageReceived += (_, e) =>
+        {
+            if (e.Source != url.AbsoluteUri || e.WebMessageAsJson != "\"installShortcut\"")
+                return;
+            try
+            {
+                Shortcut.Install(options);
+                core.PostWebMessageAsString("desktop-ready");
+            }
+            catch (Exception ex)
+            {
+                options.WriteLog(ex.ToString());
+                core.PostWebMessageAsString("desktop-error");
+            }
+        };
 
         core.NavigationStarting += (_, e) =>
         {

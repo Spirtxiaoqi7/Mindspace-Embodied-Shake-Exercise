@@ -28,3 +28,8 @@ sessions/
 recordings/
 private/
 !.github/
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.lck
+*-backups/

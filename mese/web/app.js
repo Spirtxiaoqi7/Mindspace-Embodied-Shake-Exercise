@@ -24,6 +24,7 @@ import { initLab, expand } from './lab.js'
 import { initDevices } from './devices.js'
 import { initControls } from './controls.js'
 import { initArchive } from './archive.js'
+import { initCalibration } from './calibration.js'
 
 const pages = ['lab', 'devices', 'controls', 'data']
 function navigate(tab) {
@@ -43,9 +44,9 @@ function help() {
     <h3>01　观察接触</h3>
     <p>在全身视图点击关节，拖动右侧目标角度。点「指尖触柱」查看真实接触对，再点「恢复初始位」。骨盆固定，足底与地面接触单列。</p>
     <h3>02　测试抓放</h3>
-    <p>切到 O6 右手，选择物体和动作。橙色点表示握持接触，蓝色点表示桌面支撑。可叠加碰撞体检查几何。台架和全身共用六轴输入，各自计算接触。</p>
+    <p>启动时画面静止。切到 O6 右手，选择物体和动作，点「播放一次」。橙色点表示握持接触，蓝色点表示桌面支撑。停止演示后已接管的信号仍可驱动手部。</p>
     <h3>03　理解霍尔信号</h3>
-    <p>中指对应 P07 横摆、P08 近端、P09 指托。选越峰停顿，对比橙色原始电压读数与绿色姿态。佩戴手的三节角度由近端与指托共同估计。</p>
+    <p>在感知设备中选择通道，打开标定向导。中指的 P08 近端与 P09 指托一起标定屈伸，P07 单独标横摆。可自动采集或手动记点。保存后直接跟随，失效的单路退回模拟。</p>
     <h3>04　采集或发送模型动作</h3>
     <p>在感知设备中启用试验信号或接入已定义的手套。科研版动作仅进入仿真。数据采集会保留时间戳、设备原始整帧和每路实际来源。</p>
     <div class="keys"><kbd>Space</kbd>暂停 / 恢复 <kbd>F</kbd>重置视角 <kbd>Esc</kbd>退出专注或回放</div></div>`,
@@ -59,9 +60,11 @@ function about() {
     `<div class="about">
    <img alt="MESE · Mindspace 科研版概念插画" src="/ui/cover.png">
    <div class="between"><b>MESE Research</b><span class="chip">v${store.cfg.version}</span></div>
-   <p>把语言模型带入可以观察、作用和测量的环境。科研版探索感知、动作与物理反馈之间的关系，支持本地仿真、传感器混合输入和同步记录。应用版尚在规划。</p>
+   <p>能思考，能接触，能行动。MESE 研究语言模型如何感知身体与环境，依据动作带来的接触反馈继续决策。第一阶段从右手实验开始，逐步走向全身具身控制。</p>
    <p class="mono small selectable">github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise</p></div>`,
-    '<button data-do="dismiss">返回</button>',
+    (window.chrome?.webview
+      ? '<button data-do="installShortcut" id="installShortcut">创建桌面启动器</button>'
+      : '') + '<button data-do="dismiss">返回</button>',
     true,
   )
 }
@@ -88,6 +91,7 @@ function diagnose() {
   )
 }
 function pause() {
+  if (store.state.hardware.sweep) return
   if (store.replay) {
     emit('playPause')
     return
@@ -117,10 +121,11 @@ function sync(s) {
   const kind = f.input.mode === 'demo' ? '试验' : '霍尔'
   txt('#sensorStatus', n ? kind + ' ' + n + '  ·  模拟 ' + (16 - n) : '模拟 16 路')
   $('#deviceDot').hidden = !s.hardware.connected
-  txt('#linkText', s.paused ? '已暂停' : '仿真在线')
+  const tuning = !!s.hardware.sweep
+  txt('#linkText', tuning ? '标定中' : s.paused ? (f.seq === 1 ? '服务就绪' : '已暂停') : '仿真在线')
   const capture = $('#capture')
   capture.classList.toggle('recording', Boolean(r))
-  capture.disabled = Boolean(replay || r?.finalizing)
+  capture.disabled = Boolean(replay || r?.finalizing || tuning)
   html(
     capture,
     r
@@ -129,20 +134,40 @@ function sync(s) {
   )
   const play = $('#pause')
   html(play, icon(paused ? 'play' : 'pause'))
+  play.title = tuning ? '标定中' : (paused ? '启动仿真' : '暂停仿真') + ' · 空格'
   play.setAttribute('aria-label', paused ? '恢复' : '暂停')
-  $('[data-do=advance]').disabled = !paused || Boolean(replay)
-  $('[data-do=restart]').disabled = Boolean(replay || r)
+  play.disabled = tuning
+  $('[data-do=advance]').disabled = !paused || Boolean(replay || tuning)
+  $('[data-do=restart]').disabled = Boolean(replay || r || tuning)
+  for (const el of $$('nav [data-tab]:not([data-tab=lab]), #sensorStatus,#authority,[data-do=expand]'))
+    el.disabled = tuning
   if (s.error) {
     $('#blocker').hidden = false
     txt('#blocker', s.error)
   } else $('#blocker').hidden = true
 }
 function boot() {
+  window.chrome?.webview?.addEventListener('message', ({ data }) => {
+    if (data === 'desktop-ready') {
+      txt('#installShortcut', '已添加到桌面')
+      notify('双击桌面「MESE 科研版」启动服务和实验台')
+    } else if (data === 'desktop-error') {
+      report(Error('无法创建桌面启动器，详情见 launcher.log'))
+      if ($('#installShortcut')) $('#installShortcut').disabled = false
+    }
+  })
+  dispatch('click', 'data-do', {
+    installShortcut: (el) => {
+      el.disabled = true
+      window.chrome.webview.postMessage('installShortcut')
+    },
+  })
   fillIcons()
   initLab()
   initDevices()
   initControls()
   initArchive()
+  initCalibration()
   dispatch('click', 'data-tab', Object.fromEntries(pages.map((page) => [page, () => navigate(page)])))
   dispatch('click', 'data-do', { dismiss, about, help, diagnostics: diagnose, pause })
   on('navigate', navigate)

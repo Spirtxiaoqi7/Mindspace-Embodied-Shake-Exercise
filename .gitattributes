@@ -13,6 +13,10 @@
 *.npz binary
 *.mp4 binary
 *.STL binary
+*.3mf binary
+*.pdf binary
+docs/hand/vendor/* linguist-vendored=true -whitespace
+hardware/right-hand/carrier/** -text -whitespace
 mese/hand/web/vendor/* linguist-vendored=true -whitespace
 docs/assets/illustration.md whitespace=-blank-at-eol
 mese/hand/model/** linguist-vendored=true

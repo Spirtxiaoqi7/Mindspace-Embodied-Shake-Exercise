@@ -8,11 +8,12 @@ Start with [the architecture](docs/architecture.md), the entry point [mese/__mai
 | --- | --- | --- |
 | New action adapter, observation or arbitration | `mese/controls` and `docs/controllers.md` | `test_controls.py`, `test_examples.py` |
 | Runtime or HTTP schema | `mese/runtime.py`, `mese/commands.py` and `mese/api.py` | `test_examples.py` |
-| Serial, signal health, consent or fallback | `mese/hardware` and `docs/hardware.md` | `test_hybrid*.py` |
+| Serial, signal health, consent or fallback | `mese/hardware` and `docs/hardware.md` | `test_hybrid*.py`, `test_guidance.py` |
 | Sensor response or finger coupling | `mese/glove.py`, `mese/hand/decoder.py` and `mese/hand/wearer.py` | `test_hand_physics.py` and `mese.hand.evaluate` |
 | Contact physics, collision geometry or G1 mount | `docs/hand-physics.md` and `docs/body.md` | `test_hand_physics.py`, `test_body*.py` |
 | Capture, RGB-D or dataset export | `docs/dataset.md`, `mese/camera.py` and `mese/capture` | `test_archive.py`, `test_rgbd.py` |
 | Render, controls or responsive layout | `mese/web/core.js`, `mese/web/app.js` and the relevant feature module | `tools/interaction.py` |
+| Hand geometry, connector order or assembly | `hardware/right-hand/README.md` and `docs/hand` | `python tools/verify_hand.py`, `python tools/site_check.py` |
 | Desktop bundle | `docs/desktop.md` and `desktop/package.py` | `python desktop/package.py --check` and the EXE interaction run |
 
 ## Invariants

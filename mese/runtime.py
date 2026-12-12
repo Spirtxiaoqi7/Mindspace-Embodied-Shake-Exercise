@@ -28,7 +28,7 @@ DT = 1 / CONTROL_HZ
 
 
 class Runtime:
-    def __init__(self, data, discover=True):
+    def __init__(self, data, discover=True, *, standby=False):
         self.lock = threading.RLock()
         self.stopping = threading.Event()
         self.worker = None
@@ -51,7 +51,11 @@ class Runtime:
         self.last_cycle = None
         self.times = {}
         self.history = deque(maxlen=4000)
-        self.paused = False
+        self.paused = standby
+        self.interactive = standby
+        if standby:
+            self.glove.mode("manual")
+            self.glove.settings({"loop": False})
         self.error = ""
         self.capture_version = None
         self.step()
@@ -81,13 +85,7 @@ class Runtime:
                 deadline = time.perf_counter()
             try:
                 with self.lock:
-                    self._check_writer()
-                    self.router.expire(self.seq)
-                    if not self.paused:
-                        self.step()
-                    else:
-                        # Keep discovering devices while the physics state is frozen.
-                        self.hardware.mix(self.glove.estimate, self.glove.sim.profile)
+                    self.tick()
             except Exception as exc:
                 with self.lock:
                     self.error, self.paused = str(exc), True
@@ -95,6 +93,49 @@ class Runtime:
                         self.recorder.finish(self.error)
                 traceback.print_exc()
             deadline += DT
+
+    def tick(self):
+        """One scheduler tick, including USB even when physics is stopped."""
+        self._check_writer()
+        self.router.expire(self.seq)
+        if self.paused:
+            self.hardware.mix(self.glove.estimate, self.glove.sim.profile)
+        else:
+            self.step()
+            sim = self.glove.sim
+            if (
+                self.interactive
+                and not self.recorder
+                and sim.mode != "manual"
+                and not sim.loop
+                and sim.elapsed >= PERIODS[sim.mode]
+            ):
+                self.end_demo()
+        # A new calibration can complete inside either mix() path. Handle
+        # the handoff on the same tick, even from a paused workbench.
+        self.follow_if_requested()
+
+    def follow_if_requested(self):
+        if not self.hardware.take_follow_request():
+            return
+        self.live_hand()
+
+    def live_hand(self):
+        sim = self.glove.sim
+        if sim.mode != "manual":
+            sim.dials = [0.0] * 6
+            sim.lift = 0.0
+        self.glove.mode("manual")
+        sim.loop = False
+        self.router.release(self.seq, ["hand", "lift"])
+        self.paused = False
+        self.revision += 1
+
+    def end_demo(self):
+        self.live_hand()
+        if not self.hardware.has_selection and not self.router.leases:
+            self.paused = True
+        self.step()
 
     def reset(self):
         self.last_cycle = None
@@ -204,19 +245,26 @@ class Runtime:
     def _check_writer(self):
         rec = self.recorder
         if rec and not rec.thread.is_alive():
+            completed_single = self.limit is not None
             self.last_id, self.capture_error = rec.id, rec.error
             self.limit = self.recorder = None
+            if completed_single and self.interactive:
+                self.end_demo()
 
     def record(self, task, single=False):
         self._check_writer()
+        if self.hardware.collecting:
+            raise Conflict("请先完成或取消标定，再开始采集")
         if self.recorder:
             raise Conflict("正在记录或完成写入")
-        if self.paused and not single:
-            raise Conflict("仿真已暂停，恢复后再开始采集")
         task = label(task, 240)
+        if self.paused and not single:
+            if not self.interactive or self.error:
+                raise Conflict("仿真已暂停，恢复后再开始采集")
+            self.paused = False
         if single:
             self.glove.mode("grasp")
-            self.glove.settings({"speed": 1.0, "loop": True})
+            self.glove.settings({"speed": 1.0, "loop": not self.interactive})
             self.reset()
             self.limit = round(PERIODS["grasp"] * CONTROL_HZ)
         manifest = {
@@ -260,6 +308,8 @@ class Runtime:
     def submit(self, msg):
         if self.paused:
             raise Conflict("仿真暂停时不能送入新动作")
+        if self.hardware.collecting:
+            raise Conflict("本轮标定结束后再提交动作")
         obs = msg.get("observation")
         seq = obs.get("seq") if isinstance(obs, dict) else None
         at = self.times.get(seq) if type(seq) is int else None

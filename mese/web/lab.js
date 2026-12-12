@@ -43,6 +43,7 @@ const views = {
   hand: ['02   /   MANIPULATION', 'O6 右手', '独立升降台  /  自由物体'],
   wearer: ['03   /   WEARER', '佩戴手', '16 路霍尔  /  21 个估计关键点'],
 }
+let demoChoice = 'grasp'
 let showFixture = false,
   showContactList = false
 
@@ -143,7 +144,12 @@ function handPanel() {
            )
            .join('')}</div>`
    }
-   <label class="field"><span>动作模式</span><select id="mode" data-change="mode">${options(Object.entries(experiments), f.mode)}</select></label>
+   <div id="liveModes"><button data-do="tune" class="jump">${icon('signal', 15)}<span id="liveSummary"></span>${icon('next', 15)}</button></div>
+   <div class="runDemo"><select aria-label="演示动作" id="mode" data-change="mode">${options(
+     Object.entries(experiments).filter(([id]) => id !== 'manual'),
+     demoChoice,
+   )}</select>
+    <button class="dark" data-do="demoPlay" id="demoPlay">播放一次</button></div>
    ${wearer ? '' : `<label class="field"><span>台架条件</span><select id="condition" data-change="condition">${options(Object.entries(cfg.conditions), f.world.condition || 'nominal')}</select></label>`}
    <div class="two"><label class="field"><span>采样率</span><select data-change="hz" id="simHz">${options(
      [200, 100, 55, 25, 10].map((v) => [v, v + ' Hz']),
@@ -185,7 +191,7 @@ function guardPanel() {
   )) {
     if (['group', 'locate', 'postParams'].includes(node.dataset.do)) continue
     const reset = node.matches(
-      '#condition, #mode, [data-do=object], [data-do=defaultHand], [data-do=testPost], [data-do=clearPost]',
+      '#condition, #mode, #demoPlay, [data-do=tune], [data-do=object], [data-do=defaultHand], [data-do=testPost], [data-do=clearPost]',
     )
     const sim = node.matches(
       '[data-input=dial], [data-input=splay], #simHz, #simSpeed, [data-do=openHand], [data-do=closeHand]',
@@ -196,7 +202,7 @@ function guardPanel() {
 function selectGroup(id, joint) {
   store.group = id
   store.joint = joint || config().body.joints.find((j) => j.group === id).name
-  for (const b of $$('[data-group]')) b.setAttribute('aria-pressed', b.dataset.group === id)
+  for (const b of $$('#inspector [data-group]')) b.setAttribute('aria-pressed', b.dataset.group === id)
   const list = $('.jointList')
   if (list) {
     list.innerHTML = jointRows()
@@ -230,23 +236,51 @@ function updateJoints(b) {
 }
 function updateHand(f) {
   const cfg = config()
+  const h = store.state.hardware
+  $('#liveModes').hidden = !h.selected.length || !!store.replay
+  txt(
+    '#liveSummary',
+    h.sweep
+      ? '标定进行中'
+      : store.state.paused
+        ? '标定与实时跟随'
+        : h.active.length
+          ? '跟随 ' + h.active.length + ' 路 · 查看标定'
+          : '等待标定 · 打开向导',
+  )
+  const demo = f.mode !== 'manual'
+  txt('#demoPlay', demo ? '停止演示' : '播放一次')
+  $('#mode').disabled = demo || !!store.replay || !!store.state.recording
   for (const el of $$('[data-input=dial],[data-input=splay]')) {
     const k = el.dataset.key
+    const side = el.dataset.input === 'splay'
+    const linked = side
+      ? f.input.sources[f.input.mapping[Number(k) * 3] - 1] !== 'sim'
+      : !isNaN(k) && f.input.axisSources[k] !== 'sim'
+    const live = linked || (!side && k !== 'all' && !!store.state.leases[k === 'lift' ? 'lift' : 'hand'])
+    el.disabled = !!(store.replay || store.state.recording?.single || live)
+    el.parentElement.classList.toggle('physical', !!linked)
+    el.title = linked ? '此轴由设备驱动，可在感知设备中切换回模拟' : ''
     const v =
       k === 'all'
-        ? f.dials.reduce((n, x, i) => n + (i === 1 ? 0 : x), 0) / 5
+        ? f.target.reduce((n, x, i) => n + (i === 1 ? 0 : x), 0) / 5
         : k === 'lift'
-          ? f.simLift
-          : el.dataset.input === 'splay'
-            ? f.lateral[k]
-            : f.dials[k]
+          ? f.lift
+          : side
+            ? linked
+              ? f.roles[+k * 3]
+              : f.lateral[k]
+            : live
+              ? f.target[k]
+              : f.dials[k]
     meter(el, v)
     txt(
       el.nextElementSibling,
       k === 'lift' ? num(cfg.stroke * el.value * 1000, 0) + ' mm' : num(el.value * 100, 0) + '%',
     )
   }
-  const sets = { mode: f.mode, simHz: cfg.settings.hz, simSpeed: cfg.settings.speed }
+  if (demo && $('#mode').value !== f.mode) $('#mode').value = f.mode
+  const sets = { simHz: cfg.settings.hz, simSpeed: cfg.settings.speed }
   if ($('#condition')) sets.condition = f.world.condition || 'nominal'
   for (const [id, value] of Object.entries(sets)) {
     const el = $('#' + id)
@@ -286,6 +320,13 @@ function update(f) {
   const src = f.input.active.length
   const role = f.input.mapping.indexOf(store.port)
   const name = config().roles[role] || ''
+  const raw =
+    !store.replay &&
+    document.body.classList.contains('tuning') &&
+    (store.state.hardware.sweep ||
+      store.state.paused ||
+      !store.state.hardware.active.includes(store.port))
+  const c = store.state.hardware.channels[store.port - 1]
   const lines = body
     ? [
         ['非地面接触', pairs.length + ' 对'],
@@ -300,8 +341,13 @@ function update(f) {
         ]
       : [
           [portName(store.port), name],
-          ['控制输入', f.adc[store.port - 1] + ' ADC'],
-          ['估计行程', num(f.roles[role] * 100, 1) + ' %'],
+          raw ? ['设备读数', (c.adc ?? '—') + ' ADC'] : ['控制输入', f.adc[store.port - 1] + ' ADC'],
+          raw
+            ? [
+                '当前画面',
+                store.state.paused ? '姿态冻结' : c.source === 'sim' ? '模拟输入' : '沿用原标定',
+              ]
+            : ['估计行程', num(f.roles[role] * 100, 1) + ' %'],
         ]
   if (hand) {
     const last = f.lastCycle
@@ -490,6 +536,10 @@ export function initLab() {
     },
     object: (el) => command('item', { item: el.dataset.item }),
     defaultHand: () => command('defaults'),
+    demoPlay: () =>
+      frame().mode === 'manual'
+        ? command('mode', { mode: $('#mode').value, port: store.port })
+        : command('stopDemo'),
     openHand: () => dial('all', 0),
     closeHand: () => dial('all', 1),
     goSignals: () => emit('navigate', 'devices'),
@@ -520,12 +570,9 @@ export function initLab() {
         el.blur()
       }
     },
-    mode: async (el) => {
-      try {
-        await command('mode', { mode: el.value, port: store.port })
-      } finally {
-        el.blur()
-      }
+    mode: (el) => {
+      demoChoice = el.value
+      el.blur()
     },
   })
 }

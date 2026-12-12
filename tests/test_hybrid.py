@@ -395,6 +395,19 @@ class HybridTest(unittest.TestCase):
             self.assertEqual(s["channels"][8]["status"], "ambiguous")
             self.assertEqual(self.output, self.sim)
 
+    def test_outdated_profile_before_consent_has_range_reason(self):
+        self.serial()
+        row = physical({9: 1100})
+        self.advance(1.35, row)
+        self.hub.command({"op": "profile", "data": MEASURED.as_dict()})
+        s = self.advance(0.3, row)
+        self.assertEqual(s["channels"][8]["status"], "range")
+        self.assertEqual(s["problem"], [9])
+        self.assertEqual(s["prompt"]["ports"], [9])
+        self.assertEqual(s["active"], [])
+        self.assertEqual(s["selected"], [])
+        self.assertEqual(s["available"], [9])
+
     def test_range_fault_and_interrupted_sweep(self):
         self.serial()
         row = physical({8: 1069})

@@ -59,14 +59,12 @@ export const sourceEditor = () => `
     <button data-do="useSim">全部恢复模拟</button>
   </div>
   <div id="hubWarning" class="small warn" hidden></div>
-  <details id="calibrate">
+  <details open id="calibrate">
     <summary>传感器标定 <span id="calInfo"></span></summary>
     <p class="small" id="calHelp"></p>
     <div class="row" id="startCalibration">
-      <button data-do="flex">标定屈伸</button><button data-do="spread">标定横摆</button>
-    </div>
-    <div class="row" id="finishCalibration" hidden>
-      <button data-do="finish" class="dark">结束并拟合</button><button data-do="cancelCal">取消</button>
+      <button data-do="flex" class="dark">标定屈伸</button><button data-do="spread">标定横摆</button>
+      <button data-do="watchHand">查看跟随</button>
     </div>
     <div class="row">
       <button class="plain" data-do="saveProfile">${icon('download', 15)}导出标定</button>
@@ -75,30 +73,42 @@ export const sourceEditor = () => `
     </div>
   </details>`
 
+const needsCalibration = (c) => !c.calibrated || c.status === 'range'
 function prompt(s) {
   const box = $('#devicePrompt'),
     h = s.hardware,
     p = h.prompt
-  if (!p || store.replay || $('#modal').open || !store.connected) {
+  if (!p || h.sweep || s.recording?.single || store.replay || $('#modal').open || !store.connected) {
     box.hidden = true
     return
   }
   const keys = p.ports,
     base = h.active.filter((k) => !keys.includes(k)).length
   const missing = keys.filter((i) => !h.channels[i - 1].calibrated)
+  const outside = keys.filter((i) => h.channels[i - 1].status === 'range')
   const isDemo = h.mode === 'demo'
   const title = isDemo ? '试验设备检测到信号' : '检测到霍尔信号'
   const desc = keys.length > 7 ? keys.length + ' 路新信号' : ports(keys)
-  const detail = missing.length
-    ? `其中 ${missing.length} 路待标定，完成前继续模拟。`
-    : `${16 - base - keys.length} 路继续模拟。单路失效时自动回退。`
+  const describe = (ns) => (ns.length > 3 ? ns.length + ' 路' : ports(ns))
+  const detail = [
+    missing.length ? describe(missing) + ' 待标定。' : '',
+    outside.length
+      ? describe(outside) +
+        ' 超出旧曲线' +
+        (outside.length === 1 ? '（' + h.channels[outside[0] - 1].range.join('–') + '）' : '') +
+        '。'
+      : '',
+    missing.length || outside.length
+      ? '通过前这些通道继续模拟。'
+      : `${16 - base - keys.length} 路继续模拟。单路失效时自动回退。`,
+  ].join('')
   html(
     box,
     `<div class="row"><i>${icon('signal', 20)}</i><b>${title}</b><span class="grow"></span>
      <span class="chip">${isDemo ? '合成数据' : 'USB'}</span></div>
     <p>${desc}，是否切换为${isDemo ? '试验输入' : '真实霍尔输入'}？${detail}</p>
     <div class="row"><button data-do="declinePorts" data-id="${p.id}">保持当前输入</button>
-      <button data-do="acceptPorts" class="dark" data-id="${p.id}">${missing.length ? '选择并标定' : '切换 ' + keys.length + ' 路'}</button>
+      <button data-do="acceptPorts" class="dark" data-id="${p.id}">${missing.length || outside.length ? '选择并标定' : '切换 ' + keys.length + ' 路'}</button>
     </div>`,
   )
   box.hidden = false
@@ -134,31 +144,49 @@ function refreshHub(h) {
   txt(
     '#hubDetail',
     h.connected
-      ? `${h.protocol || 'H16'}  ·  ${Math.round(h.hz)} Hz  ·  ${h.available.length} 路有信号  ·  ${h.active.length} 路接管`
+      ? `${h.protocol || 'H16'}  ·  ${Math.round(h.hz)} Hz  ·  ${h.available.length} 路有信号  ·  ${h.active.length} 路就绪`
       : h.mode === 'off'
         ? '所有通道由模拟器提供。可用试验设备验证混合输入。'
         : '收到完整的 16 路帧后自动辨识。仅接管你同意且完成标定的通道。',
   )
-  const warning =
-    h.error ||
-    (h.awaiting.length
-      ? ports(h.awaiting) + ' 等待标定，继续使用模拟。'
-      : h.problem.length
-        ? ports(h.problem) + ' 存在异常，已保留模拟输入。'
-        : '')
+  const warning = [
+    h.error,
+    h.awaiting.length ? ports(h.awaiting) + ' 等待标定。' : '',
+    ...h.problem.map((p) => {
+      const c = h.channels[p - 1]
+      return (
+        portName(p) +
+        ' ' +
+        health[c.status] +
+        (c.status === 'range' && c.range ? '（' + c.adc + '，曲线 ' + c.range.join('–') + '）' : '') +
+        '。'
+      )
+    }),
+  ]
+    .filter(Boolean)
+    .join(' ')
   txt('#hubWarning', warning)
   $('#hubWarning').hidden = !warning
   for (const [op, disabled] of Object.entries({
     useAvailable: !h.available.length || h.sweep,
     useSim: !h.selected.length || h.sweep,
-    flex: !h.selected.length || !h.connected,
-    spread: !h.selected.length || !h.connected,
+    flex:
+      !!store.state.recording ||
+      !h.selected.some(
+        (p) =>
+          h.available.includes(p) && ![0, 3, 6, 9].includes(store.state.frame.input.mapping.indexOf(p)),
+      ),
+    spread:
+      !!store.state.recording ||
+      !h.selected.some(
+        (p) =>
+          h.available.includes(p) && [0, 3, 6, 9].includes(store.state.frame.input.mapping.indexOf(p)),
+      ),
+    watchHand: !h.selected.length || !h.connected || store.state.recording?.single,
     loadProfile: !h.connected || h.sweep || store.state.recording,
     saveProfile: !h.connected,
   }))
     $('[data-do="' + op + '"]').disabled = !!disabled
-  $('#startCalibration').hidden = !!h.sweep
-  $('#finishCalibration').hidden = !h.sweep
   txt(
     '#calInfo',
     h.sweep
@@ -169,9 +197,9 @@ function refreshHub(h) {
   )
   txt(
     '#calHelp',
-    h.mode === 'demo'
-      ? '切换到「待标定中指」并选择三路。分别标定屈伸与横摆，试验设备会自动完成动作，每轮约 3.2 秒后点结束。'
-      : '选择有信号的通道。每轮从一端匀速移至另一端，首尾各停半秒。屈伸从张开到握紧，横摆从一侧移至另一侧。',
+    h.selected.length
+      ? '自动采集会判断起点、变化量和终点。也可手动记点。通过后直接驱动佩戴手。'
+      : '选择有信号的端口，再标定屈伸和横摆。',
   )
 }
 export function initBridge() {
@@ -183,13 +211,17 @@ export function initBridge() {
   dispatch('click', 'data-do', {
     acceptPorts: async (el) => {
       const h = store.state.hardware
-      const calibrate = h.prompt?.ports.some((i) => !h.channels[i - 1].calibrated)
+      const calibrate = h.prompt?.ports.filter((i) => needsCalibration(h.channels[i - 1])) || []
       await hw('accept', { id: +el.dataset.id })
       $('#devicePrompt').hidden = true
-      if (calibrate) {
-        emit('navigate', 'devices')
-        $('#calibrate').open = true
-        $('#calibrate').scrollIntoView({ block: 'nearest' })
+      if (calibrate.length && !store.state.recording)
+        emit(
+          'tune',
+          calibrate.every((i) => [0, 3, 6, 9].includes(store.state.frame.input.mapping.indexOf(i))),
+        )
+      else {
+        emit('navigate', 'lab')
+        emit('view', 'wearer')
       }
     },
     declinePorts: (el) => hw('dismiss', { id: +el.dataset.id }),
@@ -204,10 +236,12 @@ export function initBridge() {
         p = store.state.hardware.selected
       return select(p.includes(k) ? p.filter((n) => n !== k) : [...p, k])
     },
-    flex: () => hw('calibrate', { phase: 'start', spread: false }),
-    spread: () => hw('calibrate', { phase: 'start', spread: true }),
-    finish: () => hw('calibrate', { phase: 'finish' }),
-    cancelCal: () => hw('calibrate', { phase: 'cancel' }),
+    flex: () => emit('tune', false),
+    spread: () => emit('tune', true),
+    watchHand: async () => {
+      await hw('follow')
+      emit('tune')
+    },
     saveProfile: async () => download(JSON.stringify(await req('profile'), null, 2), 'MESE-Hall.json'),
     loadProfile: () => $('#profileFile').click(),
   })

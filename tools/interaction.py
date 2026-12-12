@@ -205,12 +205,19 @@ class Walk:
         self.click("about")
         self.expect("document.querySelector('#modal img')?.naturalWidth>900")
         self.shot("identity")
-        self.click("#modal .dialogFoot button")
+        if self.p.locator("#installShortcut").count():
+            self.click("installShortcut")
+            expect(self.p.locator("#installShortcut")).to_have_text("已添加到桌面", timeout=14000)
+            self.verify("desktop shortcut created in isolated profile", True)
+        self.click("#modal .dialogFoot [data-do=dismiss]")
         self.click("help")
         self.p.keyboard.press("Escape")
         self.click("diagnostics")
         self.click("#modal .dialogHead button")
-        self.click("pause")
+        self.verify(
+            "desktop starts still",
+            self.state()["paused"] and self.state()["frame"]["mode"] == "manual",
+        )
         f = self.state()["frame"]
         self.click("advance")
         self.verify("step", self.state()["frame"]["seq"] == f["seq"] + 1)
@@ -280,9 +287,15 @@ class Walk:
         self.click("defaultHand")
         self.select("#simHz", 55)
         self.select("#simSpeed", 2)
-        for key in ["turn", "fast", "pause", "manual"]:
-            self.select("#mode", key, 430)
+        for key in ["turn", "fast", "pause"]:
+            self.select("#mode", key, 150)
+            self.verify(
+                "choosing a demo does not play " + key, self.state()["frame"]["mode"] == "manual"
+            )
+            self.click("demoPlay", 350)
             self.verify("mode " + key, self.state()["frame"]["mode"] == key)
+            self.click("demoPlay")
+            self.verify("demo stopped " + key, self.state()["frame"]["mode"] == "manual")
         self.click("openHand")
         self.click("closeHand", 480)
         for key in ["all", "0", "1", "2", "3", "4", "5", "lift"]:
@@ -302,9 +315,16 @@ class Walk:
             if case == "lateral-offset":
                 self.shot("offset")
         self.click("restart")
+        self.select("#mode", "grasp")
+        self.click("demoPlay")
         self.expect("document.querySelector('#sceneFacts').textContent.includes('已抬起')")
         self.shot("grasp")
         self.expect("document.querySelector('#sceneFacts').textContent.includes('放回')")
+        self.expect("document.querySelector('#demoPlay').textContent==='播放一次'")
+        self.verify(
+            "demo stops after one pass",
+            self.state()["paused"] and self.state()["frame"]["cycle"] == 1,
+        )
         self.click("wearer")
         self.select("#trackSelect", 9)
         for port in (7, 8, 9):
@@ -387,15 +407,97 @@ class Walk:
         self.verify("eligible recovery", 8 in self.state()["hardware"]["active"])
         self.select("#pattern", "raw")
         self.p.wait_for_selector("[data-do=acceptPorts]")
+        # A previous installation can have a valid but unusable curve. Keep
+        # the prompt passive while showing why all three ports need attention.
+        old_curve = get(self.base + "profile")
+        old_curve["name"] = "试验设备 · 旧量程"
+        old_curve["sensors"][8].update(values=[1100 + 3 * i for i in range(41)], enabled=True)
+        path = self.out / "stale-test.json"
+        path.write_text(json.dumps(old_curve), encoding="utf-8")
+        with self.p.expect_file_chooser() as picker:
+            self.click("loadProfile")
+        picker.value.set_files(path)
+        expect(self.p.locator("#devicePrompt")).to_contain_text("P09 超出旧曲线")
+        self.verify(
+            "previous profile range checked before consent",
+            "P07、P08 待标定" in self.p.locator("#devicePrompt").inner_text()
+            and not self.state()["hardware"]["selected"],
+        )
+        self.shot("old-range")
         self.click("acceptPorts")
-        expect(self.p.locator("#calibrate[open]")).to_be_visible()
+        expect(self.p.locator("#tunePane")).to_be_visible()
         self.verify("unqualified until calibrated", not self.state()["hardware"]["active"])
-        self.click("flex")
-        self.click("cancelCal")
-        for action in ["flex", "spread"]:
-            self.click(action, 3380)
-            self.click("finish", 340)
+        self.click("autoCal")
+        self.click("calAbort")
+        self.verify(
+            "cancelled attempt persists",
+            self.state()["hardware"]["calibration"]["stage"] == "cancelled",
+        )
+        if not self.state()["paused"]:
+            self.click("pause")
+        self.shot("setup")
+        self.click("autoCal", 1720)
+        self.verify(
+            "exclusive while collecting",
+            self.p.locator("#capture").is_disabled() and self.p.locator("#pause").is_disabled(),
+        )
+        self.shot("automatic")
+        self.p.wait_for_selector(".tuneInfo[data-stage=saved]")
+        self.wait(320)
+        snapshot = self.state()
+        self.verify(
+            "auto exits pause and commits both",
+            not snapshot["paused"]
+            and snapshot["hardware"]["active"] == [8, 9]
+            and snapshot["frame"]["mode"] == "manual",
+        )
+        self.verify("P09 fold", snapshot["hardware"]["calibration"]["rows"][1]["folded"])
+        self.shot("following")
+        poses = []
+        for _ in range(24):
+            poses.append(self.state()["frame"])
+            self.wait(98)
+        for what, fun, minimum in [
+            ("wearer tip", lambda f: f["wearer"]["points"][12][1], 40),
+            ("O6 axis", lambda f: f["target"][3], 0.6),
+            ("O6 measured", lambda f: f["world"]["measured"][3], 0.25),
+        ]:
+            values = list(map(fun, poses))
+            self.verify(
+                "live movement after calibration " + what, max(values) - min(values) > minimum
+            )
+        self.click("nextGroup")
+        self.click("manualCal", 720)
+        self.click("[data-point=start]")
+        self.slide("#testPose", 0.50)
+        self.wait(550)
+        self.click("[data-point=middle]")
+        self.slide("#testPose", 1)
+        self.wait(550)
+        self.shot("manual")
+        self.click("[data-point=end]", 580)
         self.verify("calibration", len(self.state()["hardware"]["active"]) == 3)
+        self.shot("tracked")
+        self.click("calClose")
+        self.verify(
+            "physical middle dial protected",
+            self.p.locator('[data-input=dial][data-key="3"]').is_disabled(),
+        )
+        self.click("hand")
+        self.click("demoPlay")
+        self.click("demoPlay", 440)
+        self.verify(
+            "stop demo preserves live control",
+            self.state()["frame"]["input"]["active"] == [7, 8, 9] and not self.state()["paused"],
+        )
+        self.click("devices")
+        self.click("watchHand")
+        self.click("calDevices")
+        self.click("spread")
+        self.click("calClose")
+        self.click("devices")
+        self.click("flex")
+        self.click("calDevices")
         profile = self.collect("saveProfile", "profile.json")
         with self.p.expect_file_chooser() as picker:
             self.click("loadProfile")
@@ -437,7 +539,7 @@ class Walk:
             self.click("#modal .dialogFoot button")
         self.click("lab")
         self.click("hand")
-        self.select("#mode", "manual")
+        self.click("openHand")
         self.click("controls")
         self.select("#ttl", 3000)
         # Isolate clipboard I/O from the host user's clipboard, but exercise
@@ -515,7 +617,15 @@ class Walk:
         self.click("endReplay")
         self.click("data")
         self.click("playRecord")
-        self.click("pause")
+        index = self.p.locator("[data-input=scrub]").input_value()
+        self.wait(590)
+        self.verify(
+            "opening an episode stays still",
+            self.p.locator("[data-input=scrub]").input_value() == index == "0",
+        )
+        self.click("playPause", 380)
+        self.verify("explicit replay", self.p.locator("[data-input=scrub]").input_value() != "0")
+        self.click("playPause")
         self.click("body")
         self.click("[data-group='left_arm']")
         self.verify(

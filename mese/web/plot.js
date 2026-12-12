@@ -16,6 +16,8 @@ export function initPlot() {
     seconds = $('#timeWindow')
   const ctx = canvas.getContext('2d')
   let rows = [],
+    wire = [],
+    epoch = null,
     lastRun = null,
     width = 0,
     height = 0,
@@ -39,6 +41,14 @@ export function initPlot() {
     dirty = true
   })
   on('live', (s) => {
+    if (epoch !== s.hardware.epoch) {
+      epoch = s.hardware.epoch
+      wire = []
+    }
+    if (s.deviceRows?.length) {
+      wire.push(...s.deviceRows)
+      if (wire.length > 3400) wire.splice(0, wire.length - 3400)
+    }
     // A repeat changes the control epoch, but does not reset simulation time.
     const lastRow = rows.at(-1),
       first = s.rows?.[0]
@@ -54,9 +64,18 @@ export function initPlot() {
     }
     dirty = true
   })
+  const rawMode = () =>
+    !store.replay &&
+    document.body.classList.contains('tuning') &&
+    (store.state.hardware.sweep ||
+      store.state.paused ||
+      !store.state.hardware.active.includes(store.port))
   on('frame', (f) => {
     const fport = store.port
-    txt('#trackNumber', f.adc[fport - 1] + ' ADC')
+    txt(
+      '#trackNumber',
+      (rawMode() ? (store.state.hardware.channels[fport - 1].adc ?? '—') : f.adc[fport - 1]) + ' ADC',
+    )
     dirty = true
   })
   sel.addEventListener('change', () => setPort(sel.value))
@@ -85,19 +104,33 @@ export function initPlot() {
       return
     dirty = false
     last = stamp
-    const data = store.replay?.rows || rows
+    const raw = !!rawMode()
+    const data = raw ? wire : store.replay?.rows || rows
     const { l, r, t, b } = bounds,
       w = width - l - r,
       h = height - t - b
     if (w < 80 || h < 15) return
-    const end = frame().simUs
+    const end = raw ? (wire.at(-1)?.[1] ?? 0) : frame().simUs
     const span = Number(seconds.value) * 1e6
     const start = end - span
     const idx = store.port - 1,
       role = frame().input.mapping.indexOf(store.port)
     const axis = axisForRole[role]
     const sub = data.filter((x) => x[1] >= start && x[1] <= end)
+    const c = store.state.hardware.channels[idx]
     let [low, high] = limits(store.port, config().profile)
+    if (raw && sub.length) {
+      const values = sub.map((row) => row[2][idx])
+      low = Math.max(0, Math.floor((Math.min(...values) - 12) / 10) * 10)
+      high = Math.min(4095, Math.ceil((Math.max(...values) + 12) / 10) * 10)
+    } else if (!store.replay && frame().input.sources[idx] !== 'sim' && c.range) {
+      low = Math.max(0, c.range[0] - 18)
+      high = Math.min(4095, c.range[1] + 18)
+    }
+    txt('.legend span:first-child', raw ? '设备原始 ADC' : '控制 ADC')
+    $('.legend span:nth-child(2)').hidden = raw
+    $('.legend span:nth-child(3)').hidden = raw || axis < 0
+    $('#cross').hidden = true
     for (const row of sub) {
       const sample = row[2][idx]
       if (sample < low) low = Math.max(0, Math.floor(sample / 100) * 100)
@@ -137,11 +170,11 @@ export function initPlot() {
       ctx.textAlign = 'right'
       ctx.fillText(Math.round(high - ((high - low) * i) / 2), l - 8, y)
       ctx.textAlign = 'left'
-      ctx.fillText(100 - i * 50 + '%', l + w + 9, y)
+      if (!raw) ctx.fillText(100 - i * 50 + '%', l + w + 9, y)
     }
     if (!sub.length) return
     ctx.lineJoin = 'round'
-    for (const i of [2, 1, 0]) {
+    for (const i of raw ? [0] : [2, 1, 0]) {
       if (i === 2 && axis < 0) continue
       const y = (row) => t + h * (1 - Math.max(0, Math.min(1, read[i](row))))
       ctx.beginPath()
@@ -167,7 +200,6 @@ export function initPlot() {
       ctx.arc(x(z), y(z), 2.6, 0, 2 * Math.PI)
       ctx.fill()
     }
-    $('.legend span:nth-child(3)').hidden = axis < 0
     const label = $('#cross')
     label.hidden = !(cross !== null && cross >= x(sub[0]) && cross <= l + w)
     if (!label.hidden) {
@@ -179,8 +211,9 @@ export function initPlot() {
       ctx.strokeStyle = '#5e6a6688'
       ctx.stroke()
       label.textContent =
-        `${num((p[1] - end) / 1e6, 3)} s  ·  ${p[2][idx]} ADC  ·  ${num(read[1](p) * 100)}%` +
-        (axis < 0 ? '' : `  ·  ${num(read[2](p) * 100)}%`)
+        `${num((p[1] - end) / 1e6, 3)} s  ·  ${p[2][idx]} ADC` +
+        (raw ? '' : `  ·  ${num(read[1](p) * 100)}%`) +
+        (raw || axis < 0 ? '' : `  ·  ${num(read[2](p) * 100)}%`)
       label.style.left =
         Math.max(2, Math.min(width - label.offsetWidth - 2, cross - label.offsetWidth / 2)) + 'px'
     }

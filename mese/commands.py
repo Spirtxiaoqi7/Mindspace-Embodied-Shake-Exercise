@@ -9,15 +9,22 @@ from .hand.physics import bench_world
 def command(rt, data):
     op = identifier(data.get("op"))
     glove, router = rt.glove, rt.router
-    reset_ops = ("mode", "curve", "swap", "defaults", "item", "reset")
+    reset_ops = ("mode", "curve", "swap", "defaults", "item", "reset", "stopDemo")
     if op == "hardware" and not isinstance(data.get("data"), dict):
         raise ValueError("硬件参数格式错误")
     if rt.recorder and (
-        op in reset_ops or (op == "hardware" and data["data"].get("op") == "profile")
+        op in reset_ops
+        or (op == "hardware" and (data["data"].get("op") in ("profile", "calibrate") or rt.limit))
     ):
         raise Conflict("此操作会重设场景或标定，请先结束采集")
     if rt.limit and op in ("dial", "override", "settings"):
         raise Conflict("整轮采集期间保持手套输入和采样设置不变")
+    if rt.hardware.collecting and (
+        op in reset_ops
+        or op in ("override", "settings", "dial", "pause", "step", "body", "home", "fixture")
+        or (op == "hardware" and data["data"].get("op") not in ("calibrate", "testPose"))
+    ):
+        raise Conflict("请先完成或取消本轮标定")
     note = ""
     if op == "pause":
         rt.paused = flag(data["value"])
@@ -35,10 +42,14 @@ def command(rt, data):
     elif op == "mode":
         glove.mode(data["mode"], data.get("port", 9))
         if glove.sim.mode != "manual":
+            if rt.interactive:
+                glove.settings({"loop": False})
             rt.reset()
         else:
             router.release(rt.seq, ["hand", "lift"])
             rt.paused = False
+    elif op == "stopDemo":
+        rt.end_demo()
     elif op == "dial":
         glove.manual(data)
         router.release(rt.seq, ["hand", "lift"])
@@ -57,6 +68,9 @@ def command(rt, data):
         rt.reset()
     elif op == "defaults":
         rt.glove = Glove()
+        if rt.interactive:
+            rt.glove.mode("manual")
+            rt.glove.settings({"loop": False})
         rt.reset()
     elif op == "body":
         rt.body.apply(data["joints"])
@@ -77,6 +91,9 @@ def command(rt, data):
         rt.paused = False
     elif op == "hardware":
         note = rt.hardware.command(data["data"])
+        if rt.hardware.collecting and glove.sim.mode != "manual":
+            rt.end_demo()
+        rt.follow_if_requested()
     elif op == "sensor":
         rt.sensors.configure(data["kind"], data["enabled"])
     elif op == "release":

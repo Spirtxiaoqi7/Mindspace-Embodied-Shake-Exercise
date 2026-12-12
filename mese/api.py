@@ -239,7 +239,7 @@ async def resources(app):
 
 def make_app(data, discover=True):
     app = web.Application(client_max_size=384 * 1024, middlewares=[boundary])
-    app[RT], app[CAM] = Runtime(data, discover), Camera()
+    app[RT], app[CAM] = Runtime(data, discover, standby=True), Camera()
     app.cleanup_ctx.append(resources)
     routes = app.router
     routes.add_get(VERSION + "/health", overview)

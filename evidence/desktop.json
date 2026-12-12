@@ -1,5 +1,7 @@
 {
   "checks": [
+    "desktop shortcut created in isolated profile",
+    "desktop starts still",
     "step",
     "space resumes",
     "leave focus",
@@ -13,10 +15,15 @@
     "fixture touch",
     "fixture cleared",
     "download model.png",
+    "choosing a demo does not play turn",
     "mode turn",
+    "demo stopped turn",
+    "choosing a demo does not play fast",
     "mode fast",
+    "demo stopped fast",
+    "choosing a demo does not play pause",
     "mode pause",
-    "mode manual",
+    "demo stopped pause",
     "object box",
     "object ball",
     "object can",
@@ -24,6 +31,7 @@
     "condition half-torque",
     "condition lateral-offset",
     "condition nominal",
+    "demo stops after one pass",
     "middle role P07",
     "middle role P08",
     "middle role P09",
@@ -41,8 +49,18 @@
     "deselect one",
     "missing channel fallback",
     "eligible recovery",
+    "previous profile range checked before consent",
     "unqualified until calibrated",
+    "cancelled attempt persists",
+    "exclusive while collecting",
+    "auto exits pause and commits both",
+    "P09 fold",
+    "live movement after calibration wearer tip",
+    "live movement after calibration O6 axis",
+    "live movement after calibration O6 measured",
     "calibration",
+    "physical middle dial protected",
+    "stop demo preserves live control",
     "download profile.json",
     "open wearer from ports",
     "frozen picture is read only",
@@ -64,6 +82,8 @@
     "adapter owner llm",
     "adapter agent",
     "adapter owner agent",
+    "opening an episode stays still",
+    "explicit replay",
     "inspect other joints during replay",
     "download session.zip",
     "data SHA-256",
@@ -79,1018 +99,1146 @@
       "action": "evidence initial"
     },
     {
-      "s": 0.181,
+      "s": 0.179,
       "action": "evidence whole"
     },
     {
-      "s": 0.44,
+      "s": 0.434,
       "action": "about"
     },
     {
-      "s": 0.674,
+      "s": 0.662,
       "action": "evidence identity"
     },
     {
-      "s": 0.924,
-      "action": "#modal .dialogFoot button"
+      "s": 0.927,
+      "action": "installShortcut"
     },
     {
-      "s": 1.24,
+      "s": 3.56,
+      "action": "#modal .dialogFoot [data-do=dismiss]"
+    },
+    {
+      "s": 3.858,
       "action": "help"
     },
     {
-      "s": 1.567,
+      "s": 4.216,
       "action": "diagnostics"
     },
     {
-      "s": 1.907,
+      "s": 4.578,
       "action": "#modal .dialogHead button"
     },
     {
-      "s": 2.192,
-      "action": "pause"
-    },
-    {
-      "s": 2.487,
+      "s": 4.93,
       "action": "advance"
     },
     {
-      "s": 3.0,
+      "s": 5.518,
       "action": "grid"
     },
     {
-      "s": 3.294,
+      "s": 5.825,
       "action": "grid"
     },
     {
-      "s": 3.608,
+      "s": 6.152,
       "action": "axes"
     },
     {
-      "s": 3.975,
+      "s": 6.525,
       "action": "cameraPreset"
     },
     {
-      "s": 4.625,
+      "s": 7.184,
       "action": "frame"
     },
     {
-      "s": 5.234,
+      "s": 7.827,
       "action": "expand"
     },
     {
-      "s": 5.792,
+      "s": 8.419,
       "action": "[data-group='left_arm']"
     },
     {
-      "s": 6.103,
+      "s": 8.78,
       "action": "[data-do='locate']"
     },
     {
-      "s": 6.348,
+      "s": 9.039,
       "action": "range [data-input=joint] 0.420"
     },
     {
-      "s": 6.966,
+      "s": 9.643,
       "action": "[data-group='waist']"
     },
     {
-      "s": 7.283,
+      "s": 10.012,
       "action": "[data-do='locate']"
     },
     {
-      "s": 7.514,
+      "s": 10.255,
       "action": "range [data-input=joint] 0.420"
     },
     {
-      "s": 7.976,
+      "s": 10.763,
       "action": "[data-group='right_leg']"
     },
     {
-      "s": 8.305,
+      "s": 11.096,
       "action": "[data-do='locate']"
     },
     {
-      "s": 8.543,
+      "s": 11.389,
       "action": "range [data-input=joint] 0.420"
     },
     {
-      "s": 9.017,
+      "s": 11.931,
       "action": "[data-group='left_leg']"
     },
     {
-      "s": 9.346,
+      "s": 12.275,
       "action": "[data-do='locate']"
     },
     {
-      "s": 9.587,
+      "s": 12.579,
       "action": "range [data-input=joint] 0.420"
     },
     {
-      "s": 10.063,
+      "s": 13.092,
       "action": "[data-group='right_arm']"
     },
     {
-      "s": 10.38,
+      "s": 13.466,
       "action": "[data-do='locate']"
     },
     {
-      "s": 10.607,
+      "s": 13.749,
       "action": "range [data-input=joint] 0.420"
     },
     {
-      "s": 11.003,
+      "s": 14.171,
       "action": "edit [data-change=angle]"
     },
     {
-      "s": 11.459,
+      "s": 14.675,
       "action": "home"
     },
     {
-      "s": 11.875,
+      "s": 15.126,
       "action": "axes"
     },
     {
-      "s": 12.175,
+      "s": 15.469,
       "action": "postParams"
     },
     {
-      "s": 12.52,
+      "s": 15.832,
       "action": "range [data-key='height'] 0.550"
     },
     {
-      "s": 12.974,
+      "s": 16.35,
       "action": "#post"
     },
     {
-      "s": 13.282,
+      "s": 16.712,
       "action": "#post"
     },
     {
-      "s": 13.583,
+      "s": 17.05,
       "action": "postParams"
     },
     {
-      "s": 13.898,
+      "s": 17.408,
       "action": "testPost"
     },
     {
-      "s": 15.393,
+      "s": 18.91,
       "action": "pairs"
     },
     {
-      "s": 15.624,
+      "s": 19.139,
       "action": "evidence post"
     },
     {
-      "s": 15.904,
+      "s": 19.469,
       "action": "pairs"
     },
     {
-      "s": 16.207,
+      "s": 19.834,
       "action": "clearPost"
     },
     {
-      "s": 17.977,
+      "s": 21.661,
       "action": "orbit / zoom / restore"
     },
     {
-      "s": 18.041,
+      "s": 21.751,
       "action": "snapshot"
     },
     {
-      "s": 18.458,
+      "s": 22.339,
       "action": "#trackSelect=8"
     },
     {
-      "s": 18.81,
+      "s": 22.708,
       "action": "#timeWindow=8"
     },
     {
-      "s": 19.379,
+      "s": 23.269,
       "action": "#trackSelect=9"
     },
     {
-      "s": 19.713,
+      "s": 23.633,
       "action": "#timeWindow=4"
     },
     {
-      "s": 20.036,
+      "s": 23.984,
       "action": "hand"
     },
     {
-      "s": 20.412,
+      "s": 24.434,
       "action": "defaultHand"
     },
     {
-      "s": 20.695,
+      "s": 24.797,
       "action": "#simHz=55"
     },
     {
-      "s": 21.047,
+      "s": 25.169,
       "action": "#simSpeed=2"
     },
     {
-      "s": 21.377,
+      "s": 25.527,
       "action": "#mode=turn"
     },
     {
-      "s": 21.899,
+      "s": 25.808,
+      "action": "demoPlay"
+    },
+    {
+      "s": 26.367,
+      "action": "demoPlay"
+    },
+    {
+      "s": 26.725,
       "action": "#mode=fast"
     },
     {
-      "s": 22.416,
+      "s": 26.988,
+      "action": "demoPlay"
+    },
+    {
+      "s": 27.508,
+      "action": "demoPlay"
+    },
+    {
+      "s": 27.885,
       "action": "#mode=pause"
     },
     {
-      "s": 22.944,
-      "action": "#mode=manual"
+      "s": 28.144,
+      "action": "demoPlay"
     },
     {
-      "s": 23.506,
+      "s": 28.642,
+      "action": "demoPlay"
+    },
+    {
+      "s": 28.984,
       "action": "openHand"
     },
     {
-      "s": 23.836,
+      "s": 29.309,
       "action": "closeHand"
     },
     {
-      "s": 24.471,
+      "s": 29.967,
       "action": "range [data-input=dial][data-key='all'] 0.420"
     },
     {
-      "s": 24.962,
+      "s": 30.533,
       "action": "range [data-input=dial][data-key='0'] 0.420"
     },
     {
-      "s": 25.451,
+      "s": 31.086,
       "action": "range [data-input=dial][data-key='1'] 0.420"
     },
     {
-      "s": 25.947,
+      "s": 31.656,
       "action": "range [data-input=dial][data-key='2'] 0.420"
     },
     {
-      "s": 26.424,
+      "s": 32.238,
       "action": "range [data-input=dial][data-key='3'] 0.420"
     },
     {
-      "s": 26.931,
+      "s": 32.846,
       "action": "range [data-input=dial][data-key='4'] 0.420"
     },
     {
-      "s": 27.433,
+      "s": 33.388,
       "action": "range [data-input=dial][data-key='5'] 0.420"
     },
     {
-      "s": 27.897,
+      "s": 33.965,
       "action": "range [data-input=dial][data-key='lift'] 0.420"
     },
     {
-      "s": 28.422,
+      "s": 34.467,
       "action": "contacts"
     },
     {
-      "s": 28.765,
+      "s": 34.815,
       "action": "hulls"
     },
     {
-      "s": 28.979,
+      "s": 35.229,
       "action": "evidence hulls"
     },
     {
-      "s": 29.293,
+      "s": 35.575,
       "action": "hulls"
     },
     {
-      "s": 29.596,
+      "s": 35.927,
       "action": "contacts"
     },
     {
-      "s": 29.885,
+      "s": 36.245,
       "action": "defaultHand"
     },
     {
-      "s": 30.183,
+      "s": 36.586,
       "action": "[data-item=box]"
     },
     {
-      "s": 30.48,
+      "s": 36.933,
       "action": "[data-item=ball]"
     },
     {
-      "s": 30.794,
+      "s": 37.301,
       "action": "[data-item=can]"
     },
     {
-      "s": 31.12,
+      "s": 37.645,
       "action": "#condition=rated-slew"
     },
     {
-      "s": 31.601,
+      "s": 38.167,
       "action": "#condition=half-torque"
     },
     {
-      "s": 32.108,
+      "s": 38.668,
       "action": "#condition=lateral-offset"
     },
     {
-      "s": 32.522,
+      "s": 39.092,
       "action": "evidence offset"
     },
     {
-      "s": 32.775,
+      "s": 39.42,
       "action": "#condition=nominal"
     },
     {
-      "s": 33.26,
+      "s": 39.949,
       "action": "restart"
     },
     {
-      "s": 36.727,
+      "s": 40.286,
+      "action": "#mode=grasp"
+    },
+    {
+      "s": 40.644,
+      "action": "demoPlay"
+    },
+    {
+      "s": 44.12,
       "action": "evidence grasp"
     },
     {
-      "s": 39.385,
+      "s": 49.159,
       "action": "wearer"
     },
     {
-      "s": 39.944,
+      "s": 49.837,
       "action": "#trackSelect=9"
     },
     {
-      "s": 40.291,
+      "s": 50.184,
       "action": "[data-pick-port='7']"
     },
     {
-      "s": 40.6,
+      "s": 50.537,
       "action": "[data-pick-port='8']"
     },
     {
-      "s": 40.927,
+      "s": 50.868,
       "action": "[data-pick-port='9']"
     },
     {
-      "s": 41.251,
+      "s": 51.243,
       "action": "showPorts"
     },
     {
-      "s": 41.568,
+      "s": 51.593,
       "action": "showPorts"
     },
     {
-      "s": 41.881,
+      "s": 51.935,
       "action": "#trackSelect=13"
     },
     {
-      "s": 42.229,
+      "s": 52.294,
       "action": "#trackSelect=9"
     },
     {
-      "s": 42.581,
+      "s": 52.657,
       "action": "range [data-input=splay][data-key='0'] 0.660"
     },
     {
-      "s": 43.075,
+      "s": 53.226,
       "action": "range [data-input=splay][data-key='1'] 0.660"
     },
     {
-      "s": 43.54,
+      "s": 53.784,
       "action": "range [data-input=splay][data-key='2'] 0.660"
     },
     {
-      "s": 44.014,
+      "s": 54.336,
       "action": "range [data-input=splay][data-key='3'] 0.660"
     },
     {
-      "s": 44.38,
+      "s": 54.763,
       "action": "evidence wearer"
     },
     {
-      "s": 44.635,
+      "s": 55.102,
       "action": "goSignals"
     },
     {
-      "s": 44.995,
+      "s": 55.526,
       "action": "devices"
     },
     {
-      "s": 45.348,
+      "s": 55.904,
       "action": "resetInputs"
     },
     {
-      "s": 45.642,
+      "s": 56.254,
       "action": "[data-port='1']"
     },
     {
-      "s": 45.836,
+      "s": 56.541,
       "action": "[data-port='2']"
     },
     {
-      "s": 46.046,
+      "s": 56.77,
       "action": "[data-port='3']"
     },
     {
-      "s": 46.263,
+      "s": 57.053,
       "action": "[data-port='4']"
     },
     {
-      "s": 46.488,
+      "s": 57.302,
       "action": "[data-port='5']"
     },
     {
-      "s": 46.693,
+      "s": 57.552,
       "action": "[data-port='6']"
     },
     {
-      "s": 46.909,
+      "s": 57.851,
       "action": "[data-port='7']"
     },
     {
-      "s": 47.11,
+      "s": 58.101,
       "action": "[data-port='8']"
     },
     {
-      "s": 47.308,
+      "s": 58.405,
       "action": "[data-port='10']"
     },
     {
-      "s": 47.493,
+      "s": 58.718,
       "action": "[data-port='11']"
     },
     {
-      "s": 47.69,
+      "s": 59.011,
       "action": "[data-port='12']"
     },
     {
-      "s": 47.867,
+      "s": 59.26,
       "action": "[data-port='13']"
     },
     {
-      "s": 48.061,
+      "s": 59.546,
       "action": "[data-port='14']"
     },
     {
-      "s": 48.271,
+      "s": 59.837,
       "action": "[data-port='15']"
     },
     {
-      "s": 48.478,
+      "s": 60.146,
       "action": "[data-port='16']"
     },
     {
-      "s": 48.659,
+      "s": 60.411,
       "action": "[data-port='9']"
     },
     {
-      "s": 48.874,
+      "s": 60.797,
       "action": "range [data-input=fixedAdc] 0.300"
     },
     {
-      "s": 49.268,
+      "s": 61.293,
       "action": "edit #adcValue"
     },
     {
-      "s": 49.746,
+      "s": 61.795,
       "action": "#lockAdc"
     },
     {
-      "s": 50.036,
+      "s": 62.138,
       "action": "curve"
     },
     {
-      "s": 50.273,
+      "s": 62.405,
       "action": "edit #curve-span"
     },
     {
-      "s": 50.622,
+      "s": 62.796,
       "action": "edit #curve-peak"
     },
     {
-      "s": 50.944,
+      "s": 63.142,
       "action": "edit #curve-fall"
     },
     {
-      "s": 51.365,
+      "s": 63.547,
       "action": "setCurve"
     },
     {
-      "s": 51.653,
+      "s": 63.875,
       "action": "#setupSignal summary"
     },
     {
-      "s": 51.967,
+      "s": 64.253,
       "action": "range [data-input=noise] 0.240"
     },
     {
-      "s": 52.454,
+      "s": 64.888,
       "action": "range [data-input=skewMs] 0.600"
     },
     {
-      "s": 52.96,
+      "s": 65.486,
       "action": "#swapWith=16"
     },
     {
-      "s": 53.293,
+      "s": 65.843,
       "action": "swap"
     },
     {
-      "s": 53.603,
+      "s": 66.194,
       "action": "resetInputs"
     },
     {
-      "s": 53.92,
+      "s": 66.541,
       "action": "#hubMode=manual"
     },
     {
-      "s": 54.252,
+      "s": 66.91,
       "action": "#hubMode=off"
     },
     {
-      "s": 54.559,
+      "s": 67.252,
       "action": "#hubMode=demo"
     },
     {
-      "s": 55.624,
+      "s": 68.335,
       "action": "evidence prompt"
     },
     {
-      "s": 55.759,
+      "s": 68.526,
       "action": "declinePorts"
     },
     {
-      "s": 56.077,
+      "s": 68.92,
       "action": "mixedADC"
     },
     {
-      "s": 56.41,
+      "s": 69.338,
       "action": "rawADC"
     },
     {
-      "s": 56.801,
+      "s": 69.721,
       "action": "useAvailable"
     },
     {
-      "s": 57.485,
+      "s": 70.469,
       "action": "selectOne"
     },
     {
-      "s": 57.803,
+      "s": 70.838,
       "action": "selectOne"
     },
     {
-      "s": 58.367,
+      "s": 71.413,
       "action": "evidence channels"
     },
     {
-      "s": 58.505,
+      "s": 71.594,
       "action": "mixedADC"
     },
     {
-      "s": 58.743,
+      "s": 71.88,
       "action": "evidence hybrid"
     },
     {
-      "s": 58.931,
+      "s": 72.186,
       "action": "#pattern=drop"
     },
     {
-      "s": 59.707,
+      "s": 73.002,
       "action": "evidence drop"
     },
     {
-      "s": 59.876,
+      "s": 73.223,
       "action": "#pattern=middle"
     },
     {
-      "s": 61.284,
+      "s": 74.643,
       "action": "#pattern=raw"
     },
     {
-      "s": 62.436,
-      "action": "acceptPorts"
-    },
-    {
-      "s": 62.796,
-      "action": "flex"
-    },
-    {
-      "s": 63.095,
-      "action": "cancelCal"
-    },
-    {
-      "s": 63.41,
-      "action": "flex"
-    },
-    {
-      "s": 66.909,
-      "action": "finish"
-    },
-    {
-      "s": 67.381,
-      "action": "spread"
-    },
-    {
-      "s": 70.869,
-      "action": "finish"
-    },
-    {
-      "s": 71.351,
-      "action": "saveProfile"
-    },
-    {
-      "s": 71.672,
+      "s": 75.839,
       "action": "loadProfile"
     },
     {
-      "s": 72.484,
-      "action": "#calibrate summary"
-    },
-    {
-      "s": 72.784,
-      "action": "useSim"
-    },
-    {
-      "s": 73.112,
-      "action": "#pattern=none"
-    },
-    {
-      "s": 74.503,
-      "action": "#pattern=partial"
-    },
-    {
-      "s": 75.886,
-      "action": "declinePorts"
-    },
-    {
       "s": 76.203,
-      "action": "#pattern=all"
+      "action": "evidence old-range"
     },
     {
-      "s": 77.607,
-      "action": "#pattern=noisy"
+      "s": 76.435,
+      "action": "acceptPorts"
     },
     {
-      "s": 79.004,
-      "action": "declinePorts"
+      "s": 76.863,
+      "action": "autoCal"
     },
     {
-      "s": 79.31,
-      "action": "#hubMode=off"
+      "s": 77.244,
+      "action": "calAbort"
     },
     {
-      "s": 79.639,
-      "action": "trace"
-    },
-    {
-      "s": 79.986,
-      "action": "controls"
-    },
-    {
-      "s": 80.645,
-      "action": "rules"
-    },
-    {
-      "s": 80.976,
-      "action": "#modal .dialogFoot button"
-    },
-    {
-      "s": 81.272,
-      "action": "#obsView=wrist"
-    },
-    {
-      "s": 81.861,
-      "action": "#obsView=body"
-    },
-    {
-      "s": 82.459,
-      "action": "#obsView=side"
-    },
-    {
-      "s": 83.034,
-      "action": "#obsView=hand"
-    },
-    {
-      "s": 83.621,
-      "action": "freezeImage"
-    },
-    {
-      "s": 83.92,
-      "action": "obsDetails"
-    },
-    {
-      "s": 84.277,
-      "action": "exportJSON"
-    },
-    {
-      "s": 84.595,
-      "action": "#modal .dialogFoot .dark"
-    },
-    {
-      "s": 84.894,
-      "action": "freezeImage"
-    },
-    {
-      "s": 85.187,
-      "action": "[data-sensor=imu]"
-    },
-    {
-      "s": 85.537,
-      "action": "#allow"
-    },
-    {
-      "s": 85.827,
-      "action": "sendSample"
-    },
-    {
-      "s": 86.137,
-      "action": "#allow"
-    },
-    {
-      "s": 86.435,
-      "action": "#modal .dialogFoot button"
-    },
-    {
-      "s": 86.71,
-      "action": "[data-sensor=gps]"
-    },
-    {
-      "s": 87.019,
-      "action": "#allow"
-    },
-    {
-      "s": 87.303,
-      "action": "sendSample"
-    },
-    {
-      "s": 87.587,
-      "action": "#allow"
-    },
-    {
-      "s": 87.86,
-      "action": "#modal .dialogFoot button"
-    },
-    {
-      "s": 88.155,
-      "action": "[data-sensor=radar]"
-    },
-    {
-      "s": 88.503,
-      "action": "#allow"
-    },
-    {
-      "s": 88.796,
-      "action": "sendSample"
-    },
-    {
-      "s": 89.104,
-      "action": "#allow"
-    },
-    {
-      "s": 89.385,
-      "action": "#modal .dialogFoot button"
-    },
-    {
-      "s": 89.677,
-      "action": "[data-sensor=vision]"
-    },
-    {
-      "s": 90.026,
-      "action": "#allow"
-    },
-    {
-      "s": 90.32,
-      "action": "sendSample"
-    },
-    {
-      "s": 90.62,
-      "action": "#allow"
-    },
-    {
-      "s": 90.911,
-      "action": "#modal .dialogFoot button"
-    },
-    {
-      "s": 91.213,
-      "action": "lab"
-    },
-    {
-      "s": 91.529,
-      "action": "hand"
-    },
-    {
-      "s": 91.854,
-      "action": "#mode=manual"
-    },
-    {
-      "s": 92.178,
-      "action": "controls"
-    },
-    {
-      "s": 92.494,
-      "action": "#ttl=3000"
-    },
-    {
-      "s": 92.829,
-      "action": "copyCall"
-    },
-    {
-      "s": 93.06,
-      "action": "edit #payload"
-    },
-    {
-      "s": 93.471,
-      "action": "sendAction"
-    },
-    {
-      "s": 93.761,
-      "action": "example"
-    },
-    {
-      "s": 94.054,
-      "action": "[data-adapter=vla]"
-    },
-    {
-      "s": 94.352,
-      "action": "sendAction"
-    },
-    {
-      "s": 94.837,
-      "action": "[data-adapter=wam]"
-    },
-    {
-      "s": 95.139,
-      "action": "sendAction"
-    },
-    {
-      "s": 95.455,
-      "action": "release"
-    },
-    {
-      "s": 95.755,
-      "action": "[data-adapter=wam]"
-    },
-    {
-      "s": 96.038,
-      "action": "sendAction"
-    },
-    {
-      "s": 97.304,
-      "action": "evidence control"
-    },
-    {
-      "s": 97.454,
-      "action": "release"
-    },
-    {
-      "s": 97.752,
-      "action": "[data-adapter=llm]"
-    },
-    {
-      "s": 98.048,
-      "action": "sendAction"
-    },
-    {
-      "s": 98.497,
-      "action": "release"
-    },
-    {
-      "s": 98.804,
-      "action": "[data-adapter=agent]"
-    },
-    {
-      "s": 99.098,
-      "action": "sendAction"
-    },
-    {
-      "s": 99.544,
-      "action": "release"
-    },
-    {
-      "s": 99.82,
-      "action": "events"
-    },
-    {
-      "s": 100.171,
-      "action": "#modal .dialogFoot .dark"
-    },
-    {
-      "s": 100.462,
-      "action": "data"
-    },
-    {
-      "s": 100.789,
-      "action": "refresh"
-    },
-    {
-      "s": 101.07,
-      "action": "capture"
-    },
-    {
-      "s": 101.297,
-      "action": "edit #task"
-    },
-    {
-      "s": 101.753,
-      "action": "beginRecord"
-    },
-    {
-      "s": 102.495,
-      "action": "capture"
-    },
-    {
-      "s": 103.104,
-      "action": "recordCycle"
-    },
-    {
-      "s": 103.327,
-      "action": "edit #task"
-    },
-    {
-      "s": 103.745,
-      "action": "beginRecord"
-    },
-    {
-      "s": 112.53,
-      "action": "data"
-    },
-    {
-      "s": 113.167,
-      "action": "edit #filter"
-    },
-    {
-      "s": 113.569,
-      "action": ".session"
-    },
-    {
-      "s": 113.78,
-      "action": "evidence episodes"
-    },
-    {
-      "s": 113.923,
-      "action": ".previewImages button"
-    },
-    {
-      "s": 114.356,
-      "action": "prevFrame"
-    },
-    {
-      "s": 114.67,
-      "action": "nextFrame"
-    },
-    {
-      "s": 114.986,
-      "action": "range [data-input=scrub] 0.510"
-    },
-    {
-      "s": 115.432,
-      "action": "[data-change=replaySpeed]=2"
-    },
-    {
-      "s": 115.772,
-      "action": "playPause"
-    },
-    {
-      "s": 116.278,
-      "action": "evidence playback"
-    },
-    {
-      "s": 116.524,
-      "action": "endReplay"
-    },
-    {
-      "s": 116.841,
-      "action": "data"
-    },
-    {
-      "s": 117.145,
-      "action": "playRecord"
-    },
-    {
-      "s": 117.512,
+      "s": 77.64,
       "action": "pause"
     },
     {
-      "s": 117.815,
-      "action": "body"
+      "s": 77.905,
+      "action": "evidence setup"
     },
     {
-      "s": 118.142,
-      "action": "[data-group='left_arm']"
+      "s": 78.268,
+      "action": "autoCal"
     },
     {
-      "s": 118.499,
+      "s": 80.052,
+      "action": "evidence automatic"
+    },
+    {
+      "s": 82.463,
+      "action": "evidence following"
+    },
+    {
+      "s": 85.645,
+      "action": "nextGroup"
+    },
+    {
+      "s": 86.055,
+      "action": "manualCal"
+    },
+    {
+      "s": 86.928,
+      "action": "[data-point=start]"
+    },
+    {
+      "s": 87.305,
+      "action": "range #testPose 0.500"
+    },
+    {
+      "s": 88.353,
+      "action": "[data-point=middle]"
+    },
+    {
+      "s": 88.73,
+      "action": "range #testPose 1.000"
+    },
+    {
+      "s": 89.716,
+      "action": "evidence manual"
+    },
+    {
+      "s": 90.069,
+      "action": "[data-point=end]"
+    },
+    {
+      "s": 90.738,
+      "action": "evidence tracked"
+    },
+    {
+      "s": 91.169,
+      "action": "calClose"
+    },
+    {
+      "s": 91.537,
+      "action": "hand"
+    },
+    {
+      "s": 91.947,
+      "action": "demoPlay"
+    },
+    {
+      "s": 92.288,
+      "action": "demoPlay"
+    },
+    {
+      "s": 92.945,
+      "action": "devices"
+    },
+    {
+      "s": 93.33,
+      "action": "watchHand"
+    },
+    {
+      "s": 93.753,
+      "action": "calDevices"
+    },
+    {
+      "s": 94.145,
+      "action": "spread"
+    },
+    {
+      "s": 94.515,
+      "action": "calClose"
+    },
+    {
+      "s": 94.881,
+      "action": "devices"
+    },
+    {
+      "s": 95.278,
+      "action": "flex"
+    },
+    {
+      "s": 95.714,
+      "action": "calDevices"
+    },
+    {
+      "s": 96.086,
+      "action": "saveProfile"
+    },
+    {
+      "s": 96.491,
+      "action": "loadProfile"
+    },
+    {
+      "s": 97.318,
+      "action": "#calibrate summary"
+    },
+    {
+      "s": 97.653,
+      "action": "useSim"
+    },
+    {
+      "s": 98.049,
+      "action": "#pattern=none"
+    },
+    {
+      "s": 99.464,
+      "action": "#pattern=partial"
+    },
+    {
+      "s": 100.897,
+      "action": "declinePorts"
+    },
+    {
+      "s": 101.268,
+      "action": "#pattern=all"
+    },
+    {
+      "s": 102.694,
+      "action": "#pattern=noisy"
+    },
+    {
+      "s": 104.113,
+      "action": "declinePorts"
+    },
+    {
+      "s": 104.445,
+      "action": "#hubMode=off"
+    },
+    {
+      "s": 104.803,
+      "action": "trace"
+    },
+    {
+      "s": 105.209,
+      "action": "controls"
+    },
+    {
+      "s": 105.889,
+      "action": "rules"
+    },
+    {
+      "s": 106.221,
+      "action": "#modal .dialogFoot button"
+    },
+    {
+      "s": 106.547,
+      "action": "#obsView=wrist"
+    },
+    {
+      "s": 107.15,
+      "action": "#obsView=body"
+    },
+    {
+      "s": 107.739,
+      "action": "#obsView=side"
+    },
+    {
+      "s": 108.337,
+      "action": "#obsView=hand"
+    },
+    {
+      "s": 108.928,
+      "action": "freezeImage"
+    },
+    {
+      "s": 109.256,
+      "action": "obsDetails"
+    },
+    {
+      "s": 109.612,
+      "action": "exportJSON"
+    },
+    {
+      "s": 109.956,
+      "action": "#modal .dialogFoot .dark"
+    },
+    {
+      "s": 110.277,
+      "action": "freezeImage"
+    },
+    {
+      "s": 110.588,
+      "action": "[data-sensor=imu]"
+    },
+    {
+      "s": 110.92,
+      "action": "#allow"
+    },
+    {
+      "s": 111.221,
+      "action": "sendSample"
+    },
+    {
+      "s": 111.557,
+      "action": "#allow"
+    },
+    {
+      "s": 111.87,
+      "action": "#modal .dialogFoot button"
+    },
+    {
+      "s": 112.179,
+      "action": "[data-sensor=gps]"
+    },
+    {
+      "s": 112.525,
+      "action": "#allow"
+    },
+    {
+      "s": 112.83,
+      "action": "sendSample"
+    },
+    {
+      "s": 113.156,
+      "action": "#allow"
+    },
+    {
+      "s": 113.464,
+      "action": "#modal .dialogFoot button"
+    },
+    {
+      "s": 113.77,
+      "action": "[data-sensor=radar]"
+    },
+    {
+      "s": 114.114,
+      "action": "#allow"
+    },
+    {
+      "s": 114.429,
+      "action": "sendSample"
+    },
+    {
+      "s": 114.741,
+      "action": "#allow"
+    },
+    {
+      "s": 115.04,
+      "action": "#modal .dialogFoot button"
+    },
+    {
+      "s": 115.353,
+      "action": "[data-sensor=vision]"
+    },
+    {
+      "s": 115.695,
+      "action": "#allow"
+    },
+    {
+      "s": 116.006,
+      "action": "sendSample"
+    },
+    {
+      "s": 116.354,
+      "action": "#allow"
+    },
+    {
+      "s": 116.673,
+      "action": "#modal .dialogFoot button"
+    },
+    {
+      "s": 116.991,
+      "action": "lab"
+    },
+    {
+      "s": 117.413,
+      "action": "hand"
+    },
+    {
+      "s": 117.79,
+      "action": "openHand"
+    },
+    {
+      "s": 118.148,
+      "action": "controls"
+    },
+    {
+      "s": 118.548,
+      "action": "#ttl=3000"
+    },
+    {
+      "s": 118.906,
+      "action": "copyCall"
+    },
+    {
+      "s": 119.167,
+      "action": "edit #payload"
+    },
+    {
+      "s": 119.598,
+      "action": "sendAction"
+    },
+    {
+      "s": 119.937,
+      "action": "example"
+    },
+    {
+      "s": 120.261,
+      "action": "[data-adapter=vla]"
+    },
+    {
+      "s": 120.598,
+      "action": "sendAction"
+    },
+    {
+      "s": 121.069,
+      "action": "[data-adapter=wam]"
+    },
+    {
+      "s": 121.398,
+      "action": "sendAction"
+    },
+    {
+      "s": 121.754,
+      "action": "release"
+    },
+    {
+      "s": 122.089,
+      "action": "[data-adapter=wam]"
+    },
+    {
+      "s": 122.425,
+      "action": "sendAction"
+    },
+    {
+      "s": 123.711,
+      "action": "evidence control"
+    },
+    {
+      "s": 123.881,
+      "action": "release"
+    },
+    {
+      "s": 124.221,
+      "action": "[data-adapter=llm]"
+    },
+    {
+      "s": 124.563,
+      "action": "sendAction"
+    },
+    {
+      "s": 125.026,
+      "action": "release"
+    },
+    {
+      "s": 125.346,
+      "action": "[data-adapter=agent]"
+    },
+    {
+      "s": 125.696,
+      "action": "sendAction"
+    },
+    {
+      "s": 126.223,
+      "action": "release"
+    },
+    {
+      "s": 126.555,
+      "action": "events"
+    },
+    {
+      "s": 126.921,
+      "action": "#modal .dialogFoot .dark"
+    },
+    {
+      "s": 127.246,
       "action": "data"
     },
     {
-      "s": 118.821,
+      "s": 127.591,
+      "action": "refresh"
+    },
+    {
+      "s": 127.896,
+      "action": "capture"
+    },
+    {
+      "s": 128.13,
+      "action": "edit #task"
+    },
+    {
+      "s": 128.579,
+      "action": "beginRecord"
+    },
+    {
+      "s": 129.321,
+      "action": "capture"
+    },
+    {
+      "s": 129.959,
+      "action": "recordCycle"
+    },
+    {
+      "s": 130.185,
+      "action": "edit #task"
+    },
+    {
+      "s": 130.632,
+      "action": "beginRecord"
+    },
+    {
+      "s": 139.446,
+      "action": "data"
+    },
+    {
+      "s": 140.102,
+      "action": "edit #filter"
+    },
+    {
+      "s": 140.523,
+      "action": ".session"
+    },
+    {
+      "s": 140.748,
+      "action": "evidence episodes"
+    },
+    {
+      "s": 140.921,
+      "action": ".previewImages button"
+    },
+    {
+      "s": 141.316,
+      "action": "prevFrame"
+    },
+    {
+      "s": 141.632,
+      "action": "nextFrame"
+    },
+    {
+      "s": 141.967,
+      "action": "range [data-input=scrub] 0.510"
+    },
+    {
+      "s": 142.473,
+      "action": "[data-change=replaySpeed]=2"
+    },
+    {
+      "s": 142.798,
+      "action": "playPause"
+    },
+    {
+      "s": 143.316,
+      "action": "evidence playback"
+    },
+    {
+      "s": 143.69,
+      "action": "endReplay"
+    },
+    {
+      "s": 144.055,
+      "action": "data"
+    },
+    {
+      "s": 144.398,
+      "action": "playRecord"
+    },
+    {
+      "s": 145.348,
+      "action": "playPause"
+    },
+    {
+      "s": 145.898,
+      "action": "playPause"
+    },
+    {
+      "s": 146.23,
+      "action": "body"
+    },
+    {
+      "s": 146.572,
+      "action": "[data-group='left_arm']"
+    },
+    {
+      "s": 146.934,
+      "action": "data"
+    },
+    {
+      "s": 147.29,
       "action": "#details [download]"
     },
     {
-      "s": 120.596,
+      "s": 148.525,
       "action": "lab"
     }
   ],
-  "seconds": 120.832,
-  "capturedFrames": 4606
+  "seconds": 148.771,
+  "capturedFrames": 5706
 }

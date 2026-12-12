@@ -7,10 +7,11 @@ from collections import deque
 from itertools import islice
 
 from ..hand.calibration import Profile, empty_profile
-from ..hand.decoder import BAD, Estimate
+from ..hand.decoder import BAD, Estimate, Inverse
 from .fixture import PATTERNS, Fixture
 from .fusion import Fusion
-from .profiles import ProfileStore, Sweep, by_role, measured_profile, version
+from .guidance import Guided
+from .profiles import ProfileStore, by_role, measured_profile, version
 from .qualification import PORTS, STALE_S, OfferGate, Qualifier
 from .transport import Batch, SerialDiscovery
 
@@ -37,6 +38,9 @@ class HybridHub:
         self._wire = deque(maxlen=1500)
         self._samples = []
         self._sweep = None
+        self._attempt = 0
+        self._guide = None
+        self._follow = False
         self._mode("auto" if discover else "off")
 
     def start(self):
@@ -71,6 +75,7 @@ class HybridHub:
         self._note = ""
         self._profile_error = ""
         self._clear_stream()
+        self._guide = None
         self._set_profile(self._demo.profile if self._demo else empty_profile())
 
     def _clear_stream(self):
@@ -87,6 +92,9 @@ class HybridHub:
         self._connected = False
         self._prompt = None
         self._candidate_at = None
+        self._follow = False
+        if self._guide and self._guide.stage in ("start", "move", "hold", "partial"):
+            self._guide.fail("设备已断开，本轮未写入")
         if self._sweep:
             self._sweep = None
             self._note = "信号中断，已取消本次标定"
@@ -97,6 +105,10 @@ class HybridHub:
         self._profile = by_role(profile, self._mapping)
         self._version = version(self._profile)
         self._calibrated = frozenset(s.port for s in self._profile.sensors if s.enabled)
+        # A saved curve can belong to a former magnet placement. Preview
+        # range with the same tolerance as the decoder, before user consent.
+        # Do not feed unselected ports into branch inference or motion state.
+        self._preview = {s.port: Inverse(s) for s in self._profile.sensors if s.enabled}
         self._fusion.reset()
 
     def export_profile(self):
@@ -160,7 +172,9 @@ class HybridHub:
         if self._sweep:
             try:
                 self._sweep.push(frame, eligible)
+                self._settle()
             except ValueError as exc:
+                self._guide.fail(str(exc))
                 self._cancel_sweep()
                 self._note = str(exc)
         self._fusion.observe(frame, self._profile, eligible & self._selected & self._calibrated)
@@ -205,6 +219,8 @@ class HybridHub:
         if mapping != self._mapping:
             self._mapping = mapping
             self._cancel_sweep()
+            self._guide = None
+            self._follow = False
             self._set_profile(self._profile)
             self._selected.clear()
             self._ignored.clear()
@@ -222,6 +238,9 @@ class HybridHub:
                 self._observe(frame)
         if self._connected and now - self._latest.arrival > STALE_S:
             self._clear_stream()
+        if self._sweep and now - self._sweep.wall_start >= self._sweep.limit:
+            self._sweep.timeout()
+            self._settle()
         self._offer(now)
         return self._fusion.combine(sim_estimate, mapping, "demo" if self._demo else "serial", now)
 
@@ -240,28 +259,88 @@ class HybridHub:
                 raise ValueError("无法写入本机标定，已保留原曲线") from exc
         self._profile_error = ""
         self._set_profile(profile)
+        self._follow = bool(self._selected & self._calibrated)
 
-    def _calibrate(self, phase, spread):
+    @property
+    def collecting(self):
+        return self._sweep is not None
+
+    @property
+    def has_selection(self):
+        return bool(self._selected)
+
+    def take_follow_request(self):
+        follow, self._follow = self._follow, False
+        return follow
+
+    def _settle(self, apply=False):
+        g = self._guide
+        if g.collecting:
+            return
+        if g.stage == "valid" or (g.stage == "partial" and apply):
+            try:
+                self._commit(g.candidate(self._health.ready, self._latest.adc))
+                g.stage = "saved"
+                g.note = "试验曲线仅在本次连接有效" if self._demo else "曲线已保存在本机"
+                g._set_text()
+            except ValueError as exc:
+                g.fail(str(exc))
+        self._note = g.message
+        self._cancel_sweep()
+
+    def _calibrate(self, data):
+        phase = data.get("phase")
+        g = self._guide
+        if (
+            phase != "start"
+            and "id" in data
+            and (not g or type(data["id"]) is not int or data["id"] != g.attempt)
+        ):
+            raise ValueError("这轮标定已结束，请查看最新进度")
         if phase == "cancel":
+            if not g or not (g.collecting or g.stage == "partial"):
+                raise ValueError("本轮已结束")
+            g.stage = "cancelled"
+            g.note = ""
+            g._set_text()
             self._cancel_sweep()
             return "已取消本次标定"
         if phase == "start":
             if self._sweep:
                 raise ValueError("已有一轮标定在采集")
-            if type(spread) is not bool:
-                raise ValueError("横摆选项需要布尔值")
-            self._sweep = Sweep(self._profile, self._selected & self._health.ready, spread)
+            self._attempt += 1
+            self._guide = self._sweep = g = Guided(
+                self._profile,
+                self._selected & self._health.ready,
+                data.get("spread", False),
+                data.get("method", "auto"),
+                self._attempt,
+                self._clock(),
+                data.get("ports"),
+            )
             self._offer(self._clock())
             if self._demo:
                 self._demo.sweep = self._clock()
-            return "请从一端匀速移到另一端，首尾各停半秒"
-        if phase == "finish" and self._sweep:
-            capture = self._sweep
-            self._cancel_sweep()
-            profile, ports = capture.finish()
-            self._commit(profile)
-            return "已标定 " + "、".join(f"P{p:02}" for p in ports)
-        raise ValueError("请先开始本轮标定")
+                self._demo.spread = g.spread
+                if not g.auto:
+                    self._demo.test_pose = 0.0
+            return g.message
+        if phase == "apply" and g and g.stage == "partial" and data.get("id") == g.attempt:
+            self._settle(True)
+        elif phase == "point" and self._sweep:
+            g.mark(data.get("point"))
+            self._settle()
+        elif phase == "finish" and self._sweep and g.auto:
+            try:
+                g.finish()
+            except ValueError as exc:
+                g.fail(str(exc))
+                self._cancel_sweep()
+                raise
+            self._settle()
+        else:
+            raise ValueError("请先开始本轮标定")
+        return g.message
 
     def _consent(self, op, data):
         if self._sweep:
@@ -290,6 +369,8 @@ class HybridHub:
             self._fusion.reset()
         if op == "dismiss":
             return "已保留当前输入，可随时手动选择"
+        self._guide = None
+        self._follow = bool(self._selected & self._health.ready & self._calibrated)
         if (self._selected & self._health.ready) - self._calibrated:
             return "已选择通道，未标定端口继续模拟，请先标定"
         return "已更新接入通道" if self._selected else "全部通道已恢复模拟"
@@ -318,6 +399,7 @@ class HybridHub:
                 self._mode("demo", pattern=pattern)
             else:
                 self._cancel_sweep()
+                self._guide = None
                 self._demo.pattern = pattern
             return "已切换试验信号"
         if not self._connected or self._clock() - self._latest.arrival > STALE_S:
@@ -327,12 +409,30 @@ class HybridHub:
         if op in ("accept", "dismiss", "select"):
             return self._consent(op, data)
         if op == "calibrate":
-            return self._calibrate(data.get("phase"), data.get("spread", False))
+            return self._calibrate(data)
+        if op == "testPose":
+            value = data.get("value")
+            if (
+                not self._demo
+                or not self._sweep
+                or self._sweep.auto
+                or type(value) not in (int, float)
+                or not 0 <= value <= 1
+            ):
+                raise ValueError("仅在试验设备手动取点时可移动模拟信号源")
+            self._demo.test_pose = float(value)
+            return ""
+        if op == "follow":
+            if not self._selected:
+                raise ValueError("请先选择接入通道")
+            self._follow = True
+            return "已切换到实时跟随，未就绪的通道保留模拟"
         if op == "profile":
             if self._sweep:
                 raise ValueError("请先结束当前标定")
             profile = measured_profile(data.get("data"), allow_demo=self._demo is not None)
             self._commit(profile)
+            self._guide = None
             return "标定已按物理端口载入"
         raise ValueError("未知硬件命令")
 
@@ -344,9 +444,15 @@ class HybridHub:
             if reason == "ready":
                 if p not in self._calibrated:
                     reason = "uncalibrated"
+                elif self._latest and not self._preview[p].candidates(self._latest.adc[p - 1]):
+                    reason = "range"
                 elif p in self._fusion.admitted and state.get(p) in BAD:
                     reason = "range" if state[p] == "fault" else "ambiguous"
+            sensor = self._profile.sensors[self._mapping.index(p)]
             yield {
+                "range": [round(min(sensor.values)), round(max(sensor.values))]
+                if sensor.enabled
+                else None,
                 "port": p,
                 "adc": self._latest.adc[p - 1] if self._latest else None,
                 "status": reason,
@@ -386,6 +492,8 @@ class HybridHub:
             "note": self._note,
             "error": batch.error or self._profile_error,
             "sweep": self._sweep.summary() if self._sweep else None,
+            "calibration": self._guide.snapshot() if self._guide else None,
+            "testPose": self._demo.test_pose if self._demo else None,
             "profileVersion": self._version,
             "protocol": batch.fmt,
             "bad": batch.bad,

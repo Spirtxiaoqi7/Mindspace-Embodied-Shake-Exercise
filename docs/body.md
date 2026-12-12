@@ -21,6 +21,16 @@ b.step(0.6, [0.0] * 6)
 
 参考运行时，触碰阶段出现 `rh_index_distal` 和 `rh_middle_distal`，恢复右肩初始角度后两处接触解除。若使用持续变化的真实手指输入，接触组合也会变化。
 
+### 对照肩部指令与接触
+
+![同一全身状态下的 G1 与 O6 指尖](assets/body-touch.png)
+
+在手部目标始终为零的条件下，三次采样的右肩俯仰目标分别为 −0.20、−0.27、−0.20 rad。只改变这一处关节，O6 和立柱的接触对数依次为 0、2、0。中间一帧的仿真关节角为 −0.246874 rad。两对接触由模型中的食指和中指末节产生，每对含两个接触点。表中力的单位为 N，是模型在该瞬间的结果。
+
+[对照三个状态](https://spirtxiaoqi7.github.io/Mindspace-Embodied-Shake-Exercise/#body) · [逐帧数据](assets/body-contact.json) · [重建脚本](../tools/build_contact.py)
+
+安装开发依赖后运行 `python -m tools.build_contact`。Windows 需要 Edge，其他系统使用 Playwright Chromium。脚本保持全身模型的固定骨盆，在同一帧摆放两个视角。右图是外部正交特写，便于阅读接触位置。模型控制接口使用的 RGB-D 相机另有[成像参数](controllers.md)。肩部对照实验直接指定测试角度，未运行语言模型。
+
 ## 控制约定
 
 | 接口 | 语义 |

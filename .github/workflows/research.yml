@@ -43,6 +43,9 @@ jobs:
           python -m ruff check .
           python -m ruff format --check .
           node --check docs/site/viewer.js
+          node --check docs/hand/model.js
+          node --check docs/hand/assembly.js
+          python tools/verify_hand.py
       - name: Test model, serial, adapters, archive and cameras
         run: xvfb-run -a python -m unittest discover -s tests -v
       - name: Check rendered collision markers

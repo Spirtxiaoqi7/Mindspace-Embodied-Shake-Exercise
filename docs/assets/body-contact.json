@@ -1,0 +1,59 @@
+[
+  {
+    "key": "near",
+    "time": 0.6,
+    "target": -0.2,
+    "actual": -0.19487759,
+    "fixture": {
+      "enabled": true,
+      "x": 0.475,
+      "y": -0.23,
+      "height": 0.84,
+      "radius": 0.045
+    },
+    "contacts": []
+  },
+  {
+    "key": "touch",
+    "time": 1.2,
+    "target": -0.27,
+    "actual": -0.24687397,
+    "fixture": {
+      "enabled": true,
+      "x": 0.475,
+      "y": -0.23,
+      "height": 0.84,
+      "radius": 0.045
+    },
+    "contacts": [
+      {
+        "a": "fixture",
+        "b": "rh_index_distal",
+        "depth_mm": 0.048,
+        "force_n": 4.9195,
+        "points": 2
+      },
+      {
+        "a": "fixture",
+        "b": "rh_middle_distal",
+        "depth_mm": 0.1223,
+        "force_n": 16.1816,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "key": "release",
+    "time": 1.8,
+    "target": -0.2,
+    "actual": -0.19486034,
+    "fixture": {
+      "enabled": true,
+      "x": 0.475,
+      "y": -0.23,
+      "height": 0.84,
+      "radius": 0.045
+    },
+    "contacts": []
+  }
+]

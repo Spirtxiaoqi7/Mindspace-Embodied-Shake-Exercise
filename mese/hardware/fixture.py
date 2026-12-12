@@ -49,6 +49,9 @@ class Fixture:
         self._sweep = None
         self._last = None
         self._settle_ticks = 0
+        self.test_pose = None
+        self._pose = 0.0
+        self.spread = None
 
     @property
     def sweep(self):
@@ -59,6 +62,8 @@ class Fixture:
         if self._sweep != value:
             self._settle_ticks = 5
         self._sweep = value
+        self.test_pose = self.spread = None
+        self._pose = 0.0
 
     @property
     def profile(self):
@@ -67,10 +72,16 @@ class Fixture:
     def _row(self, seq, stamp):
         t = seq / 100
         row = [0] * 16
+        if self.test_pose is not None:
+            self._pose += clamp(self.test_pose - self._pose, -0.024, 0.024)
         for p in PATTERNS[self.pattern]:
-            if self.sweep is not None:
+            if self.sweep is not None and (self.spread is None or self.spread == (p - 1 in SPREAD)):
                 # The virtual subject pauses at either end of a 2.2 s sweep.
-                q = clamp((stamp - self.sweep - 0.48) / 2.2)
+                q = (
+                    self._pose
+                    if self.test_pose is not None
+                    else clamp((stamp - self.sweep - 0.62) / 2.2)
+                )
             elif p - 1 in SPREAD:
                 q = 0.5 + 0.32 * math.sin(t * 2.9 + p)
             else:

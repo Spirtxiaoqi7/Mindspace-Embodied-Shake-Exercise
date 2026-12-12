@@ -6,7 +6,7 @@
     <title>MESE Research · Mindspace - Embodied Shake Exercise</title>
     <meta
       name="description"
-      content="MESE 是本地运行的具身研究工作台。回放 16 路霍尔、O6 抓握和 G1 全身仿真，查看模型指令到物理反馈之间的差异。"
+      content="能思考，能接触，能行动。Mindspace 的具身研究项目，探索语言模型、全身感知与动作反馈。"
     />
     <meta name="theme-color" content="#fcfbf7" />
     <meta property="og:title" content="MESE Research · Mindspace - Embodied Shake Exercise" />
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="拖动 8.3 秒的抓取记录，看看霍尔读数开始回落后，机械手为什么还在继续收拢。"
+      content="让模型从身体与世界的相互作用中获得下一次判断的依据。探索全身接触实验、右手图纸与模型接口。"
     />
     <link rel="icon" href="site/symbol.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="site/paper.css" />
@@ -42,8 +42,8 @@
           >MESE<i>.</i> <span>Research</span></a
         >
         <nav aria-label="页面导航">
-          <a href="#trace">信号回放</a><a href="#lab">工作台</a><a href="#results">实验结果</a
-          ><a href="#run">开始使用</a>
+          <a href="#body">全身实验</a><a href="#hand">手套图纸</a><a href="#trace">信号回放</a
+          ><a href="#lab">研究台</a><a href="#run">开始使用</a>
         </nav>
         <a class="external" href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise"
           >GitHub <svg aria-hidden="true"><use href="#out" /></svg
@@ -62,23 +62,160 @@
         />
         <div class="summary">
           <div>
-            <p class="label"><b>v0.1.0</b> Mindspace – Embodied Shake Exercise</p>
-            <h1 id="heading">让模型看见动作的结果<span>。</span></h1>
+            <p class="label"><b>RESEARCH</b> Mindspace – Embodied Shake Exercise</p>
+            <h1 id="heading">能思考，能接触，能行动<span>。</span></h1>
             <p class="deck">
-              把语言指令、手套信号和接触反馈放在同一条时间轴上。在本地运行 G1 全身仿真与 O6
-              抓取实验，逐帧查看动作如何发生。
+              MESE 是 Mindspace
+              的具身智能研究项目。我们希望让语言模型拥有可以感知和控制的身体。一次行动改变了环境，身体感受到的变化，又成为下一次判断的依据。
             </p>
           </div>
           <div class="access">
             <a
               class="button primary"
-              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE.exe"
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE.exe"
               ><svg aria-hidden="true"><use href="#download" /></svg>下载 Windows 科研版</a
             >
             <a
               class="film"
-              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-walkthrough.mp4"
-              ><svg aria-hidden="true"><use href="#start" /></svg>查看完整操作视频 <small>02:01</small></a
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-walkthrough.mp4"
+              ><svg aria-hidden="true"><use href="#start" /></svg>观看科研版操作 <small>MP4</small></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap part" id="body" aria-labelledby="body-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>01</b> Body &amp; environment</p>
+            <h2 id="body-head">当模型说「碰到了」，它依据的是什么？</h2>
+          </div>
+          <p>
+            保持手指指令不动，只改变 G1
+            的右肩角度。全身和指尖特写取自同一仿真时刻。切换三个状态，看一次身体动作怎样改变接触。
+          </p>
+        </div>
+        <div class="study">
+          <figure class="image-pair">
+            <img
+              src="assets/body-touch.png"
+              width="1600"
+              height="880"
+              id="bodyFigure"
+              alt="G1 全身与右手特写，食指、中指两处接触立柱"
+            />
+          </figure>
+          <div class="compare">
+            <div class="microtag"><b>G1 × O6</b> <span>固定骨盆 · 仿真</span></div>
+            <div id="bodySelect" role="group" aria-label="立柱接触状态">
+              <button type="button" disabled data-pose="near" aria-pressed="false">接近</button>
+              <button type="button" disabled data-pose="touch" aria-pressed="true">触碰</button>
+              <button type="button" disabled data-pose="release" aria-pressed="false">离开</button>
+            </div>
+            <div aria-live="polite" id="bodyRead">
+              <h3 id="bodyStatus">食指和中指碰到立柱</h3>
+              <dl>
+                <div>
+                  <dt>右肩俯仰目标</dt>
+                  <dd id="targetQ">−0.270 rad</dd>
+                </div>
+                <div>
+                  <dt>仿真关节角</dt>
+                  <dd id="actualQ">−0.247 rad</dd>
+                </div>
+                <div>
+                  <dt>与立柱的接触对</dt>
+                  <dd id="pairsQ">2</dd>
+                </div>
+              </dl>
+              <p id="interpretation">
+                立柱挡住了两根手指，右肩也未到达目标角度。手上发生的事，改变了整条手臂的状态。
+              </p>
+            </div>
+            <div class="caption">
+              <a
+                href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/body.md"
+                >复现实验 ↗</a
+              ><a href="assets/body-contact.json">查看原始数值 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="question">
+          <div>
+            <p class="label"><b>A</b> Reason</p>
+            <h3>能思考</h3>
+            <p>
+              语言模型从任务、视觉和身体状态中判断下一步。MESE 为外部模型提供带时间戳的观测和意图接口。
+            </p>
+          </div>
+          <div>
+            <p class="label"><b>B</b> Contact</p>
+            <h3>能接触</h3>
+            <p>
+              身体与环境相互作用。通过图像、接触、受阻和物体位移，研究模型怎样辨别「靠近了」「碰到了」和「握稳了」。
+            </p>
+          </div>
+          <div>
+            <p class="label"><b>C</b> Act</p>
+            <h3>能行动</h3>
+            <p>
+              VLA
+              根据新观测给出一次动作。动作带来下一次观测，让研究者可以追问模型为什么继续，又为什么改变决定。
+            </p>
+          </div>
+        </div>
+        <p class="caption">
+          上面的肩部实验直接设置测试角度。让语言模型根据全身反馈持续修正行动，是我们希望解答的问题。<a
+            href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/docs/controllers.md"
+            >了解模型接口 ↗</a
+          >
+        </p>
+      </section>
+      <section class="wrap part" id="hand" aria-labelledby="hand-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>02</b> Phase I · Research instrument</p>
+            <h2 id="hand-head">第一阶段，从一只右手开始</h2>
+          </div>
+          <p>
+            手套采集人的动作，O6
+            在仿真里执行。用这套装置，我们可以分别研究人想怎样握、手指实际怎样动、物体最后发生了什么变化。
+          </p>
+        </div>
+        <div class="hardware-set">
+          <a id="openHand" href="hand/" aria-label="打开右手交互装配图">
+            <img
+              src="hand/assembly.webp"
+              width="1600"
+              height="980"
+              loading="lazy"
+              alt="手背上的连杆与装有霍尔传感器的指托、R1 托架、排针式绿板和 IMU 占位"
+            />
+            <span
+              >旋转、拆分、选零件 <svg aria-hidden="true"><use href="#out" /></svg
+            ></span>
+          </a>
+          <div class="drawing-set">
+            <p class="label">R7.3　/　R1</p>
+            <h3>做一套自己的采集器</h3>
+            <p>
+              从完整装配开始，沿着编号找到每个转轴的霍尔、磁铁和插头。可以先接一根手指，缺少的通道用模拟信号补齐。
+            </p>
+            <div class="files">
+              <a href="hand/MESE-R73.pdf"><span>装配图册与三视图</span><small>26 页 · PDF ↗</small></a>
+              <a
+                href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/tree/main/hardware/right-hand"
+                ><span>备料、结构与固件</span><small>50 件 · 3MF / STL ↗</small></a
+              >
+              <a href="hand/R1-schematic.pdf"><span>R1 电路与网络</span><small>原理图 ↗</small></a>
+              <a
+                href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/blob/main/hardware/right-hand/ports.csv"
+                ><span>从指托查到芯片</span><small>P01–P16 ↗</small></a
+              >
+            </div>
+            <a
+              class="button primary"
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-right-hand.zip"
+              ><svg aria-hidden="true"><use href="#download" /></svg>下载整手图纸与硬件源文件</a
             >
           </div>
         </div>
@@ -86,7 +223,7 @@
       <section class="wrap part" id="trace" aria-labelledby="trace-head">
         <div class="section-title">
           <div>
-            <p class="label"><b>01</b> Signal replay</p>
+            <p class="label"><b>03</b> Phase I · Signal replay</p>
             <h2 id="trace-head">读数开始回落，手指还在弯曲</h2>
           </div>
           <p>
@@ -99,7 +236,7 @@
             <span class="tag">仿真记录</span><strong>01 / 圆罐</strong>
             <span>1,660 帧 · 200 Hz</span>
             <a
-              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.1.0/MESE-synthetic.zip"
+              href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/download/v0.2.0/MESE-synthetic.zip"
               >下载原始样本 <svg aria-hidden="true"><use href="#download" /></svg
             ></a>
           </div>
@@ -172,11 +309,11 @@
       <section class="wrap part" id="lab" aria-labelledby="lab-head">
         <div class="section-title">
           <div>
-            <p class="label"><b>02</b> Desktop lab</p>
-            <h2 id="lab-head">同一组动作，换个尺度观察</h2>
+            <p class="label"><b>04</b> Research environment</p>
+            <h2 id="lab-head">让模型参与下一次判断</h2>
           </div>
           <p>
-            先在全身视图看手腕和身体的关系，再把手部指令交给独立的物理台架。接入手套后，可以只切换有信号、已标定的端口。
+            从全身视图、手部台架到模型控制，研究台把同一动作的观测、目标和反馈放在一起。点选下方标签查看实际界面。
           </p>
         </div>
         <div class="tour">
@@ -187,7 +324,10 @@
             <button type="button" role="tab" data-view="wearer">佩戴手</button>
             <button type="button" role="tab" data-view="prompt">发现设备</button>
             <button type="button" role="tab" data-view="hybrid">混合输入</button>
-            <button type="button" role="tab" data-view="control">模型接口</button>
+            <button type="button" role="tab" data-view="automatic">自动采集</button
+            ><button type="button" role="tab" data-view="manual">手动取点</button
+            ><button type="button" role="tab" data-view="following">实时跟随</button
+            ><button type="button" role="tab" data-view="control">模型接口</button>
             <button type="button" role="tab" data-view="playback">回放</button>
           </div>
           <figure id="sheet" role="tabpanel">
@@ -205,7 +345,7 @@
               ></span>
             </button>
             <figcaption>
-              <span id="counter">01 / 08</span>
+              <span id="counter">01 / 11</span>
               <p id="explain">
                 固定骨盆的 G1 有 29 个身体关节，右腕搭载六轴 O6。可调节目标并查看实际关节状态。
               </p>
@@ -221,7 +361,7 @@
       <section class="wrap part" id="results" aria-labelledby="results-head">
         <div class="section-title">
           <div>
-            <p class="label"><b>03</b> Evaluation</p>
+            <p class="label"><b>05</b> Research notes</p>
             <h2 id="results-head">哪些条件下，抓握会失败？</h2>
           </div>
           <p>
@@ -262,18 +402,52 @@
           >
         </p>
       </section>
+      <section class="wrap part" id="vision" aria-labelledby="vision-head">
+        <div class="section-title">
+          <div>
+            <p class="label"><b>06</b> Research direction</p>
+            <h2 id="vision-head">从一只手，走向整个身体</h2>
+          </div>
+          <p>
+            从 Mindspace
+            的持续对话出发，我们想研究一个更长的问题。模型能否记得一次接触的结果，并让下一次行动因此有所不同？
+          </p>
+        </div>
+        <div class="question future">
+          <div>
+            <h3>当下 · 右手</h3>
+            <p>
+              用可穿戴手套、仿真接触和回放数据，研究感知与动作估计。全身视图提供固定骨盆的 G1 实验环境。
+            </p>
+          </div>
+          <div>
+            <h3>下一步 · 协调</h3>
+            <p>
+              让语言模型表达任务意图，VLA
+              根据视觉和身体状态决定动作。继续研究双臂、躯干和移动怎样相互配合。
+            </p>
+          </div>
+          <div>
+            <h3>长期 · 真实环境</h3>
+            <p>
+              逐步接入使用者愿意提供的实体身体、环境传感器和控制器，研究如何根据真实接触修正行动。当前版本不驱动实体机器人。
+            </p>
+          </div>
+        </div>
+      </section>
       <section class="wrap part" id="run" aria-labelledby="run-head">
         <div class="section-title">
           <div>
-            <p class="label"><b>04</b> Reproduce</p>
+            <p class="label"><b>07</b> Getting started</p>
             <h2 id="run-head">在本机开始一次实验</h2>
           </div>
           <p>
-            科研版提供模型接口、仿真和数据采集，可离线使用。推理由外部模型完成。面向日常设备联动的应用版仍在规划中。
+            下载并双击 MESE.exe，窗口和后台一起启动。点左上角的 MESE
+            可创建桌面启动器。科研版可离线仿真，推理使用外部模型。面向日常使用的应用版仍在规划中。
           </p>
         </div>
         <div class="links">
-          <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/tag/v0.1.0"
+          <a href="https://github.com/Spirtxiaoqi7/Mindspace-Embodied-Shake-Exercise/releases/tag/v0.2.0"
             ><strong>01</strong><span>下载桌面程序与校验文件</span><small>Windows x64 · WebView2</small
             ><svg aria-hidden="true"><use href="#out" /></svg
           ></a>

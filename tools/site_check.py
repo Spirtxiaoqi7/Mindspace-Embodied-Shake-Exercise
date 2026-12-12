@@ -88,8 +88,82 @@ def check(browser, url, out, record):
         assert page.locator("img.cover").evaluate("(el)=>el.naturalWidth>1200")
         assert page.locator("main a[href$='.exe']").count() == 1
         assert page.locator("main a[href$='.mp4']").count() == 1
-        assert page.locator("main a[href$='.zip']").count() == 1
+        assert page.locator("main a[href$='.zip']").count() == 2
+        assert page.locator("video").evaluate("(v)=>v.paused && !v.autoplay")
+        expect(page.locator("h1")).to_have_text("能思考，能接触，能行动。")
         match(760)
+        click("nav a[href='#body']", 930)
+        page.wait_for_selector("#bodySelect[data-ready=true]")
+        measurements = json.loads((DOCS / "assets/body-contact.json").read_text())
+        for row in measurements:
+            key = row["key"]
+            click(f'[data-pose="{key}"]', 500)
+            expect(page.locator(f'[data-pose="{key}"]')).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#pairsQ")).to_have_text(str(len(row["contacts"])))
+            expect(page.locator("#actualQ")).to_have_text(
+                f"{row['actual']:.3f} rad".replace("-", "−")
+            )
+            expect(page.locator("#targetQ")).to_have_text(
+                f"{row['target']:.3f} rad".replace("-", "−")
+            )
+            page.wait_for_function(
+                "(key)=>{const f=document.querySelector('#bodyFigure');return f.complete && f.naturalWidth===1600 && f.src.endsWith('body-'+key+'.png')}",
+                arg=key,
+            )
+            if key == "touch":
+                shot("body")
+        click("nav a[href='#hand']", 950)
+        page.locator("#openHand img").evaluate("i=>i.decode()")
+        shot("instrument")
+        click("#openHand", 220)
+        page.wait_for_selector("body[data-ready=true]", timeout=24000)
+        page.evaluate(POINTER)
+        delay(530)
+        shot("assembly")
+        assert page.locator("[data-part]").count() == 50
+        for direction in ["top", "side", "bottom", "iso"]:
+            click('[data-view="' + direction + '"]', 390)
+            expect(page.locator('[data-view="' + direction + '"]')).to_have_attribute(
+                "aria-pressed", "true"
+            )
+        click('[data-group="3"]', 320)
+        click("#explode", 720)
+        expect(page.locator("#count")).to_contain_text("8 件")
+        click('[data-part="3-6-H"]', 370)
+        expect(page.locator("#detail")).to_contain_text("P09 → C8")
+        assert page.locator("#detail a").get_attribute("href").endswith("/3-6-H.stl")
+        shot("index-drawing")
+        click("#solo", 450)
+        expect(page.locator("#solo")).to_have_text("显示同组")
+        click("#solo")
+        click("#hardware")
+        expect(page.locator("#legend")).to_be_hidden()
+        click("#hardware")
+        click("#reset")
+        expect(page.locator("#explode")).not_to_be_checked()
+        expect(page.locator("#hardware")).to_be_checked()
+        for i, count in enumerate([50, 8, 8, 8, 8, 13, 3, 2]):
+            click(f'[data-group="{i}"]', 280)
+            assert page.locator("[data-part]").count() == count
+        click('[data-group="6"]')
+        click("#explode", 740)
+        shot("carrier")
+        click("#reset", 320)
+        chart = page.locator("#chart canvas").bounding_box()
+        x = chart["x"] + chart["width"] * 0.45
+        y = chart["y"] + chart["height"] * 0.51
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + 92, y - 41, steps=12)
+        page.mouse.up()
+        page.mouse.wheel(0, -95)
+        delay(320)
+        click("#reset")
+        click("a.back", 380)
+        page.wait_for_function("() => !document.querySelector('#play').disabled", timeout=35000)
+        page.evaluate(POINTER)
+        match(760)
+        assert page.locator("video").evaluate("v=>v.paused")
         click("nav a[href='#trace']", 950)
         shot("trace")
         for i in [307, 480, 760, 1500]:
@@ -129,7 +203,8 @@ def check(browser, url, out, record):
         page.locator("#screens").evaluate("(node)=>node.scrollIntoView({block:'start'})")
         delay(690)
         tabs = page.locator("#screens button")
-        for i in range(tabs.count()):
+        tabs_count = tabs.count()
+        for i in range(tabs_count):
             view = tabs.nth(i).get_attribute("data-view")
             click(f"[data-view='{view}']", 470)
             page.wait_for_function(
@@ -151,10 +226,11 @@ def check(browser, url, out, record):
         page.keyboard.press("ArrowRight")
         expect(tabs.nth(0)).to_have_attribute("aria-selected", "true")
         page.keyboard.press("ArrowLeft")
-        expect(tabs.nth(7)).to_have_attribute("aria-selected", "true")
+        expect(tabs.nth(tabs.count() - 1)).to_have_attribute("aria-selected", "true")
         page.keyboard.press("Home")
         expect(tabs.nth(0)).to_have_attribute("aria-selected", "true")
-        click("nav a[href='#results']", 880)
+        page.locator("#results").scroll_into_view_if_needed()
+        delay(880)
         shot("results")
         click("nav a[href='#run']", 870)
         shot("resources")
@@ -171,6 +247,11 @@ def check(browser, url, out, record):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         if width in [390, 780, 1280]:
             shot(f"top-{width}")
+            click("nav a[href='#body']", 140)
+            click('[data-pose="touch"]', 160)
+            shot(f"body-{width}")
+            click("nav a[href='#hand']", 150)
+            shot(f"hand-{width}")
             click("nav a[href='#trace']", 120)
             click("[data-frame='307']", 220)
             match(307)
@@ -184,6 +265,28 @@ def check(browser, url, out, record):
             page.locator("#shot").evaluate("(i)=>i.decode()")
             shot(f"lab-{width}")
             click("header .brand", 100)
+    page.goto(url.rstrip("/") + "/hand/", wait_until="load", timeout=60000)
+    page.wait_for_selector("body[data-ready=true]", timeout=24000)
+    for width in widths:
+        page.set_viewport_size({"width": width, "height": 844})
+        delay(100)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
+            "assembly",
+            width,
+        )
+        if width in (390, 780):
+            click('[data-group="3"]', 200)
+            click('[data-part="3-3-C-H"]', 160)
+            expect(page.locator("#detail")).to_contain_text("P08 → C7")
+            shot(f"assembly-{width}")
+            click("#reset")
+    # Keep the PDF available when a browser cannot initialise WebGL.
+    fallback = context.new_page()
+    fallback.add_init_script("HTMLCanvasElement.prototype.getContext = function(){return null}")
+    fallback.goto(url.rstrip("/") + "/hand/", timeout=60000)
+    fallback.wait_for_selector("body[data-ready=fallback]")
+    expect(fallback.locator("aside a[href='MESE-R73.pdf']")).to_be_visible()
+    fallback.close()
     assert not errors, errors
     result = {
         "checks": "pass",
@@ -191,7 +294,11 @@ def check(browser, url, out, record):
         "widths": widths,
         "errors": errors,
         "keyframes": [307, 480, 760, 1500],
-        "views": 8,
+        "views": tabs_count,
+        "modelViews": 4,
+        "parts": 50,
+        "bodyStates": 3,
+        "webglFallback": True,
     }
     if screen:
         result.update(seconds=round(screen.duration, 2), capturedFrames=len(screen.frames))
@@ -221,7 +328,11 @@ def main():
     if args.url and urlparse(args.url).scheme not in {"http", "https"}:
         parser.error("Pass an HTTP or HTTPS address")
     with contextlib.nullcontext(args.url) if args.url else serve() as url, sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="msedge" if os.name == "nt" else None, headless=True)
+        browser = pw.chromium.launch(
+            channel="msedge" if os.name == "nt" else None,
+            headless=True,
+            args=["--enable-unsafe-swiftshader"],
+        )
         try:
             check(browser, url, args.out, not args.no_record)
         finally:

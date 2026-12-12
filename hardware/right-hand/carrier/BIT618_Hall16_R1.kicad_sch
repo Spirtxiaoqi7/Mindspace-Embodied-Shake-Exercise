@@ -1,0 +1,712 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3") (paper "User" 270 230)
+(title_block (title "BIT618 Hall 16 Carrier") (rev "R1") (company "北京理工大学618研究组"))
+(lib_symbols (symbol "Carrier:XIAO_ESP32C3"  (pin_names (offset 0.6)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (property "Value" "XIAO_ESP32C3" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (symbol "XIAO_ESP32C3_0_1" (rectangle (start -11.4300 10.1600) (end 11.4300 -10.1600) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "XIAO_ESP32C3_1_1" (pin passive line (at -13.9700 7.6200 0) (length 2.54) (name "D0/IO2" (effects (font (size 0.89 0.89))  )) (number "1" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 5.0800 0) (length 2.54) (name "D1/IO3" (effects (font (size 0.89 0.89))  )) (number "2" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 2.5400 0) (length 2.54) (name "D2/IO4" (effects (font (size 0.89 0.89))  )) (number "3" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 0.0000 0) (length 2.54) (name "D3/IO5" (effects (font (size 0.89 0.89))  )) (number "4" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 -2.5400 0) (length 2.54) (name "D4/IO6" (effects (font (size 0.89 0.89))  )) (number "5" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 -5.0800 0) (length 2.54) (name "D5/IO7" (effects (font (size 0.89 0.89))  )) (number "6" (effects (font (size 0.89 0.89))  )))(pin passive line (at -13.9700 -7.6200 0) (length 2.54) (name "D6/IO21" (effects (font (size 0.89 0.89))  )) (number "7" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 -7.6200 180) (length 2.54) (name "D7/IO20" (effects (font (size 0.89 0.89))  )) (number "8" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 -5.0800 180) (length 2.54) (name "D8/IO8" (effects (font (size 0.89 0.89))  )) (number "9" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 -2.5400 180) (length 2.54) (name "D9/IO9" (effects (font (size 0.89 0.89))  )) (number "10" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 0.0000 180) (length 2.54) (name "D10/IO10" (effects (font (size 0.89 0.89))  )) (number "11" (effects (font (size 0.89 0.89))  )))(pin power_out line (at 13.9700 2.5400 180) (length 2.54) (name "3V3" (effects (font (size 0.89 0.89))  )) (number "12" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 5.0800 180) (length 2.54) (name "GND" (effects (font (size 0.89 0.89))  )) (number "13" (effects (font (size 0.89 0.89))  )))(pin passive line (at 13.9700 7.6200 180) (length 2.54) (name "5V" (effects (font (size 0.89 0.89))  )) (number "14" (effects (font (size 0.89 0.89))  )))) )
+(symbol "Carrier:V599_CD74HC4067"  (pin_names (offset 0.6)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (property "Value" "V599_CD74HC4067" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (symbol "V599_CD74HC4067_0_1" (rectangle (start -12.7000 21.5900) (end 12.7000 -21.5900) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "V599_CD74HC4067_1_1" (pin input line (at -15.2400 19.0500 0) (length 2.54) (name "C0" (effects (font (size 0.89 0.89))  )) (number "1" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 16.5100 0) (length 2.54) (name "C1" (effects (font (size 0.89 0.89))  )) (number "2" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 13.9700 0) (length 2.54) (name "C2" (effects (font (size 0.89 0.89))  )) (number "3" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 11.4300 0) (length 2.54) (name "C3" (effects (font (size 0.89 0.89))  )) (number "4" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 8.8900 0) (length 2.54) (name "C4" (effects (font (size 0.89 0.89))  )) (number "5" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 6.3500 0) (length 2.54) (name "C5" (effects (font (size 0.89 0.89))  )) (number "6" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 3.8100 0) (length 2.54) (name "C6" (effects (font (size 0.89 0.89))  )) (number "7" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 1.2700 0) (length 2.54) (name "C7" (effects (font (size 0.89 0.89))  )) (number "8" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -1.2700 0) (length 2.54) (name "C8" (effects (font (size 0.89 0.89))  )) (number "9" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -3.8100 0) (length 2.54) (name "C9" (effects (font (size 0.89 0.89))  )) (number "10" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -6.3500 0) (length 2.54) (name "C10" (effects (font (size 0.89 0.89))  )) (number "11" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -8.8900 0) (length 2.54) (name "C11" (effects (font (size 0.89 0.89))  )) (number "12" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -11.4300 0) (length 2.54) (name "C12" (effects (font (size 0.89 0.89))  )) (number "13" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -13.9700 0) (length 2.54) (name "C13" (effects (font (size 0.89 0.89))  )) (number "14" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -16.5100 0) (length 2.54) (name "C14" (effects (font (size 0.89 0.89))  )) (number "15" (effects (font (size 0.89 0.89))  )))(pin input line (at -15.2400 -19.0500 0) (length 2.54) (name "C15" (effects (font (size 0.89 0.89))  )) (number "16" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 13.9700 180) (length 2.54) (name "GND" (effects (font (size 0.89 0.89))  )) (number "17" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 11.4300 180) (length 2.54) (name "VCC" (effects (font (size 0.89 0.89))  )) (number "18" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 8.8900 180) (length 2.54) (name "EN" (effects (font (size 0.89 0.89))  )) (number "19" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 6.3500 180) (length 2.54) (name "S0" (effects (font (size 0.89 0.89))  )) (number "20" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 3.8100 180) (length 2.54) (name "S1" (effects (font (size 0.89 0.89))  )) (number "21" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 1.2700 180) (length 2.54) (name "S2" (effects (font (size 0.89 0.89))  )) (number "22" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 -1.2700 180) (length 2.54) (name "S3" (effects (font (size 0.89 0.89))  )) (number "23" (effects (font (size 0.89 0.89))  )))(pin passive line (at 15.2400 -3.8100 180) (length 2.54) (name "SIG" (effects (font (size 0.89 0.89))  )) (number "24" (effects (font (size 0.89 0.89))  )))) )
+(symbol "Carrier:Hall_SH_3P" (pin_numbers (hide yes)) (pin_names (offset 0.6)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (property "Value" "Hall_SH_3P" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (symbol "Hall_SH_3P_0_1" (rectangle (start -8.8900 5.0800) (end 8.8900 -5.0800) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "Hall_SH_3P_1_1" (pin passive line (at -11.4300 2.5400 0) (length 2.54) (name "OUT" (effects (font (size 0.89 0.89))  )) (number "1" (effects (font (size 0.89 0.89))  )))(pin passive line (at -11.4300 0.0000 0) (length 2.54) (name "GND" (effects (font (size 0.89 0.89))  )) (number "2" (effects (font (size 0.89 0.89))  )))(pin passive line (at -11.4300 -2.5400 0) (length 2.54) (name "+3V3" (effects (font (size 0.89 0.89))  )) (number "3" (effects (font (size 0.89 0.89))  )))) )
+(symbol "Carrier:Mounting_M2"  (pin_names (offset 0.6)) (exclude_from_sim no) (in_bom no) (on_board yes) (property "Reference" "H" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (property "Value" "Mounting_M2" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (symbol "Mounting_M2_0_1" (circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "Mounting_M2_1_1" ) )
+(symbol "Carrier:Test_Pad"  (pin_names (offset 0.6)) (exclude_from_sim no) (in_bom no) (on_board yes) (property "Reference" "TP" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (property "Value" "Test_Pad" (at 0 0 0) (effects (font (size 1.0 1.0))  )) (symbol "Test_Pad_0_1" (circle (center -0.50 0) (radius 0.50) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "Test_Pad_1_1" (pin passive line (at -3.8100 0.0000 0) (length 2.54) (name "~" (effects (font (size 0.89 0.89))  )) (number "1" (effects (font (size 0.89 0.89))  )))) )
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Carrier:XIAO_ESP32C3") (at 55.8800 49.5300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "626bfc11-208a-5937-bbab-c3f0ae7c11e1") (property "Reference" "U1" (at 55.8800 35.5600 0) (effects (font (size 1.0 1.0))  )) (property "Value" "XIAO ESP32C3" (at 55.8800 37.1800 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:XIAO_ESP32C3_THT" (at 55.8800 36.8300 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 55.8800 36.8300 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "f22841de-0006-5d57-bca8-6773f5d0ba9e")) (pin "2" (uuid "ba281578-f747-520b-9eac-076020e9764c")) (pin "3" (uuid "2841e552-b9ae-551b-b769-d0cedfe6f53d")) (pin "4" (uuid "794bf974-a29b-53fd-8a43-0346747ce88f")) (pin "5" (uuid "4539bd2e-321c-5d61-a9b1-6d27e9d01182")) (pin "6" (uuid "77619557-6a83-5add-b745-fc5fecd9ac25")) (pin "7" (uuid "303f97aa-722e-5d37-b44a-343ec2bdcfad")) (pin "8" (uuid "f1e7404e-2b82-5c9b-920a-68f01277742a")) (pin "9" (uuid "60067547-8a39-57e0-b2d4-8a4ada348ec6")) (pin "10" (uuid "288d4086-5110-5c16-84c9-a9cc1e7e3e4c")) (pin "11" (uuid "eaa8f694-c089-5eb8-b106-20042a322d07")) (pin "12" (uuid "c5b15c4b-5628-5af7-a0aa-44ed8eb71273")) (pin "13" (uuid "3062dd32-2e8e-52a6-af36-eeefbc08fe31")) (pin "14" (uuid "52c4c129-70a1-5c28-80fd-3c88a76ca47f")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "U1") (unit 1)))))
+(no_connect (at 41.9100 41.9100) (uuid "432b25fe-67a9-50c7-9d22-deb03b9715ec"))
+(no_connect (at 41.9100 44.4500) (uuid "506e45b4-5d99-5271-8370-c5adf6858ffa"))
+(wire (pts (xy 41.9100 46.9900) (xy 35.5600 46.9900)) (stroke (width 0) (type default)) (uuid "0435c5dc-2cdc-559d-aad6-8a874b17b748"))
+(label "ADC_D2" (at 35.5600 46.9900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "a3b13c34-4704-5630-8ec8-6aac1ab02724"))
+(wire (pts (xy 41.9100 49.5300) (xy 35.5600 49.5300)) (stroke (width 0) (type default)) (uuid "e88b2cb5-b3b0-586d-bfd5-8aba7865d2ec"))
+(label "S0" (at 35.5600 49.5300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "84c2f32a-8905-5b69-b690-1174569d92c4"))
+(wire (pts (xy 41.9100 52.0700) (xy 35.5600 52.0700)) (stroke (width 0) (type default)) (uuid "46cb8a58-b2a8-5573-8fc1-0b34434642b2"))
+(label "S1" (at 35.5600 52.0700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "e294d5a7-8929-5226-8152-c8613fee0afc"))
+(wire (pts (xy 41.9100 54.6100) (xy 35.5600 54.6100)) (stroke (width 0) (type default)) (uuid "f3ad4a7c-f1d5-50a0-ad52-5a5344aa3f45"))
+(label "S3" (at 35.5600 54.6100 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "d92a4f89-6298-5dd9-a45a-8b05b3df82fa"))
+(no_connect (at 41.9100 57.1500) (uuid "3f7e4e18-62bc-583e-99f1-9ca100554951"))
+(no_connect (at 69.8500 57.1500) (uuid "f4b9ba6e-2ad9-59e6-b3fb-0f957a87d3d9"))
+(no_connect (at 69.8500 54.6100) (uuid "662ce82d-e733-5a68-bf34-d5c91cd1687d"))
+(no_connect (at 69.8500 52.0700) (uuid "8e37e562-17d5-5df7-b217-7ad60bcbdf01"))
+(wire (pts (xy 69.8500 49.5300) (xy 76.2000 49.5300)) (stroke (width 0) (type default)) (uuid "53b8903e-0905-5cb2-96cc-7810846cb392"))
+(label "S2" (at 76.2000 49.5300 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "c9a61fe3-3540-51b0-a35b-50921276a377"))
+(wire (pts (xy 69.8500 46.9900) (xy 76.2000 46.9900)) (stroke (width 0) (type default)) (uuid "38ea3488-8de3-5302-a384-7eb57353d734"))
+(label "+3V3" (at 76.2000 46.9900 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "6f1deb69-cf8e-580b-9f69-e0998c2e0152"))
+(wire (pts (xy 69.8500 44.4500) (xy 76.2000 44.4500)) (stroke (width 0) (type default)) (uuid "a8f1bdbd-4266-5568-8ec7-1898e6ba1e40"))
+(label "GND" (at 76.2000 44.4500 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "64c2fe57-8c2c-5c7a-a847-38be6e1167f3"))
+(no_connect (at 69.8500 41.9100) (uuid "d1dbe236-5df1-531f-a3c2-523bef030007"))
+(symbol (lib_id "Carrier:V599_CD74HC4067") (at 133.3500 53.3400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "928da196-c1c1-5b78-89da-b7aeef538f62") (property "Reference" "U2" (at 133.3500 27.9400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "CD74HC4067 V599" (at 133.3500 29.5600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:V599_4067_THT_Slotted" (at 133.3500 29.2100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 133.3500 29.2100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "e9fb84d5-d16b-5ac5-a0fb-c7283b341ff4")) (pin "2" (uuid "c9676cea-8c2e-59aa-94e7-4e915d5254f2")) (pin "3" (uuid "5c131c36-7472-5917-8561-e644372d738f")) (pin "4" (uuid "59c50172-0662-55c4-b7a7-606beac572c5")) (pin "5" (uuid "c2d7bafa-c5a4-5eef-b821-a09ea4787303")) (pin "6" (uuid "1740e9df-f127-508a-9d28-24a5c4f86183")) (pin "7" (uuid "fcf00fc1-b5b7-554b-a870-68d813fbfdb9")) (pin "8" (uuid "6aea79a0-191c-5c29-868f-3a29adec1545")) (pin "9" (uuid "31badc19-8bae-567b-8dc5-f999b622bac6")) (pin "10" (uuid "b15e366f-608e-5f40-9eb6-92770bb9ba9a")) (pin "11" (uuid "af1b1d2d-746b-5c2e-b855-abe1e3bac423")) (pin "12" (uuid "89478021-c0ef-537a-af44-5b51b4a631ef")) (pin "13" (uuid "43b2d255-ac1a-5e26-8fa6-388fa7336e66")) (pin "14" (uuid "970cfab6-4c60-51c0-9dbe-edec22ded005")) (pin "15" (uuid "4efdf139-7f63-5c55-9576-228bc8bdc3ec")) (pin "16" (uuid "8f495ee6-e72f-5e80-bd9e-916999fa23fc")) (pin "17" (uuid "9e8e9560-8f8b-584c-9c22-a793ee7cd8af")) (pin "18" (uuid "4bf794ab-77d9-5257-a50d-5cbbabeaebe9")) (pin "19" (uuid "691ebdd7-b123-5e3d-938c-0735fd066542")) (pin "20" (uuid "3e562203-2353-5958-90d9-71dbd074f67c")) (pin "21" (uuid "89e64fd0-16b4-5789-aa78-30b35a7fd7e4")) (pin "22" (uuid "539f7ad5-1d9b-5fd1-a190-eb1dab2fac04")) (pin "23" (uuid "aff4ad6b-09d5-5795-805b-4cad092bb235")) (pin "24" (uuid "ebc9d5c1-ca34-5d6f-a8d3-c45c2339d17f")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "U2") (unit 1)))))
+(wire (pts (xy 118.1100 34.2900) (xy 111.7600 34.2900)) (stroke (width 0) (type default)) (uuid "c8c15011-27fb-5cf3-9cc4-639203b24066"))
+(label "HALL_00" (at 111.7600 34.2900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0c8eb21c-1279-51e7-8ec9-5de3545aebda"))
+(wire (pts (xy 118.1100 36.8300) (xy 111.7600 36.8300)) (stroke (width 0) (type default)) (uuid "da82f265-68a9-55d0-a9c1-0b57c26b50c9"))
+(label "HALL_01" (at 111.7600 36.8300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "cadafae2-2b52-57b0-93ce-5ebd95f35079"))
+(wire (pts (xy 118.1100 39.3700) (xy 111.7600 39.3700)) (stroke (width 0) (type default)) (uuid "1730134f-6167-56a4-8f0e-9c5bdfb48b49"))
+(label "HALL_02" (at 111.7600 39.3700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "22c13241-7ccb-5475-a944-36e0012d23b2"))
+(wire (pts (xy 118.1100 41.9100) (xy 111.7600 41.9100)) (stroke (width 0) (type default)) (uuid "acc35d5a-5dab-510b-b43f-2db7ebd701db"))
+(label "HALL_03" (at 111.7600 41.9100 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2ca73197-a9e6-5470-a4f5-f2f7d9290551"))
+(wire (pts (xy 118.1100 44.4500) (xy 111.7600 44.4500)) (stroke (width 0) (type default)) (uuid "77b9603c-a455-57d6-83bb-b264c878486d"))
+(label "HALL_04" (at 111.7600 44.4500 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "ec2873fc-37b1-5c45-976b-3c8d93a395e7"))
+(wire (pts (xy 118.1100 46.9900) (xy 111.7600 46.9900)) (stroke (width 0) (type default)) (uuid "413de40e-35cc-54b1-bf7c-857982bd950c"))
+(label "HALL_05" (at 111.7600 46.9900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "54efa925-e1cc-5c5d-8bff-3e157368d1a1"))
+(wire (pts (xy 118.1100 49.5300) (xy 111.7600 49.5300)) (stroke (width 0) (type default)) (uuid "b5b4e617-624b-559a-b6b0-c442b39fb956"))
+(label "HALL_06" (at 111.7600 49.5300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "d6edc115-7acf-5a24-915a-b9c6113b47f7"))
+(wire (pts (xy 118.1100 52.0700) (xy 111.7600 52.0700)) (stroke (width 0) (type default)) (uuid "e83c13d1-5881-5c1b-9b76-912cc1f0f5f9"))
+(label "HALL_07" (at 111.7600 52.0700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0dd3663d-6255-51ae-9415-9ddb39cc6f5c"))
+(wire (pts (xy 118.1100 54.6100) (xy 111.7600 54.6100)) (stroke (width 0) (type default)) (uuid "3d337865-1d04-5c58-81cc-cca7f9191cbd"))
+(label "HALL_08" (at 111.7600 54.6100 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "4b1c3f7f-f818-58f0-b5b9-8952bea5e874"))
+(wire (pts (xy 118.1100 57.1500) (xy 111.7600 57.1500)) (stroke (width 0) (type default)) (uuid "b815ad68-54a9-5118-9fc8-868a9bdb750e"))
+(label "HALL_09" (at 111.7600 57.1500 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "c2a935a6-6f0e-5b76-9830-fa5cf5a5820c"))
+(wire (pts (xy 118.1100 59.6900) (xy 111.7600 59.6900)) (stroke (width 0) (type default)) (uuid "c21fbede-b08b-5f21-b478-841911a611df"))
+(label "HALL_10" (at 111.7600 59.6900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "ec2bdfcc-f406-5f79-b8a5-249e98d1f7e5"))
+(wire (pts (xy 118.1100 62.2300) (xy 111.7600 62.2300)) (stroke (width 0) (type default)) (uuid "ea31669e-0d07-5533-a075-3bfbb7c76690"))
+(label "HALL_11" (at 111.7600 62.2300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "3d780559-ad15-586d-ba4c-d8ff50ac8e83"))
+(wire (pts (xy 118.1100 64.7700) (xy 111.7600 64.7700)) (stroke (width 0) (type default)) (uuid "0500dfb3-608c-5229-ac96-bd2aaa74d066"))
+(label "HALL_12" (at 111.7600 64.7700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "a6342826-3874-5c74-b7cb-c20fb8b092dc"))
+(wire (pts (xy 118.1100 67.3100) (xy 111.7600 67.3100)) (stroke (width 0) (type default)) (uuid "db20a9ff-68aa-5b94-86fb-c3184d3a3bad"))
+(label "HALL_13" (at 111.7600 67.3100 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "3e8a07fb-b632-507d-b915-25ec347a9829"))
+(wire (pts (xy 118.1100 69.8500) (xy 111.7600 69.8500)) (stroke (width 0) (type default)) (uuid "baff8acf-3426-5e2a-8356-f79e8f1a2245"))
+(label "HALL_14" (at 111.7600 69.8500 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "08024a98-fbf0-5faa-b921-b378ff02a522"))
+(wire (pts (xy 118.1100 72.3900) (xy 111.7600 72.3900)) (stroke (width 0) (type default)) (uuid "4bf61a63-9e4c-58a8-9f4d-13c606e7b930"))
+(label "HALL_15" (at 111.7600 72.3900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "dc1bb6d3-880a-534c-b5fd-8ee9ec086aef"))
+(wire (pts (xy 148.5900 39.3700) (xy 154.9400 39.3700)) (stroke (width 0) (type default)) (uuid "c842d6a8-32fc-55c1-8621-81a0d78ce9f5"))
+(label "GND" (at 154.9400 39.3700 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "e69e55ba-a8ff-5e7e-bbf1-de9e896e7cd0"))
+(wire (pts (xy 148.5900 41.9100) (xy 154.9400 41.9100)) (stroke (width 0) (type default)) (uuid "74311108-981b-58b2-8a1d-66e76426883e"))
+(label "+3V3" (at 154.9400 41.9100 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "17b96e8c-3cfe-5e00-a242-492785703b7b"))
+(wire (pts (xy 148.5900 44.4500) (xy 154.9400 44.4500)) (stroke (width 0) (type default)) (uuid "77e3886e-ec24-522e-85bb-39840d16717f"))
+(label "GND" (at 154.9400 44.4500 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "bd9c184e-b37b-5cfe-ba8d-0c8f47e9a39d"))
+(wire (pts (xy 148.5900 46.9900) (xy 154.9400 46.9900)) (stroke (width 0) (type default)) (uuid "913dffb3-800e-5f75-9dbe-abf173e7cf57"))
+(label "S0" (at 154.9400 46.9900 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "63ff164a-a86d-5f2b-80cc-2dcea09d19a0"))
+(wire (pts (xy 148.5900 49.5300) (xy 154.9400 49.5300)) (stroke (width 0) (type default)) (uuid "82daac54-4001-50e9-b60f-f99cc6688f7a"))
+(label "S1" (at 154.9400 49.5300 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "9711e919-6131-5ab9-84f0-6f9893c939bd"))
+(wire (pts (xy 148.5900 52.0700) (xy 154.9400 52.0700)) (stroke (width 0) (type default)) (uuid "5060ddb8-d6c8-57a7-b3cb-5eeca9737428"))
+(label "S2" (at 154.9400 52.0700 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "e86271f3-38c7-5b77-96df-07eb29a0ebab"))
+(wire (pts (xy 148.5900 54.6100) (xy 154.9400 54.6100)) (stroke (width 0) (type default)) (uuid "511aea66-3e60-55d4-9a29-66472b0a19f0"))
+(label "S3" (at 154.9400 54.6100 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "86102b54-1a7b-5995-844a-afe5d0be630e"))
+(wire (pts (xy 148.5900 57.1500) (xy 154.9400 57.1500)) (stroke (width 0) (type default)) (uuid "fe37dd76-0b7c-5219-b399-2e7ea6c9c9de"))
+(label "MUX_SIG" (at 154.9400 57.1500 0) (effects (font (size 0.99 0.99)) (justify left bottom) ) (uuid "d034ac6f-162d-5b9d-9bce-a6a64111d665"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 38.1000 113.0300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9f53bef5-8235-5b60-bd21-f15a21e7c252") (property "Reference" "J1" (at 38.1000 104.1400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P01 JST SH 1.0" (at 38.1000 105.7600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 38.1000 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 38.1000 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "bd906e23-d92e-5e64-9b10-e0254c12eb38")) (pin "2" (uuid "94f44063-7e50-5694-bd98-70b694580bd5")) (pin "3" (uuid "60b251e9-dbff-51a3-aef5-ad6a7ebee454")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J1") (unit 1)))))
+(wire (pts (xy 26.6700 110.4900) (xy 20.3200 110.4900)) (stroke (width 0) (type default)) (uuid "2d33f98a-25cc-558d-aaef-8a507a55726e"))
+(label "HALL_00" (at 20.3200 110.4900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "fc0f2c8f-d80a-5274-b61d-14b2cca614b0"))
+(wire (pts (xy 26.6700 113.0300) (xy 20.3200 113.0300)) (stroke (width 0) (type default)) (uuid "0bee8754-8b4e-5625-b141-09059619762f"))
+(label "GND" (at 20.3200 113.0300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "953a2ff2-d2f9-5952-9e2c-30cf4fef03a6"))
+(wire (pts (xy 26.6700 115.5700) (xy 20.3200 115.5700)) (stroke (width 0) (type default)) (uuid "db0ba15b-654b-55c9-a88f-40e10153471a"))
+(label "+3V3" (at 20.3200 115.5700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "3c75bdf2-f98d-51d6-8e72-8f46ed2f5f85"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 91.4400 113.0300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c02a50b8-a9f0-5e61-baf4-7e20c3aeee5b") (property "Reference" "J2" (at 91.4400 104.1400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P02 JST SH 1.0" (at 91.4400 105.7600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 91.4400 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 91.4400 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "047382e2-66e4-5ba3-b565-9ddd4cc76302")) (pin "2" (uuid "5a91e3cd-b5c3-5972-8dd7-b462c9cffa90")) (pin "3" (uuid "ba85987b-1b5d-5cba-a53c-8deb5ad50bfd")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J2") (unit 1)))))
+(wire (pts (xy 80.0100 110.4900) (xy 73.6600 110.4900)) (stroke (width 0) (type default)) (uuid "da5ec83c-0f23-540f-9d3c-e79398c6a24e"))
+(label "HALL_01" (at 73.6600 110.4900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "5008138a-c37d-5f1a-bbd4-98703cb5b6b2"))
+(wire (pts (xy 80.0100 113.0300) (xy 73.6600 113.0300)) (stroke (width 0) (type default)) (uuid "491aadae-c236-5f40-bac5-f78be4d4c84a"))
+(label "GND" (at 73.6600 113.0300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "4d37d06d-c76e-5e11-bd26-c965c2bcbd62"))
+(wire (pts (xy 80.0100 115.5700) (xy 73.6600 115.5700)) (stroke (width 0) (type default)) (uuid "1ac87127-0bc9-541c-a6da-3fa522e9e2f2"))
+(label "+3V3" (at 73.6600 115.5700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0e0b29ad-3ba0-5f94-952a-9f19453f525d"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 144.7800 113.0300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "97320c10-8f58-5b82-8f7c-0e52b5fd0e88") (property "Reference" "J3" (at 144.7800 104.1400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P03 JST SH 1.0" (at 144.7800 105.7600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 144.7800 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 144.7800 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "dcd42d7c-4fb5-52ce-9202-9d333bb0b616")) (pin "2" (uuid "b9867889-03af-5037-8b0c-e42618cc4946")) (pin "3" (uuid "5f34a212-3d9d-5b8c-9a9b-37e1cfd4adf2")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J3") (unit 1)))))
+(wire (pts (xy 133.3500 110.4900) (xy 127.0000 110.4900)) (stroke (width 0) (type default)) (uuid "6c8339ba-09f7-50ee-a84a-5149c640a4d9"))
+(label "HALL_02" (at 127.0000 110.4900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "47f57234-02c9-5dbd-a0cb-2b17b1948f05"))
+(wire (pts (xy 133.3500 113.0300) (xy 127.0000 113.0300)) (stroke (width 0) (type default)) (uuid "dc5f4bc7-854b-5023-b83c-ccc32c352b96"))
+(label "GND" (at 127.0000 113.0300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "b6527303-4e20-5274-b2cd-cdabc0517cc7"))
+(wire (pts (xy 133.3500 115.5700) (xy 127.0000 115.5700)) (stroke (width 0) (type default)) (uuid "a970acbc-aa5d-5110-81bc-fe9934e5b69e"))
+(label "+3V3" (at 127.0000 115.5700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "5acc020e-b2ea-581f-8a67-2f1897bae445"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 198.1200 113.0300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "23fe0932-f176-5962-ac00-3dd8d463c56d") (property "Reference" "J4" (at 198.1200 104.1400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P04 JST SH 1.0" (at 198.1200 105.7600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 198.1200 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 198.1200 105.4100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "6dc988db-fc76-5560-ac02-a3d6ba99cd84")) (pin "2" (uuid "dc6763ec-33fc-53b8-a80d-919b3c588c6e")) (pin "3" (uuid "131bdcb5-5a55-5a56-aa77-562cedcdda5a")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J4") (unit 1)))))
+(wire (pts (xy 186.6900 110.4900) (xy 180.3400 110.4900)) (stroke (width 0) (type default)) (uuid "3b2d72b9-0516-5bf2-9f03-78c4ff457751"))
+(label "HALL_03" (at 180.3400 110.4900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0f403a5a-7fda-5d5b-883a-4fc1ec8be3d1"))
+(wire (pts (xy 186.6900 113.0300) (xy 180.3400 113.0300)) (stroke (width 0) (type default)) (uuid "8e152772-47e8-5883-87a3-537ed73385e6"))
+(label "GND" (at 180.3400 113.0300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "6a7fd4e8-7a3a-5baf-97e0-896589462fb6"))
+(wire (pts (xy 186.6900 115.5700) (xy 180.3400 115.5700)) (stroke (width 0) (type default)) (uuid "ce4a2102-0db8-516a-82c5-2bca0e63a789"))
+(label "+3V3" (at 180.3400 115.5700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "282a08b8-ff65-5414-9764-f29f34c16134"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 38.1000 132.0800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "72946465-474a-5105-a0f6-9ba39801779d") (property "Reference" "J5" (at 38.1000 123.1900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P05 JST SH 1.0" (at 38.1000 124.8100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 38.1000 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 38.1000 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "1e4fded8-d2de-5a15-b84b-d8c8afb659fe")) (pin "2" (uuid "70fcea2f-e8ae-5006-a8b8-88c223c09113")) (pin "3" (uuid "16c2e281-d613-5495-9fdb-8ca1992a2edc")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J5") (unit 1)))))
+(wire (pts (xy 26.6700 129.5400) (xy 20.3200 129.5400)) (stroke (width 0) (type default)) (uuid "04387277-6358-5672-87b0-315647197b14"))
+(label "HALL_04" (at 20.3200 129.5400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "90c9e199-505e-5491-bcf7-3b55f16feb3b"))
+(wire (pts (xy 26.6700 132.0800) (xy 20.3200 132.0800)) (stroke (width 0) (type default)) (uuid "c1a4f259-98ef-5457-9937-0b69d53b5aba"))
+(label "GND" (at 20.3200 132.0800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "fe66980c-b097-5741-9456-1898c8437c56"))
+(wire (pts (xy 26.6700 134.6200) (xy 20.3200 134.6200)) (stroke (width 0) (type default)) (uuid "7c7a3b3e-b8f8-516d-af42-d837638919e3"))
+(label "+3V3" (at 20.3200 134.6200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "c040f1c1-4f63-561e-93a9-d90b59a61616"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 91.4400 132.0800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "cd2df16a-f3a2-55f6-98e6-2fc4b8f80a40") (property "Reference" "J6" (at 91.4400 123.1900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P06 JST SH 1.0" (at 91.4400 124.8100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 91.4400 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 91.4400 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "d7187304-1936-5d4d-af02-ba6b3d14821f")) (pin "2" (uuid "44860e6f-6ed0-5c39-8c12-6f4ba473a763")) (pin "3" (uuid "90f087b0-dec5-5f95-b93a-b743a4661caa")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J6") (unit 1)))))
+(wire (pts (xy 80.0100 129.5400) (xy 73.6600 129.5400)) (stroke (width 0) (type default)) (uuid "0e9f7364-6539-50d7-8d2b-88282edb22b1"))
+(label "HALL_05" (at 73.6600 129.5400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "86fe70e4-1cf7-581a-92f5-eabef0a9638b"))
+(wire (pts (xy 80.0100 132.0800) (xy 73.6600 132.0800)) (stroke (width 0) (type default)) (uuid "6ed980a6-72e6-57d7-9a76-9eedc3de0936"))
+(label "GND" (at 73.6600 132.0800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "7f734b3e-b322-5d07-85cd-1acbc75659f1"))
+(wire (pts (xy 80.0100 134.6200) (xy 73.6600 134.6200)) (stroke (width 0) (type default)) (uuid "95a934dc-6c3c-50bb-bc3b-6bc4cdaf9310"))
+(label "+3V3" (at 73.6600 134.6200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "5606c3f3-13ca-5bb1-a965-422c52fc98f4"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 144.7800 132.0800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "083eae15-24b7-5b16-9fb5-8fe09aa90520") (property "Reference" "J7" (at 144.7800 123.1900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P07 JST SH 1.0" (at 144.7800 124.8100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 144.7800 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 144.7800 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "caf678eb-a89c-5338-80a1-69771d88e663")) (pin "2" (uuid "e04f9979-7fc3-5891-8cf7-54cd3590b1e0")) (pin "3" (uuid "afc06ce4-1d99-5e33-806e-df489fbf91d5")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J7") (unit 1)))))
+(wire (pts (xy 133.3500 129.5400) (xy 127.0000 129.5400)) (stroke (width 0) (type default)) (uuid "0ff3408f-85dd-5dcb-87b9-d084814c455f"))
+(label "HALL_06" (at 127.0000 129.5400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "3744337e-54bc-5bd3-8b32-f9df562a4361"))
+(wire (pts (xy 133.3500 132.0800) (xy 127.0000 132.0800)) (stroke (width 0) (type default)) (uuid "fd8a7191-6c5c-5636-a649-6ac754313319"))
+(label "GND" (at 127.0000 132.0800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2e456c5d-4839-5d0d-8511-42812a87b004"))
+(wire (pts (xy 133.3500 134.6200) (xy 127.0000 134.6200)) (stroke (width 0) (type default)) (uuid "8455e6fc-684b-5fc4-a84c-0fe7bd7a3f23"))
+(label "+3V3" (at 127.0000 134.6200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "fc92d8df-ce60-5737-8999-304d08683203"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 198.1200 132.0800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "78dd6d4d-06b1-5b7b-9822-0bc3ce391a78") (property "Reference" "J8" (at 198.1200 123.1900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P08 JST SH 1.0" (at 198.1200 124.8100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 198.1200 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 198.1200 124.4600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "28d3c6a6-c8da-5744-9805-f453d33d7e6f")) (pin "2" (uuid "58a9bace-67f2-511e-be46-cba4115134ee")) (pin "3" (uuid "e34643f8-1f91-5f3d-b718-0713c7f4e18b")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J8") (unit 1)))))
+(wire (pts (xy 186.6900 129.5400) (xy 180.3400 129.5400)) (stroke (width 0) (type default)) (uuid "1da4decb-267e-5293-9cf2-9ff2decada20"))
+(label "HALL_07" (at 180.3400 129.5400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "bf523ab2-dffd-5d91-b28c-78b127a0ffa2"))
+(wire (pts (xy 186.6900 132.0800) (xy 180.3400 132.0800)) (stroke (width 0) (type default)) (uuid "6d055693-eaa0-5511-8678-17e2485cde05"))
+(label "GND" (at 180.3400 132.0800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "bf632fd7-1134-51d4-9d03-335479cf71ba"))
+(wire (pts (xy 186.6900 134.6200) (xy 180.3400 134.6200)) (stroke (width 0) (type default)) (uuid "b5128d6a-8327-5343-8866-ea8ce2f72556"))
+(label "+3V3" (at 180.3400 134.6200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "c69cefc4-08e3-55fb-b9c4-be49bd0d95b0"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 38.1000 151.1300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0719fd41-d057-571d-b6d1-31aca225290b") (property "Reference" "J9" (at 38.1000 142.2400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P09 JST SH 1.0" (at 38.1000 143.8600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 38.1000 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 38.1000 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "b35a4dcd-e757-5f83-8e8a-e8ff92a4df8a")) (pin "2" (uuid "237cb39f-b6e5-5330-95c9-d17cd80e5cb2")) (pin "3" (uuid "86caf021-6684-50fe-8fe7-e367eae26968")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J9") (unit 1)))))
+(wire (pts (xy 26.6700 148.5900) (xy 20.3200 148.5900)) (stroke (width 0) (type default)) (uuid "db48941b-44d3-5dea-9d8f-8c3a175b9d43"))
+(label "HALL_08" (at 20.3200 148.5900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "563b8338-6e1e-5da1-8bd3-a2adf7523e9a"))
+(wire (pts (xy 26.6700 151.1300) (xy 20.3200 151.1300)) (stroke (width 0) (type default)) (uuid "86c33d50-66d4-501c-ad55-da7ceb5efbc0"))
+(label "GND" (at 20.3200 151.1300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2b2e99c7-9407-5f68-9125-90a5734e89ef"))
+(wire (pts (xy 26.6700 153.6700) (xy 20.3200 153.6700)) (stroke (width 0) (type default)) (uuid "dc402b48-7293-5c3c-a599-8b962aaa026e"))
+(label "+3V3" (at 20.3200 153.6700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "d086236c-96f7-5f4c-9945-d6afa3ba1de9"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 91.4400 151.1300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6f69319c-3025-54d6-87b7-7e3040f826b5") (property "Reference" "J10" (at 91.4400 142.2400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P10 JST SH 1.0" (at 91.4400 143.8600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 91.4400 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 91.4400 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "ea63eb2f-3e63-5e74-8a51-40fa3739c3bd")) (pin "2" (uuid "102286c8-5172-5ccf-877c-8beacbf6022f")) (pin "3" (uuid "a909ae73-f174-5a90-98e1-5adc82b63a17")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J10") (unit 1)))))
+(wire (pts (xy 80.0100 148.5900) (xy 73.6600 148.5900)) (stroke (width 0) (type default)) (uuid "f1856339-ba67-50c1-868f-029bc2592a16"))
+(label "HALL_09" (at 73.6600 148.5900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "8475bc50-5fbc-569d-bfaf-13566552466c"))
+(wire (pts (xy 80.0100 151.1300) (xy 73.6600 151.1300)) (stroke (width 0) (type default)) (uuid "7ff09eda-b919-5bb2-bc4d-d2a662dc14dc"))
+(label "GND" (at 73.6600 151.1300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2867a07e-8c7a-5a06-9491-d25788a42322"))
+(wire (pts (xy 80.0100 153.6700) (xy 73.6600 153.6700)) (stroke (width 0) (type default)) (uuid "e4d03c20-27d9-55ff-9246-fff8309d1791"))
+(label "+3V3" (at 73.6600 153.6700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "acde014e-3110-5e96-b45c-54bcde87509a"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 144.7800 151.1300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fb5d8c9c-de4f-5e3b-a8e9-33f91bd3a157") (property "Reference" "J11" (at 144.7800 142.2400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P11 JST SH 1.0" (at 144.7800 143.8600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 144.7800 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 144.7800 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "3afe8da7-659a-5e06-a5d4-fe5ba5a40217")) (pin "2" (uuid "2fe2ab1c-f403-536b-9273-39525ff9c5b3")) (pin "3" (uuid "a33c693c-8c54-5b3f-bf6b-c41c3ae49159")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J11") (unit 1)))))
+(wire (pts (xy 133.3500 148.5900) (xy 127.0000 148.5900)) (stroke (width 0) (type default)) (uuid "b692a98e-b36e-5eb7-8a27-e349b461c04b"))
+(label "HALL_10" (at 127.0000 148.5900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "79415be7-9a59-5d7f-9d94-c880c4a12f2a"))
+(wire (pts (xy 133.3500 151.1300) (xy 127.0000 151.1300)) (stroke (width 0) (type default)) (uuid "8fa6da87-e323-5003-b2d1-256dc2cd8914"))
+(label "GND" (at 127.0000 151.1300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "4625664c-4199-5c02-ad2b-3beac1b46028"))
+(wire (pts (xy 133.3500 153.6700) (xy 127.0000 153.6700)) (stroke (width 0) (type default)) (uuid "048b2d4e-6cd3-56ca-8a3b-f48c1a2dd68d"))
+(label "+3V3" (at 127.0000 153.6700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "a1d3cdbd-2e0d-5829-a952-d8ffdb962a46"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 198.1200 151.1300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9f5b3a82-d0d6-5ef7-b422-7d8c1d2fe302") (property "Reference" "J12" (at 198.1200 142.2400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P12 JST SH 1.0" (at 198.1200 143.8600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 198.1200 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 198.1200 143.5100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "8b93ddd4-efa6-5068-90cf-5814c158ed9a")) (pin "2" (uuid "a2abcb6f-19c3-5ea8-a30a-d472532666f7")) (pin "3" (uuid "614899f4-3d37-53a6-8064-cb7b95836008")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J12") (unit 1)))))
+(wire (pts (xy 186.6900 148.5900) (xy 180.3400 148.5900)) (stroke (width 0) (type default)) (uuid "42a1863e-0cce-5c7a-a610-9d4696474119"))
+(label "HALL_11" (at 180.3400 148.5900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "8878667c-5294-595e-8e4c-6b01fefabdc9"))
+(wire (pts (xy 186.6900 151.1300) (xy 180.3400 151.1300)) (stroke (width 0) (type default)) (uuid "0dabc31e-dd8d-5e5e-9a30-c7daf5536001"))
+(label "GND" (at 180.3400 151.1300 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "c26556ae-6107-566e-b0a2-9740f5966b39"))
+(wire (pts (xy 186.6900 153.6700) (xy 180.3400 153.6700)) (stroke (width 0) (type default)) (uuid "8327884e-8175-5a2a-8929-e20ae7cbb92f"))
+(label "+3V3" (at 180.3400 153.6700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "8f55390b-dd3c-584d-a119-e6cdbbe000d0"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 38.1000 170.1800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "ee990851-eec2-5514-86ce-cf931e7803cc") (property "Reference" "J13" (at 38.1000 161.2900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P13 JST SH 1.0" (at 38.1000 162.9100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 38.1000 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 38.1000 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "21607323-8d1e-5415-b0f0-7c857f13dbff")) (pin "2" (uuid "f33f1ba8-d664-57e1-b06b-23cd882081d9")) (pin "3" (uuid "54eb6e56-00ed-5126-99cd-437c3418a9c3")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J13") (unit 1)))))
+(wire (pts (xy 26.6700 167.6400) (xy 20.3200 167.6400)) (stroke (width 0) (type default)) (uuid "19c60f03-981a-51c7-a4f3-a7ff2628ad6f"))
+(label "HALL_12" (at 20.3200 167.6400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "c2a47871-6c6c-5c26-a9c6-7de713a20b0f"))
+(wire (pts (xy 26.6700 170.1800) (xy 20.3200 170.1800)) (stroke (width 0) (type default)) (uuid "3d6b7958-9444-51e1-a94d-08fe13003c3b"))
+(label "GND" (at 20.3200 170.1800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "bbecefb7-93b2-5e6d-bec0-4b0484f1d3fd"))
+(wire (pts (xy 26.6700 172.7200) (xy 20.3200 172.7200)) (stroke (width 0) (type default)) (uuid "dfc5736c-fb31-5ce5-af59-6725e027edd3"))
+(label "+3V3" (at 20.3200 172.7200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0726342f-e1a0-5508-8c12-516b7d3130ff"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 91.4400 170.1800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2ec19ec9-6176-5499-827b-a278858bf30b") (property "Reference" "J14" (at 91.4400 161.2900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P14 JST SH 1.0" (at 91.4400 162.9100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 91.4400 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 91.4400 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "251cb1c2-442d-5170-8e25-66b165a06f71")) (pin "2" (uuid "0bd5448d-3fad-5c25-b9b8-c3dbc69ec525")) (pin "3" (uuid "d0c52f33-8550-5598-919b-c5246d57ccf4")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J14") (unit 1)))))
+(wire (pts (xy 80.0100 167.6400) (xy 73.6600 167.6400)) (stroke (width 0) (type default)) (uuid "29069d92-381b-5c57-b1d2-153b3999934f"))
+(label "HALL_13" (at 73.6600 167.6400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "cc277598-4f6b-57d9-922a-adc7053077ec"))
+(wire (pts (xy 80.0100 170.1800) (xy 73.6600 170.1800)) (stroke (width 0) (type default)) (uuid "1e3787b0-b4db-5952-bbb0-0c2ad950fa88"))
+(label "GND" (at 73.6600 170.1800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "25830bef-8c6d-5c99-91d6-4d4991433906"))
+(wire (pts (xy 80.0100 172.7200) (xy 73.6600 172.7200)) (stroke (width 0) (type default)) (uuid "c1cb7c5f-85c3-5558-94e1-05023bb1c4d9"))
+(label "+3V3" (at 73.6600 172.7200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "e6b66e6e-ff4c-596b-be0e-044b5c994ddc"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 144.7800 170.1800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f6c407a1-6aef-5e35-8b47-cabbd3e9f00e") (property "Reference" "J15" (at 144.7800 161.2900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P15 JST SH 1.0" (at 144.7800 162.9100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 144.7800 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 144.7800 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "92db5bcc-94b9-503d-93a5-e635e60dcd8f")) (pin "2" (uuid "e8af942d-0288-59ac-8cb2-c5e5ce69d6a4")) (pin "3" (uuid "4ea78f71-a8f0-5433-baac-6a00e8ce42d1")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J15") (unit 1)))))
+(wire (pts (xy 133.3500 167.6400) (xy 127.0000 167.6400)) (stroke (width 0) (type default)) (uuid "31f4ee5f-62ce-5321-abdc-bef6ac63fd08"))
+(label "HALL_14" (at 127.0000 167.6400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "858044b7-b764-51dc-b931-da727ff9b2cf"))
+(wire (pts (xy 133.3500 170.1800) (xy 127.0000 170.1800)) (stroke (width 0) (type default)) (uuid "687934f1-ab72-52fd-927c-d50d4d8ae698"))
+(label "GND" (at 127.0000 170.1800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "5ad0ab74-dcb7-5661-8846-59327f2d1450"))
+(wire (pts (xy 133.3500 172.7200) (xy 127.0000 172.7200)) (stroke (width 0) (type default)) (uuid "a598f6f5-e380-5057-9512-bb89bb2db6bb"))
+(label "+3V3" (at 127.0000 172.7200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2362ab84-72ca-565d-a87a-c401f1e79aca"))
+(symbol (lib_id "Carrier:Hall_SH_3P") (at 198.1200 170.1800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b79ad64a-0d7e-54b3-8730-f7a94cbd64ab") (property "Reference" "J16" (at 198.1200 161.2900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "P16 JST SH 1.0" (at 198.1200 162.9100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:SH_1mm_SM03B_Side" (at 198.1200 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 198.1200 162.5600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "b8894464-c0b7-56e6-9b68-44991d9ac776")) (pin "2" (uuid "c6938743-d92c-5be7-a416-10d17a10374c")) (pin "3" (uuid "569c335e-4ae1-52a5-9a83-4b9d3b546ecf")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "J16") (unit 1)))))
+(wire (pts (xy 186.6900 167.6400) (xy 180.3400 167.6400)) (stroke (width 0) (type default)) (uuid "63e5b1a6-3c78-56a6-bd8a-5e4ac4525449"))
+(label "HALL_15" (at 180.3400 167.6400 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "0f36a0b4-a067-5f68-a783-2783fa2a751d"))
+(wire (pts (xy 186.6900 170.1800) (xy 180.3400 170.1800)) (stroke (width 0) (type default)) (uuid "2c4d75b5-fc59-5017-b3bd-b15b53a15764"))
+(label "GND" (at 180.3400 170.1800 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "5dd85d5d-70a7-5ff4-af98-e288c9c76a7a"))
+(wire (pts (xy 186.6900 172.7200) (xy 180.3400 172.7200)) (stroke (width 0) (type default)) (uuid "72f1abef-f439-5d94-b05f-5189e06f804a"))
+(label "+3V3" (at 180.3400 172.7200 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "7878ce21-c307-5c97-8d9c-d61f08ff6f69"))
+(symbol (lib_id "Device:R") (at 190.5000 36.8300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8fa654d6-82a3-5c17-b522-735e6307cec4") (property "Reference" "R1" (at 199.3900 36.3200 0) (effects (font (size 1.0 1.0))  )) (property "Value" "10k" (at 199.3900 37.9400 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Axial_7.62" (at 199.3900 37.5900 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 199.3900 37.5900 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "5d81d04c-c986-56a5-b40d-74cb31d6047c")) (pin "2" (uuid "0f0f6ca1-29e8-508a-ac82-cbd9d5ff2a52")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "R1") (unit 1)))))
+(symbol (lib_id "Device:R") (at 190.5000 54.6100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "5f58d0f8-0781-5907-8843-c09c4b9e1ec6") (property "Reference" "R2" (at 199.3900 54.1000 0) (effects (font (size 1.0 1.0))  )) (property "Value" "22k" (at 199.3900 55.7200 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Axial_7.62" (at 199.3900 55.3700 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 199.3900 55.3700 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "5b74c25e-0a9f-5e7d-be32-50e219dbf374")) (pin "2" (uuid "98dac54c-ebe5-5d71-b765-03ea4f409d36")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "R2") (unit 1)))))
+(symbol (lib_id "Device:C") (at 190.5000 76.2000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "05fe7e1a-bc90-5c44-9e14-5efe849a1299") (property "Reference" "C1" (at 199.3900 75.6900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "100nF" (at 199.3900 77.3100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Ceramic_2.50" (at 199.3900 76.9600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 199.3900 76.9600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "7109ff1c-29d1-55d9-94ac-8a58cc1d0d31")) (pin "2" (uuid "50bc5c25-7506-5e6a-92e6-3c46a1e2ea18")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "C1") (unit 1)))))
+(symbol (lib_id "Device:C_Polarized") (at 224.7900 76.2000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "20232639-b027-560e-a9cb-1903dc55bc05") (property "Reference" "C2" (at 233.6800 75.6900 0) (effects (font (size 1.0 1.0))  )) (property "Value" "10uF / 6.3V+" (at 233.6800 77.3100 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Electrolytic_4mm_P1.50" (at 233.6800 76.9600 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 233.6800 76.9600 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "9f7cce23-8734-5caa-891a-3d2897532892")) (pin "2" (uuid "272acbcd-373d-564d-b4e9-ea93c99243c9")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "C2") (unit 1)))))
+(symbol (lib_id "Device:C") (at 224.7900 54.6100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "663a3161-9869-59ad-a7af-91e7d3086f26") (property "Reference" "C3" (at 233.6800 54.1000 0) (effects (font (size 1.0 1.0))  )) (property "Value" "1nF" (at 233.6800 55.7200 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Ceramic_2.50" (at 233.6800 55.3700 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 233.6800 55.3700 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "598f4e0c-6fc7-5e8a-8e5a-314fe865b7cd")) (pin "2" (uuid "a06da5eb-6886-5fb2-8f20-e9136488f248")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "C3") (unit 1)))))
+(symbol (lib_id "Carrier:Mounting_M2") (at 36.8300 190.5000 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "d618eef2-2293-5328-a296-ee3e2c3c0478") (property "Reference" "H1" (at 36.8300 185.4200 0) (effects (font (size 1.0 1.0))  )) (property "Value" "M2 / 2.2 NPTH" (at 36.8300 187.0400 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Mount_M2_NPTH" (at 36.8300 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 36.8300 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "H1") (unit 1)))))
+(symbol (lib_id "Carrier:Mounting_M2") (at 71.1200 190.5000 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "973ff6bf-9240-5501-84e2-e992e71b9728") (property "Reference" "H2" (at 71.1200 185.4200 0) (effects (font (size 1.0 1.0))  )) (property "Value" "M2 / 2.2 NPTH" (at 71.1200 187.0400 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Mount_M2_NPTH" (at 71.1200 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 71.1200 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "H2") (unit 1)))))
+(symbol (lib_id "Carrier:Mounting_M2") (at 105.4100 190.5000 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "a459aedc-0428-57e6-936a-939c16e2c3b6") (property "Reference" "H3" (at 105.4100 185.4200 0) (effects (font (size 1.0 1.0))  )) (property "Value" "M2 / 2.2 NPTH" (at 105.4100 187.0400 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Mount_M2_NPTH" (at 105.4100 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 105.4100 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "H3") (unit 1)))))
+(symbol (lib_id "Carrier:Mounting_M2") (at 139.7000 190.5000 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "c6936e21-340c-5ac8-adce-44aed1f0ebe1") (property "Reference" "H4" (at 139.7000 185.4200 0) (effects (font (size 1.0 1.0))  )) (property "Value" "M2 / 2.2 NPTH" (at 139.7000 187.0400 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Mount_M2_NPTH" (at 139.7000 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 139.7000 186.6900 0) (effects (font (size 1.0 1.0))  (hide yes))) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "H4") (unit 1)))))
+(symbol (lib_id "Carrier:Test_Pad") (at 246.3800 31.7500 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "49cb2c6e-2711-5802-973f-fc5df8e7e660") (property "Reference" "TP1" (at 246.3800 27.9400 0) (effects (font (size 1.0 1.0))  )) (property "Value" "3V3" (at 246.3800 29.5600 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Testpad_THT_0.7" (at 246.3800 29.2100 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 246.3800 29.2100 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "400b5bc4-0dd1-5daf-b051-4a56a47c7f91")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "TP1") (unit 1)))))
+(wire (pts (xy 242.5700 31.7500) (xy 236.2200 31.7500)) (stroke (width 0) (type default)) (uuid "f15f8aa4-cb96-507d-bf8c-3e8796b05853"))
+(label "+3V3" (at 236.2200 31.7500 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "a6a7ad83-b84d-55e1-9d67-74344fd78df7"))
+(symbol (lib_id "Carrier:Test_Pad") (at 246.3800 39.3700 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "e7bf285d-a5f1-5354-af95-4f908f50ccfc") (property "Reference" "TP2" (at 246.3800 35.5600 0) (effects (font (size 1.0 1.0))  )) (property "Value" "GND" (at 246.3800 37.1800 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Testpad_THT_0.7" (at 246.3800 36.8300 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 246.3800 36.8300 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "d6eaef65-4d60-5eb6-b4fd-0596b3818b0a")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "TP2") (unit 1)))))
+(wire (pts (xy 242.5700 39.3700) (xy 236.2200 39.3700)) (stroke (width 0) (type default)) (uuid "0adaafea-99a0-53c8-b1c0-5ea7445b8fb5"))
+(label "GND" (at 236.2200 39.3700 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "fb7fe523-5515-52f3-9140-6df2586ea53d"))
+(symbol (lib_id "Carrier:Test_Pad") (at 246.3800 46.9900 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "b8ee9676-b32b-59c0-9ce1-d2b1d50c60af") (property "Reference" "TP3" (at 246.3800 43.1800 0) (effects (font (size 1.0 1.0))  )) (property "Value" "ADC" (at 246.3800 44.8000 0) (effects (font (size 1.0 1.0))  )) (property "Footprint" "Carrier:Testpad_THT_0.7" (at 246.3800 44.4500 0) (effects (font (size 1.0 1.0))  (hide yes))) (property "Datasheet" "" (at 246.3800 44.4500 0) (effects (font (size 1.0 1.0))  (hide yes))) (pin "1" (uuid "963261a6-1835-5a2e-a6a7-8783ce93d813")) (instances (project "BIT618_Hall16_R1" (path "/94d5ec55-bfaf-58e2-9a27-7fb85ee63dd3" (reference "TP3") (unit 1)))))
+(wire (pts (xy 242.5700 46.9900) (xy 236.2200 46.9900)) (stroke (width 0) (type default)) (uuid "a47ad4f3-079b-5e7a-81b5-0bbd09fc7432"))
+(label "ADC_D2" (at 236.2200 46.9900 0) (effects (font (size 0.99 0.99)) (justify right bottom) ) (uuid "2f782fd9-2d2d-5651-be51-df2ac6affe10"))
+(wire (pts (xy 190.5000 33.0200) (xy 190.5000 26.6700)) (stroke (width 0) (type default)) (uuid "c881f0f8-3816-5ff0-80c8-3540e47cd412"))
+(wire (pts (xy 190.5000 26.6700) (xy 175.2600 26.6700)) (stroke (width 0) (type default)) (uuid "c0b96f94-e77c-50da-90d7-b2d9ff907787"))
+(wire (pts (xy 190.5000 40.6400) (xy 190.5000 45.7200)) (stroke (width 0) (type default)) (uuid "88278a9e-43c7-5725-9c90-a460b15bb8c8"))
+(wire (pts (xy 190.5000 45.7200) (xy 190.5000 50.8000)) (stroke (width 0) (type default)) (uuid "e79e9cbb-c632-50ad-8ced-e033f955e137"))
+(wire (pts (xy 190.5000 45.7200) (xy 207.0100 45.7200)) (stroke (width 0) (type default)) (uuid "36b04e00-80d7-5718-8f3f-e1a48e049af1"))
+(wire (pts (xy 207.0100 45.7200) (xy 224.7900 45.7200)) (stroke (width 0) (type default)) (uuid "1adf5069-746e-5a32-bcef-2e71935d6e0b"))
+(wire (pts (xy 224.7900 45.7200) (xy 224.7900 50.8000)) (stroke (width 0) (type default)) (uuid "a2449caa-3185-5611-b634-6a1f50856579"))
+(wire (pts (xy 190.5000 58.4200) (xy 190.5000 62.2300)) (stroke (width 0) (type default)) (uuid "e266822e-95fb-5cee-a565-21ce37849674"))
+(wire (pts (xy 190.5000 62.2300) (xy 207.0100 62.2300)) (stroke (width 0) (type default)) (uuid "2acb7bf5-1fbd-5b71-89c6-55a423deebe4"))
+(wire (pts (xy 207.0100 62.2300) (xy 224.7900 62.2300)) (stroke (width 0) (type default)) (uuid "dede76f2-fc90-5725-a103-5c946412aefa"))
+(wire (pts (xy 224.7900 62.2300) (xy 224.7900 58.4200)) (stroke (width 0) (type default)) (uuid "f0a4ce7f-bf35-5a44-895b-9ab418617cca"))
+(wire (pts (xy 190.5000 72.3900) (xy 190.5000 67.3100)) (stroke (width 0) (type default)) (uuid "43952625-19da-5608-8868-5d7775e2b526"))
+(wire (pts (xy 190.5000 67.3100) (xy 207.0100 67.3100)) (stroke (width 0) (type default)) (uuid "ccb76c79-42d6-5240-8f30-031028bea137"))
+(wire (pts (xy 207.0100 67.3100) (xy 224.7900 67.3100)) (stroke (width 0) (type default)) (uuid "86f7ccf4-5db5-531d-bc03-e53970567dfd"))
+(wire (pts (xy 224.7900 67.3100) (xy 224.7900 72.3900)) (stroke (width 0) (type default)) (uuid "e9a54858-8e71-5c47-8829-bc18a71beb80"))
+(wire (pts (xy 190.5000 80.0100) (xy 190.5000 83.8200)) (stroke (width 0) (type default)) (uuid "ee689162-1bb8-5bad-bdf6-11708de8048c"))
+(wire (pts (xy 190.5000 83.8200) (xy 207.0100 83.8200)) (stroke (width 0) (type default)) (uuid "c9290d59-38eb-5802-b3bd-45561e5ab0d2"))
+(wire (pts (xy 207.0100 83.8200) (xy 224.7900 83.8200)) (stroke (width 0) (type default)) (uuid "d90c9167-778b-5511-af68-90b5c9a1b9da"))
+(wire (pts (xy 224.7900 83.8200) (xy 224.7900 80.0100)) (stroke (width 0) (type default)) (uuid "23bf858b-6735-5c34-a7d2-e3f838b38706"))
+(junction (at 190.5000 45.7200) (diameter 0) (color 0 0 0 0) (uuid "cf17b809-3892-5081-8df5-1dcc25acceea"))
+(label "MUX_SIG" (at 175.2600 26.6700 0) (effects (font (size 1.05 1.05)) (justify left bottom) ) (uuid "17d86002-6520-5a0d-b8e7-bb6701a39c3a"))
+(label "ADC_D2" (at 207.0100 45.7200 0) (effects (font (size 1.05 1.05)) (justify left bottom) ) (uuid "866c95f9-bc59-5444-8600-146112618bcf"))
+(label "GND" (at 207.0100 62.2300 0) (effects (font (size 1.05 1.05)) (justify left bottom) ) (uuid "cbaa58f3-1628-51d1-877a-a54c283ee6a1"))
+(label "+3V3" (at 207.0100 67.3100 0) (effects (font (size 1.05 1.05)) (justify left bottom) ) (uuid "282d9a63-2587-5fb2-aa9b-fdf9ecfc275d"))
+(label "GND" (at 207.0100 83.8200 0) (effects (font (size 1.05 1.05)) (justify left bottom) ) (uuid "1f683990-2ce7-5c61-b998-016e8c2f2421"))
+(text "16-channel hand sensor carrier / module assembly" (at 19.0000 18.0000 0) (effects (font (size 1.75 1.75)) (justify left) ) (uuid "4d7fd950-5688-5c50-b98f-9dc4f9b3ff90"))
+(text "ADC divider and supply bypass" (at 174.0000 20.0000 0) (effects (font (size 1.22 1.22)) (justify left) ) (uuid "22606257-8e98-5f63-9d5c-aab6a84a22e6"))
+(text "USB-C supplies XIAO; the onboard regulator supplies +3V3 to the carrier." (at 19.0000 88.0000 0) (effects (font (size 1.1 1.1)) (justify left) ) (uuid "2723df62-271f-5508-9f37-ddca9fc81652"))
+(text "S0-S3 select the channel. EN is tied to GND. Each port uses 1 OUT / 2 GND / 3 +3V3." (at 19.0000 93.0000 0) (effects (font (size 1.1 1.1)) (justify left) ) (uuid "ffd8175e-0796-5beb-ac59-3431ec23fea6"))
+(text "Hall ports P01-P16 connect to C0-C15 in order." (at 19.0000 98.0000 0) (effects (font (size 1.1 1.1)) (justify left) ) (uuid "1ab2fc51-d104-5cf9-a3d3-3fd4079ddca2"))
+(text "M2 mounting holes are unplated. Four hole centers and edge outline reproduce the original PCB mechanical interface." (at 19.0000 203.0000 0) (effects (font (size 1.1 1.1)) (justify left) ) (uuid "c87e455a-7737-53f0-88f7-220644c4778b"))
+(sheet_instances (path "/" (page "1"))))

@@ -12,7 +12,7 @@
     <Product>MESE Research</Product>
     <Company>Mindspace</Company>
     <Description>MESE · Embodied intelligence research workbench</Description>
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.2.0</VersionPrefix>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>

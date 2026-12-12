@@ -67,8 +67,15 @@ internal static class Program
         Options? settings = null;
         try
         {
-            settings = Options.Read(args);
+            bool installOnly = args is ["--install"];
+            settings = Options.Read(installOnly ? Array.Empty<string>() : args);
             Directory.CreateDirectory(settings.Session);
+            if (installOnly)
+            {
+                Shortcut.Install(settings);
+                settings.WriteLog("Desktop shortcut installed");
+                return;
+            }
             string id = Convert.ToHexString(SHA256.HashData(
                 Encoding.UTF8.GetBytes(settings.Root.ToUpperInvariant())))[..24];
             using var wake = new EventWaitHandle(false, EventResetMode.AutoReset,

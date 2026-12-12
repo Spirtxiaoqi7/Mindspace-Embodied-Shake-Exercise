@@ -354,7 +354,7 @@ def verify_runtime():
         print("Payload verification passed · 16 ADC inputs · no USB · clean exit", flush=True)
 
 
-def publish():
+def publish(output=OUTPUT):
     target = WORK / "publish"
     run(
         "dotnet",
@@ -367,12 +367,12 @@ def publish():
         target,
         "-p:ContinuousIntegrationBuild=true",
     )
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
     candidate = target / "MESE.exe"
     if not candidate.is_file():
         raise FileNotFoundError(candidate)
-    candidate.replace(OUTPUT)
-    print(f"{OUTPUT} · {OUTPUT.stat().st_size:,} bytes · SHA-256 {digest(OUTPUT)}", flush=True)
+    candidate.replace(output)
+    print(f"{output} · {output.stat().st_size:,} bytes · SHA-256 {digest(output)}", flush=True)
 
 
 def main():
@@ -380,6 +380,12 @@ def main():
     parser.add_argument("--fetch", action="store_true", help="Refresh the runtime download cache")
     parser.add_argument("--check", action="store_true", help="Exercise the embedded backend first")
     parser.add_argument("--payload-only", action="store_true", help="Skip .NET publishing")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT,
+        help="Path to stage a new build while a previous version is running",
+    )
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 13) or os.name != "nt" or platform.machine().lower() != "amd64":
         raise RuntimeError("Build with Windows x64 CPython 3.13")
@@ -391,7 +397,7 @@ def main():
     if args.check:
         verify_runtime()
     if not args.payload_only:
-        publish()
+        publish(args.output)
 
 
 if __name__ == "__main__":

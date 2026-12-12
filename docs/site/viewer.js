@@ -19,6 +19,9 @@ const views = {
   hulls: '切换到碰撞几何，核对接触位置。表面装饰、物理碰撞体和传输的接触点分别验证。',
   wearer: 'P07 对应中指横摆，P08 与 P09 共同估计三节屈伸。点击其他手指可查看相应端口。',
   prompt: '试验设备只发出三路有效信号。确认前可看原始输入，控制保持模拟。',
+  automatic: '从张开到握紧，面板同步显示起点、变化量、每路门槛和剩余时间。自动到时停止。',
+  manual: '自己记录两个端点，过峰时可补记一个中点。试验设备有独立信号滑块，真实手套直接读取传感器。',
+  following: '试验输入通过后，P08 与 P09 开始驱动中指屈伸。观察佩戴手的弯曲与 O6 的实际反馈。',
   hybrid: '三路已标定的试验信号接管中指，其余十三路继续模拟。可以单独取消或恢复任意一路。',
   control: '固定一次观测，查看相机与姿态并提交单步动作。不同模型若抢占同一部位，界面会显示冲突。',
   playback: '回到采集时的场景，按记录检查输入、动作与接触。回放不会向硬件写入数据。',
@@ -39,7 +42,8 @@ function tour() {
     sheet.setAttribute('aria-labelledby', active.id)
     shot.src = `assets/${name}.png`
     shot.alt = `MESE 科研版 · ${active.textContent}`
-    $('#counter').textContent = `${String(index + 1).padStart(2, '0')} / 08`
+    $('#counter').textContent =
+      `${String(index + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`
     $('#explain').textContent = views[name]
     if (focus) active.focus()
   }
@@ -74,6 +78,58 @@ function tour() {
   })
 }
 
+const phases = {
+  near: [
+    '手指靠近，尚未接触',
+    '手指和立柱之间留有空隙。即便从某个角度看起来重叠，仿真里也没有产生接触。',
+  ],
+  touch: [
+    '食指和中指碰到立柱',
+    '立柱挡住了两根手指，右肩也未到达目标角度。手上发生的事，改变了整条手臂的状态。',
+  ],
+  release: [
+    '手指离开，接触解除',
+    '恢复最初的右肩目标，两根手指都离开了立柱。从接近到离开，手指收到的指令始终相同。',
+  ],
+}
+async function inspectBody() {
+  const response = await fetch('assets/body-contact.json')
+  if (!response.ok) throw Error('missing body dataset')
+  const rows = await response.json()
+  const toggles = [...document.querySelectorAll('#bodySelect button')]
+  const figure = $('#bodyFigure')
+  const rad = (value) => value.toFixed(3).replace('-', '−') + ' rad'
+  let latest = 0
+  async function inspect(key) {
+    const n = ++latest
+    const row = rows.find((v) => v.key === key)
+    const preview = new Image()
+    preview.src = `assets/body-${key}.png`
+    try {
+      await preview.decode()
+    } catch {
+      if (n === latest) $('#interpretation').textContent = '画面加载失败，请重新选择状态。'
+      return
+    }
+    if (n !== latest) return
+    for (const button of toggles) button.setAttribute('aria-pressed', String(button.dataset.pose === key))
+    const [label, caption] = phases[key]
+    figure.src = preview.src
+    figure.alt = '同一时刻的 G1 与 O6 · ' + label
+    $('#bodyStatus').textContent = label
+    $('#interpretation').textContent = caption
+    $('#targetQ').textContent = rad(row.target)
+    $('#actualQ').textContent = rad(row.actual)
+    $('#pairsQ').textContent = row.contacts.length
+    appear(figure)
+    appear($('#bodyRead'))
+  }
+  for (const button of toggles) {
+    button.addEventListener('click', () => inspect(button.dataset.pose))
+    button.disabled = false
+  }
+  $('#bodySelect').dataset.ready = 'true'
+}
 function svg(tag, params, parent) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
   for (const [name, value] of Object.entries(params)) node.setAttribute(name, value)
@@ -268,6 +324,10 @@ async function setupTrace() {
   setFrame(760)
 }
 tour()
+inspectBody().catch(() => {
+  $('#interpretation').textContent = '当前显示触碰一帧。其他数据暂时无法载入，可查看原始数值。'
+  for (const button of document.querySelectorAll('#bodySelect button')) button.disabled = true
+})
 setupTrace().catch(() => {
   $('#description').textContent = '未能加载同步数据。请从页面上方下载样本，或刷新后重试。'
   document.querySelectorAll('[data-frame]').forEach((b) => (b.disabled = true))

@@ -1,0 +1,270 @@
+.expanded #tunePane {
+  display: none;
+}
+#tunePane {
+  scrollbar-width: thin;
+  padding: 19px 16px 16px 20px;
+  gap: 14px;
+}
+#tunePane > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.tuneHead {
+  display: grid;
+  gap: 10px;
+}
+.tuneHead h2 {
+  margin-top: 4px;
+}
+.tuneHead p {
+  margin: 0;
+}
+#calGroups {
+  margin: 2px 0 0;
+}
+#calGroups small {
+  font: 12px var(--mono);
+  margin-left: 4px;
+}
+.tuneInfo {
+  border-radius: 12px;
+  padding: 15px;
+  background: var(--soft);
+  border: 1px solid var(--stroke);
+  animation: calShow 0.22s ease-out;
+}
+.tuneInfo[data-stage='saved'] {
+  background: var(--light);
+  border-color: #b9e2d3;
+}
+.tuneInfo:is([data-stage='partial'], [data-stage='failed']) {
+  background: var(--warm);
+  border-color: #f5d2c4;
+}
+.tuneInfo h3 {
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.tuneInfo p,
+.calFoot p {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 7px 0 11px;
+  line-height: 1.65;
+}
+.calActions,
+.calSteps,
+.trialPose {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.calActions {
+  flex-wrap: wrap;
+}
+.calActions button {
+  min-width: 80px;
+  flex: 1;
+  padding-inline: 8px;
+  white-space: normal;
+}
+.calActions button.plain {
+  min-width: 65px;
+  flex: 0 0 auto;
+}
+.calSteps {
+  gap: 0;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.calSteps span.done {
+  font-weight: 600;
+  color: var(--green);
+}
+.calSteps span + span:before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--stroke);
+  vertical-align: middle;
+  margin: 0 6px;
+}
+.calSteps .done + .done:before {
+  background: var(--green);
+}
+#calRemain {
+  font-size: 14px;
+  color: var(--orange);
+}
+.calSteps + .mono {
+  white-space: nowrap;
+}
+.tuneInfo .between + h3 {
+  margin-top: 10px;
+}
+.calBar {
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 5px;
+  margin: 9px 0;
+  background: #dce1dc;
+}
+.calBar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width 80ms linear;
+}
+.trialPose {
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 9px 0 14px;
+}
+.trialPose input {
+  min-width: 0;
+  flex: 1;
+}
+#calNote:not(:empty) {
+  margin-top: 7px;
+}
+.calChannels {
+  display: grid;
+  gap: 8px;
+  margin: 9px 0;
+}
+.calChannel {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  white-space: normal;
+  text-align: left;
+  background: transparent;
+  padding: 12px 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  font-weight: 400;
+}
+.calChannel[aria-pressed='true'] {
+  border-color: #7fac9e;
+  background: #f6faf6;
+  box-shadow: 0 0 0 1px #b5d8c8 inset;
+}
+.calChannel strong {
+  font: 600 14px var(--mono);
+}
+.calChannel .calBar {
+  height: 4px;
+  background: #e6e9e3;
+}
+.calChannel:not(.good) .calBar i {
+  background: var(--bright);
+}
+.calChannel.good .quality {
+  color: var(--green);
+}
+.calChannel .calPoints:not(:empty),
+.calChannel .calReason:not(:empty) {
+  display: block;
+  margin-top: 7px;
+}
+.calChannel .calReason {
+  color: #b43e13;
+  font-weight: 600;
+}
+.calFoot {
+  border-top: 1px solid var(--stroke);
+  margin-top: auto;
+  padding-top: 14px;
+}
+.calFoot > b {
+  font-size: 14px;
+}
+#tunePane button:disabled {
+  pointer-events: none;
+}
+#calibrate .row {
+  flex-wrap: wrap;
+}
+.runDemo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.runDemo select {
+  min-width: 0;
+  flex: 1;
+}
+.runDemo button {
+  min-width: 98px;
+}
+#liveModes {
+  margin: 8px 0 0;
+}
+#liveModes button {
+  width: 100%;
+  justify-content: space-between;
+}
+.slim.physical span,
+.slim.physical output {
+  color: var(--green);
+  font-weight: 600;
+}
+.slim.physical input:disabled {
+  opacity: 0.85;
+}
+@keyframes calShow {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (max-height: 880px) {
+  #tunePane {
+    padding: 13px 10px 14px 14px;
+    gap: 10px;
+  }
+  .tuneInfo {
+    padding: 11px;
+  }
+  .tuneHead {
+    gap: 6px;
+  }
+  .tuneInfo p,
+  .calFoot p {
+    font-size: 12px;
+    margin: 5px 0 8px;
+  }
+  .calChannel {
+    padding: 9px 11px;
+  }
+  .calBar {
+    margin: 7px 0;
+  }
+}
+@media (max-width: 845px) {
+  body.tuning #lab {
+    grid-template-rows: minmax(380px, 58vh) auto;
+  }
+  body.tuning #viewport {
+    grid-template-rows: minmax(245px, 1fr) 135px;
+  }
+  .calChannels {
+    grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuneInfo {
+    animation: none;
+  }
+  .calBar i {
+    transition: none;
+  }
+}

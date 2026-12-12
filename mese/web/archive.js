@@ -149,7 +149,7 @@ function askRecord(cycle = false) {
     `<label class="stack"><b>实验任务</b><input id="task" maxlength="240" value="${escape(task)}"></label>
     <div class="recordModes">
       <label><input type="radio" name="recordMode" value="start" ${cycle ? '' : 'checked'}>
-        <span><b>从当前状态开始</b><small>连续采集，点顶栏停止。</small></span></label>
+        <span><b>从当前状态开始</b><small>${store.state.paused ? '启动仿真并' : ''}连续采集，点顶栏停止。</small></span></label>
       <label><input type="radio" name="recordMode" value="cycle" ${cycle ? 'checked' : ''}>
         <span><b>完整抓放 · 8.3 秒</b><small>复位台架，按 1 倍速运行 1,660 帧，保留混合输入。</small></span></label>
     </div>
@@ -249,7 +249,7 @@ async function seek(index, playing = false) {
   drawClip(c, c.cache[0])
   play(c, playing)
 }
-async function startReplay(index = 0, playing = true) {
+async function startReplay(index = 0, playing = false) {
   if (store.state.recording) throw Error('当前仍在采集，结束后再回放')
   if (loading) return
   loading = true

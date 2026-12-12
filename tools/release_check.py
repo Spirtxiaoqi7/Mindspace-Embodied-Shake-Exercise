@@ -13,9 +13,16 @@ import zipfile
 from pathlib import Path
 
 from examples.dataset import validate
+from tools.hand_package import check as verify_glove
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("MESE.exe", "MESE-walkthrough.mp4", "MESE-site.mp4", "MESE-synthetic.zip")
+ASSETS = (
+    "MESE.exe",
+    "MESE-walkthrough.mp4",
+    "MESE-site.mp4",
+    "MESE-synthetic.zip",
+    "MESE-right-hand.zip",
+)
 SUMS = "SHA256SUMS.txt"
 
 
@@ -109,6 +116,7 @@ def main():
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "dist")
     parser.add_argument("--write", action="store_true", help="create the release checksum file")
     args = parser.parse_args()
+    verify_glove(args.folder / "MESE-right-hand.zip")
     digest = verify_episode(args.folder / "MESE-synthetic.zip", ROOT / "docs/assets/trace.json")
     print("Verified 1660 synchronized, synthetic-only samples", digest)
     text = checksums(args.folder)

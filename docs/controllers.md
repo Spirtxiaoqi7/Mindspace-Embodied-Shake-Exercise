@@ -10,7 +10,7 @@
 python -m mese --no-probe --port 8848
 ```
 
-第二个终端运行示例。选择手动模式可避免演示循环自动换轮，使前后观测属于同一场景。切换模式会改变当前工作台的控制状态。
+在第二个终端运行示例。工作台初始静止，先用 `manual` 切入实时手动模式，随后再提交动作。切换模式会改变当前工作台的控制状态。
 
 ```powershell
 python -m examples.research discover
